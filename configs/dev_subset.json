@@ -1,0 +1,335 @@
+{
+  "capability_2_dashboard_apis": {
+    "address": [
+      "address_0",
+      "address_1",
+      "address_2"
+    ],
+    "airline": [
+      "airline_0",
+      "airline_1",
+      "airline_2"
+    ],
+    "app_store": [
+      "app_store_0",
+      "app_store_1",
+      "app_store_2"
+    ],
+    "authors": [
+      "authors_0",
+      "authors_1",
+      "authors_2"
+    ],
+    "beer_factory": [
+      "beer_factory_0",
+      "beer_factory_1",
+      "beer_factory_2"
+    ],
+    "bike_share_1": [
+      "bike_share_1_0",
+      "bike_share_1_1",
+      "bike_share_1_2"
+    ],
+    "book_publishing_company": [
+      "book_publishing_company_0",
+      "book_publishing_company_1",
+      "book_publishing_company_2"
+    ],
+    "books": [
+      "books_0",
+      "books_1",
+      "books_2"
+    ],
+    "cars": [
+      "cars_0",
+      "cars_1",
+      "cars_2"
+    ],
+    "citeseer": [
+      "citeseer_0",
+      "citeseer_1"
+    ],
+    "codebase_comments": [
+      "codebase_comments_0",
+      "codebase_comments_1",
+      "codebase_comments_2"
+    ],
+    "coinmarketcap": [
+      "coinmarketcap_0",
+      "coinmarketcap_1",
+      "coinmarketcap_2"
+    ],
+    "college_completion": [
+      "college_completion_0",
+      "college_completion_1",
+      "college_completion_2"
+    ],
+    "computer_student": [
+      "computer_student_0",
+      "computer_student_1",
+      "computer_student_2"
+    ],
+    "cookbook": [
+      "cookbook_0",
+      "cookbook_1",
+      "cookbook_2"
+    ],
+    "disney": [
+      "disney_0",
+      "disney_1",
+      "disney_2"
+    ],
+    "european_football_1": [
+      "european_football_1_0",
+      "european_football_1_1",
+      "european_football_1_2"
+    ],
+    "food_inspection": [
+      "food_inspection_0",
+      "food_inspection_1",
+      "food_inspection_2"
+    ],
+    "genes": [
+      "genes_0",
+      "genes_1",
+      "genes_2"
+    ],
+    "hockey": [
+      "hockey_0",
+      "hockey_1",
+      "hockey_2"
+    ],
+    "ice_hockey_draft": [
+      "ice_hockey_draft_0",
+      "ice_hockey_draft_1",
+      "ice_hockey_draft_2"
+    ],
+    "image_and_language": [
+      "image_and_language_0",
+      "image_and_language_1",
+      "image_and_language_2"
+    ],
+    "law_episode": [
+      "law_episode_0",
+      "law_episode_1",
+      "law_episode_2"
+    ],
+    "mental_health_survey": [
+      "mental_health_survey_0",
+      "mental_health_survey_1",
+      "mental_health_survey_2"
+    ],
+    "menu": [
+      "menu_0",
+      "menu_1",
+      "menu_2"
+    ],
+    "mondial_geo": [
+      "mondial_geo_0",
+      "mondial_geo_1",
+      "mondial_geo_2"
+    ],
+    "movie_platform": [
+      "movie_platform_0",
+      "movie_platform_1",
+      "movie_platform_2"
+    ],
+    "music_tracker": [
+      "music_tracker_0",
+      "music_tracker_1",
+      "music_tracker_2"
+    ],
+    "olympics": [
+      "olympics_0",
+      "olympics_1",
+      "olympics_2"
+    ],
+    "professional_basketball": [
+      "professional_basketball_0",
+      "professional_basketball_1",
+      "professional_basketball_2"
+    ],
+    "restaurant": [
+      "restaurant_0",
+      "restaurant_1",
+      "restaurant_2"
+    ],
+    "sales_in_weather": [
+      "sales_in_weather_0",
+      "sales_in_weather_1",
+      "sales_in_weather_2"
+    ],
+    "shakespeare": [
+      "shakespeare_0",
+      "shakespeare_1",
+      "shakespeare_2"
+    ],
+    "soccer_2016": [
+      "soccer_2016_0",
+      "soccer_2016_1",
+      "soccer_2016_2"
+    ],
+    "student_loan": [
+      "student_loan_0",
+      "student_loan_1",
+      "student_loan_2"
+    ],
+    "talkingdata": [
+      "talkingdata_0",
+      "talkingdata_1",
+      "talkingdata_2"
+    ],
+    "trains": [
+      "trains_0",
+      "trains_1",
+      "trains_2"
+    ],
+    "university": [
+      "university_0",
+      "university_1",
+      "university_2"
+    ],
+    "world": [
+      "world_0",
+      "world_1",
+      "world_2"
+    ],
+    "world_development_indicators": [
+      "world_development_indicators_0",
+      "world_development_indicators_1",
+      "world_development_indicators_2"
+    ]
+  },
+  "capability_3_multihop_reasoning": {
+    "authors": [
+      "authors_0"
+    ],
+    "beer_factory": [
+      "beer_factory_0",
+      "beer_factory_1",
+      "beer_factory_2"
+    ],
+    "bike_share_1": [
+      "bike_share_1_0",
+      "bike_share_1_1"
+    ],
+    "book_publishing_company": [
+      "book_publishing_company_0",
+      "book_publishing_company_1",
+      "book_publishing_company_2"
+    ],
+    "books": [
+      "books_0",
+      "books_1",
+      "books_2"
+    ],
+    "cars": [
+      "cars_0",
+      "cars_1",
+      "cars_2"
+    ],
+    "citeseer": [
+      "citeseer_0",
+      "citeseer_1"
+    ],
+    "codebase_comments": [
+      "codebase_comments_0"
+    ],
+    "coinmarketcap": [
+      "coinmarketcap_0",
+      "coinmarketcap_1",
+      "coinmarketcap_2"
+    ],
+    "college_completion": [
+      "college_completion_0",
+      "college_completion_1",
+      "college_completion_2"
+    ],
+    "computer_student": [
+      "computer_student_0",
+      "computer_student_1",
+      "computer_student_2"
+    ],
+    "disney": [
+      "disney_0",
+      "disney_1",
+      "disney_2"
+    ],
+    "european_football_1": [
+      "european_football_1_0",
+      "european_football_1_1",
+      "european_football_1_2"
+    ],
+    "genes": [
+      "genes_0"
+    ],
+    "hockey": [
+      "hockey_0",
+      "hockey_1",
+      "hockey_2"
+    ],
+    "ice_hockey_draft": [
+      "ice_hockey_draft_0",
+      "ice_hockey_draft_1",
+      "ice_hockey_draft_2"
+    ],
+    "image_and_language": [
+      "image_and_language_0",
+      "image_and_language_1",
+      "image_and_language_2"
+    ],
+    "law_episode": [
+      "law_episode_0",
+      "law_episode_1",
+      "law_episode_2"
+    ],
+    "mondial_geo": [
+      "mondial_geo_0",
+      "mondial_geo_1",
+      "mondial_geo_2"
+    ],
+    "music_tracker": [
+      "music_tracker_0",
+      "music_tracker_1",
+      "music_tracker_2"
+    ],
+    "olympics": [
+      "olympics_0",
+      "olympics_1",
+      "olympics_2"
+    ],
+    "restaurant": [
+      "restaurant_0",
+      "restaurant_1",
+      "restaurant_2"
+    ],
+    "soccer_2016": [
+      "soccer_2016_0",
+      "soccer_2016_1",
+      "soccer_2016_2"
+    ],
+    "student_loan": [
+      "student_loan_0"
+    ],
+    "trains": [
+      "trains_0",
+      "trains_1",
+      "trains_2"
+    ],
+    "university": [
+      "university_0",
+      "university_1",
+      "university_2"
+    ],
+    "world": [
+      "world_0",
+      "world_1",
+      "world_2"
+    ],
+    "world_development_indicators": [
+      "world_development_indicators_0",
+      "world_development_indicators_1",
+      "world_development_indicators_2"
+    ]
+  }
+}
