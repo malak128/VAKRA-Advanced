@@ -1,19 +1,20 @@
 from typing import Any
+
+from src.shortlisters.schema_text import format_tool
 from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.metrics.pairwise import cosine_similarity
 
 
 class TfidfShortlister:
-    def __init__(self, top_k: int = 20) -> None:
+    def __init__(self, top_k: int = 20, schema_mode: str = "basic") -> None:
         self.top_k = top_k
+        self.schema_mode = schema_mode
         self.vectorizer = TfidfVectorizer(stop_words="english")
         self._tools: list[dict[str, Any]] = []
         self._matrix = None
 
-    @staticmethod
-    def _format_tool(tool: dict[str, Any]) -> str:
-        params = " ".join(tool.get("parameters", {}).keys())
-        return f"{tool.get('name', '')} {tool.get('domain', '')} {tool.get('description', '')} {params}"
+    def _format_tool(self, tool: dict[str, Any]) -> str:
+        return format_tool(tool, self.schema_mode)
 
     def fit(self, tools: list[dict[str, Any]]) -> "TfidfShortlister":
         self._tools = tools
