@@ -58,9 +58,6 @@ From the repository root, run:
 
 Retrieval-only development does not require the Docker runtime.
 
-## Reproducibility and AI assistance
-
-Record environment versions, configurations, random seeds, and evaluation details. AI assistants supported code development, debugging, documentation, and experiment planning. The team is responsible for reviewing and understanding all submitted work.
 
 ## Data sharing
 
