@@ -1,4 +1,5 @@
 import argparse
+from functools import partial
 import random
 from datetime import datetime, timezone
 from pathlib import Path
@@ -68,6 +69,13 @@ def parse_args():
         help="Allow evaluation on the reserved internal test split.",
     )
 
+    parser.add_argument(
+        "--schema-mode",
+        default="basic",
+        choices=["basic", "expanded"],
+        help="Tool text representation used by the lexical shortlisters.",
+    )
+
     parser.add_argument("--run-name", default=None)
 
     parser.add_argument(
@@ -131,7 +139,7 @@ def main():
             )
 
     run_evaluation(
-        shortlister_factory=shortlister_class,
+        shortlister_factory=partial(shortlister_class, schema_mode=args.schema_mode),
         tools=tools,
         rows=rows,
         method_name=args.method,
@@ -143,6 +151,7 @@ def main():
         allow_unverified_inventory=args.allow_unverified_inventory,
         method_config={
             "constructor_top_k": max(args.top_k),
+            "schema_mode": args.schema_mode,
         },
     )
 

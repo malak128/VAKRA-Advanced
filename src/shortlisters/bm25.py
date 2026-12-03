@@ -3,14 +3,17 @@ import re
 from collections import Counter
 from typing import Any
 
+from src.shortlisters.schema_text import format_tool
+
 
 def _tokenize(text: str) -> list[str]:
     return re.findall(r"[a-z0-9_]+", text.lower())
 
 
 class Bm25Shortlister:
-    def __init__(self, top_k: int = 20, k1: float = 1.5, b: float = 0.75) -> None:
+    def __init__(self, top_k: int = 20, k1: float = 1.5, b: float = 0.75, schema_mode: str = "basic") -> None:
         self.top_k = top_k
+        self.schema_mode = schema_mode
         self.k1 = k1
         self.b = b
         self._tools: list[dict[str, Any]] = []
@@ -19,10 +22,8 @@ class Bm25Shortlister:
         self._avgdl: float = 0.0
         self._idf: dict[str, float] = {}
 
-    @staticmethod
-    def _format_tool(tool: dict[str, Any]) -> str:
-        params = " ".join(tool.get("parameters", {}).keys())
-        return f"{tool.get('name', '')} {tool.get('domain', '')} {tool.get('description', '')} {params}"
+    def _format_tool(self, tool: dict[str, Any]) -> str:
+        return format_tool(tool, self.schema_mode)
 
     def fit(self, tools: list[dict[str, Any]]) -> "Bm25Shortlister":
         self._tools = tools

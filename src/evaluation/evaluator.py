@@ -124,12 +124,21 @@ def _build_pair_toolsets(tools, rows, inventory_path=None, allow_unverified_inve
             if key not in pair_inventories:
                 raise ValueError(f"Missing inventory for capability-domain pair {key}.")
             requested_names = pair_inventories[key]
-            missing = sorted(requested_names - set(available))
+            # IBM's MCP wrapper exposes every endpoint whose path starts with
+            # /v1/<domain>, so e.g. domain "world" also exposes the
+            # "world_development_indicators" tools. Mirror that rule so the
+            # candidate pool equals what the agent really sees at runtime.
+            reachable = dict(available)
+            prefix = f"/v1/{domain}"
+            for tool in tools:
+                if str(tool.get("path", "")).startswith(prefix) and tool["name"] not in reachable:
+                    reachable[tool["name"]] = tool
+            missing = sorted(requested_names - set(reachable))
             if missing:
                 raise ValueError(
-                    f"Inventory for {key} contains names absent from catalogue/domain: {missing[:10]}"
+                    f"Inventory for {key} contains names absent from catalogue: {missing[:10]}"
                 )
-            selected = [available[name] for name in sorted(requested_names)]
+            selected = [reachable[name] for name in sorted(requested_names)]
         else:
             selected = list(available.values())
 
