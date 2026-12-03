@@ -1,0 +1,43 @@
+# Python virtual environments
+.venv/
+venv/
+env/
+
+# Python cache
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Jupyter
+.ipynb_checkpoints/
+
+# IDE and OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Logs and temporary files
+*.log
+*.tmp
+
+# Downloaded benchmark data and extraction cache
+data/raw/
+data/cache/
+results/extraction_cache/
+results/**/checkpoints/
+*.sqlite
+*.sqlite3
+*.db
+
+# Model and embedding caches
+models/
+embeddings_cache/
+.cache/
