@@ -1,0 +1,1155 @@
+{
+  "metadata": {
+    "method": "tfidf",
+    "split": "dev",
+    "seed": 42,
+    "created_at_utc": "2026-12-03T16:56:01.779729+00:00",
+    "python_version": "3.14.4",
+    "num_tools": 9891,
+    "num_tasks": 331,
+    "top_k_values": [
+      10,
+      20,
+      50
+    ],
+    "fit_seconds": 0.26763741400645813,
+    "query_latency_ms": {
+      "mean": 4.130984513587431,
+      "median": 3.7262999976519495,
+      "p95": 6.2642999982926995
+    },
+    "method_config": {
+      "constructor_top_k": 50
+    },
+    "metric_definitions": {
+      "all_gold": "1 when every gold tool is in top-k, otherwise 0.",
+      "precision": "Relevant tools in top-k divided by k.",
+      "recall": "Relevant tools in top-k divided by number of gold tools.",
+      "mrr": "Reciprocal rank of the first gold tool in top-k; 0 if none.",
+      "aggregation": "Macro-average across evaluation tasks."
+    }
+  },
+  "overall": {
+    "10": {
+      "num_tasks": 331,
+      "all_gold": 0.5105740181268882,
+      "all_gold_hits": 169,
+      "precision": 0.06253776435045318,
+      "recall": 0.5553877139979859,
+      "mrr": 0.34267131827554786
+    },
+    "20": {
+      "num_tasks": 331,
+      "all_gold": 0.6102719033232629,
+      "all_gold_hits": 202,
+      "precision": 0.03746223564954683,
+      "recall": 0.6545820745216515,
+      "mrr": 0.34969956427122534
+    },
+    "50": {
+      "num_tasks": 331,
+      "all_gold": 0.7583081570996979,
+      "all_gold_hits": 251,
+      "precision": 0.01812688821752266,
+      "recall": 0.7890231621349446,
+      "mrr": 0.3534580789474487
+    }
+  },
+  "by_capability": {
+    "capability_2_dashboard_apis": {
+      "10": {
+        "num_tasks": 279,
+        "all_gold": 0.5770609318996416,
+        "all_gold_hits": 161,
+        "precision": 0.05770609318996416,
+        "recall": 0.5770609318996416,
+        "mrr": 0.3416609774136656
+      },
+      "20": {
+        "num_tasks": 279,
+        "all_gold": 0.6666666666666666,
+        "all_gold_hits": 186,
+        "precision": 0.03333333333333333,
+        "recall": 0.6666666666666666,
+        "mrr": 0.3482110544928881
+      },
+      "50": {
+        "num_tasks": 279,
+        "all_gold": 0.7992831541218638,
+        "all_gold_hits": 223,
+        "precision": 0.015985663082437276,
+        "recall": 0.7992831541218638,
+        "mrr": 0.35240035373789874
+      }
+    },
+    "capability_3_multihop_reasoning": {
+      "10": {
+        "num_tasks": 52,
+        "all_gold": 0.15384615384615385,
+        "all_gold_hits": 8,
+        "precision": 0.08846153846153847,
+        "recall": 0.4391025641025641,
+        "mrr": 0.3480921855921856
+      },
+      "20": {
+        "num_tasks": 52,
+        "all_gold": 0.3076923076923077,
+        "all_gold_hits": 16,
+        "precision": 0.05961538461538462,
+        "recall": 0.5897435897435898,
+        "mrr": 0.3576859917357655
+      },
+      "50": {
+        "num_tasks": 52,
+        "all_gold": 0.5384615384615384,
+        "all_gold_hits": 28,
+        "precision": 0.029615384615384616,
+        "recall": 0.7339743589743589,
+        "mrr": 0.3591331815140723
+      }
+    }
+  },
+  "by_domain": {
+    "address": {
+      "10": {
+        "num_tasks": 10,
+        "all_gold": 0.8,
+        "all_gold_hits": 8,
+        "precision": 0.08,
+        "recall": 0.8,
+        "mrr": 0.7333333333333333
+      },
+      "20": {
+        "num_tasks": 10,
+        "all_gold": 0.8,
+        "all_gold_hits": 8,
+        "precision": 0.04,
+        "recall": 0.8,
+        "mrr": 0.7333333333333333
+      },
+      "50": {
+        "num_tasks": 10,
+        "all_gold": 0.9,
+        "all_gold_hits": 9,
+        "precision": 0.018000000000000002,
+        "recall": 0.9,
+        "mrr": 0.7365591397849462
+      }
+    },
+    "airline": {
+      "10": {
+        "num_tasks": 4,
+        "all_gold": 1.0,
+        "all_gold_hits": 4,
+        "precision": 0.1,
+        "recall": 1.0,
+        "mrr": 0.75
+      },
+      "20": {
+        "num_tasks": 4,
+        "all_gold": 1.0,
+        "all_gold_hits": 4,
+        "precision": 0.05,
+        "recall": 1.0,
+        "mrr": 0.75
+      },
+      "50": {
+        "num_tasks": 4,
+        "all_gold": 1.0,
+        "all_gold_hits": 4,
+        "precision": 0.02,
+        "recall": 1.0,
+        "mrr": 0.75
+      }
+    },
+    "app_store": {
+      "10": {
+        "num_tasks": 3,
+        "all_gold": 0.6666666666666666,
+        "all_gold_hits": 2,
+        "precision": 0.06666666666666667,
+        "recall": 0.6666666666666666,
+        "mrr": 0.4444444444444444
+      },
+      "20": {
+        "num_tasks": 3,
+        "all_gold": 1.0,
+        "all_gold_hits": 3,
+        "precision": 0.05,
+        "recall": 1.0,
+        "mrr": 0.4619883040935672
+      },
+      "50": {
+        "num_tasks": 3,
+        "all_gold": 1.0,
+        "all_gold_hits": 3,
+        "precision": 0.02,
+        "recall": 1.0,
+        "mrr": 0.4619883040935672
+      }
+    },
+    "authors": {
+      "10": {
+        "num_tasks": 8,
+        "all_gold": 0.5,
+        "all_gold_hits": 4,
+        "precision": 0.05,
+        "recall": 0.5,
+        "mrr": 0.22916666666666666
+      },
+      "20": {
+        "num_tasks": 8,
+        "all_gold": 0.625,
+        "all_gold_hits": 5,
+        "precision": 0.03125,
+        "recall": 0.625,
+        "mrr": 0.2361111111111111
+      },
+      "50": {
+        "num_tasks": 8,
+        "all_gold": 0.625,
+        "all_gold_hits": 5,
+        "precision": 0.0125,
+        "recall": 0.625,
+        "mrr": 0.2361111111111111
+      }
+    },
+    "beer_factory": {
+      "10": {
+        "num_tasks": 8,
+        "all_gold": 0.375,
+        "all_gold_hits": 3,
+        "precision": 0.07500000000000001,
+        "recall": 0.5,
+        "mrr": 0.46875
+      },
+      "20": {
+        "num_tasks": 8,
+        "all_gold": 0.5,
+        "all_gold_hits": 4,
+        "precision": 0.043750000000000004,
+        "recall": 0.5625,
+        "mrr": 0.46875
+      },
+      "50": {
+        "num_tasks": 8,
+        "all_gold": 0.625,
+        "all_gold_hits": 5,
+        "precision": 0.0225,
+        "recall": 0.6875,
+        "mrr": 0.4714095744680851
+      }
+    },
+    "bike_share_1": {
+      "10": {
+        "num_tasks": 6,
+        "all_gold": 0.5,
+        "all_gold_hits": 3,
+        "precision": 0.05,
+        "recall": 0.5,
+        "mrr": 0.24603174603174602
+      },
+      "20": {
+        "num_tasks": 6,
+        "all_gold": 0.6666666666666666,
+        "all_gold_hits": 4,
+        "precision": 0.03333333333333333,
+        "recall": 0.6666666666666666,
+        "mrr": 0.2571428571428571
+      },
+      "50": {
+        "num_tasks": 6,
+        "all_gold": 0.8333333333333334,
+        "all_gold_hits": 5,
+        "precision": 0.016666666666666666,
+        "recall": 0.8333333333333334,
+        "mrr": 0.2626984126984127
+      }
+    },
+    "book_publishing_company": {
+      "10": {
+        "num_tasks": 5,
+        "all_gold": 0.4,
+        "all_gold_hits": 2,
+        "precision": 0.08,
+        "recall": 0.6,
+        "mrr": 0.475
+      },
+      "20": {
+        "num_tasks": 5,
+        "all_gold": 0.4,
+        "all_gold_hits": 2,
+        "precision": 0.04,
+        "recall": 0.6,
+        "mrr": 0.475
+      },
+      "50": {
+        "num_tasks": 5,
+        "all_gold": 1.0,
+        "all_gold_hits": 5,
+        "precision": 0.028,
+        "recall": 1.0,
+        "mrr": 0.48
+      }
+    },
+    "books": {
+      "10": {
+        "num_tasks": 18,
+        "all_gold": 0.5,
+        "all_gold_hits": 9,
+        "precision": 0.05,
+        "recall": 0.5,
+        "mrr": 0.2871031746031746
+      },
+      "20": {
+        "num_tasks": 18,
+        "all_gold": 0.6666666666666666,
+        "all_gold_hits": 12,
+        "precision": 0.03333333333333333,
+        "recall": 0.6666666666666666,
+        "mrr": 0.3009920634920635
+      },
+      "50": {
+        "num_tasks": 18,
+        "all_gold": 0.7777777777777778,
+        "all_gold_hits": 14,
+        "precision": 0.015555555555555555,
+        "recall": 0.7777777777777778,
+        "mrr": 0.3041730670762929
+      }
+    },
+    "cars": {
+      "10": {
+        "num_tasks": 6,
+        "all_gold": 0.6666666666666666,
+        "all_gold_hits": 4,
+        "precision": 0.08333333333333334,
+        "recall": 0.75,
+        "mrr": 0.4685185185185185
+      },
+      "20": {
+        "num_tasks": 6,
+        "all_gold": 0.6666666666666666,
+        "all_gold_hits": 4,
+        "precision": 0.04166666666666667,
+        "recall": 0.75,
+        "mrr": 0.4685185185185185
+      },
+      "50": {
+        "num_tasks": 6,
+        "all_gold": 0.6666666666666666,
+        "all_gold_hits": 4,
+        "precision": 0.016666666666666666,
+        "recall": 0.75,
+        "mrr": 0.4685185185185185
+      }
+    },
+    "citeseer": {
+      "10": {
+        "num_tasks": 1,
+        "all_gold": 0.0,
+        "all_gold_hits": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "mrr": 0.0
+      },
+      "20": {
+        "num_tasks": 1,
+        "all_gold": 0.0,
+        "all_gold_hits": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "mrr": 0.0
+      },
+      "50": {
+        "num_tasks": 1,
+        "all_gold": 0.0,
+        "all_gold_hits": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "mrr": 0.0
+      }
+    },
+    "codebase_comments": {
+      "10": {
+        "num_tasks": 9,
+        "all_gold": 0.7777777777777778,
+        "all_gold_hits": 7,
+        "precision": 0.07777777777777778,
+        "recall": 0.7777777777777778,
+        "mrr": 0.49074074074074076
+      },
+      "20": {
+        "num_tasks": 9,
+        "all_gold": 0.8888888888888888,
+        "all_gold_hits": 8,
+        "precision": 0.044444444444444446,
+        "recall": 0.8888888888888888,
+        "mrr": 0.5008417508417509
+      },
+      "50": {
+        "num_tasks": 9,
+        "all_gold": 0.8888888888888888,
+        "all_gold_hits": 8,
+        "precision": 0.017777777777777778,
+        "recall": 0.8888888888888888,
+        "mrr": 0.5008417508417509
+      }
+    },
+    "coinmarketcap": {
+      "10": {
+        "num_tasks": 1,
+        "all_gold": 0.0,
+        "all_gold_hits": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "mrr": 0.0
+      },
+      "20": {
+        "num_tasks": 1,
+        "all_gold": 0.0,
+        "all_gold_hits": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "mrr": 0.0
+      },
+      "50": {
+        "num_tasks": 1,
+        "all_gold": 0.0,
+        "all_gold_hits": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "mrr": 0.0
+      }
+    },
+    "college_completion": {
+      "10": {
+        "num_tasks": 9,
+        "all_gold": 0.3333333333333333,
+        "all_gold_hits": 3,
+        "precision": 0.044444444444444446,
+        "recall": 0.3888888888888889,
+        "mrr": 0.21031746031746032
+      },
+      "20": {
+        "num_tasks": 9,
+        "all_gold": 0.4444444444444444,
+        "all_gold_hits": 4,
+        "precision": 0.03333333333333333,
+        "recall": 0.5555555555555556,
+        "mrr": 0.22442002442002443
+      },
+      "50": {
+        "num_tasks": 9,
+        "all_gold": 0.5555555555555556,
+        "all_gold_hits": 5,
+        "precision": 0.015555555555555555,
+        "recall": 0.6111111111111112,
+        "mrr": 0.22442002442002443
+      }
+    },
+    "computer_student": {
+      "10": {
+        "num_tasks": 9,
+        "all_gold": 0.3333333333333333,
+        "all_gold_hits": 3,
+        "precision": 0.07777777777777778,
+        "recall": 0.5,
+        "mrr": 0.3353174603174603
+      },
+      "20": {
+        "num_tasks": 9,
+        "all_gold": 0.3333333333333333,
+        "all_gold_hits": 3,
+        "precision": 0.03888888888888889,
+        "recall": 0.5,
+        "mrr": 0.3353174603174603
+      },
+      "50": {
+        "num_tasks": 9,
+        "all_gold": 0.4444444444444444,
+        "all_gold_hits": 4,
+        "precision": 0.02,
+        "recall": 0.6111111111111112,
+        "mrr": 0.33878968253968256
+      }
+    },
+    "cookbook": {
+      "10": {
+        "num_tasks": 6,
+        "all_gold": 0.3333333333333333,
+        "all_gold_hits": 2,
+        "precision": 0.03333333333333333,
+        "recall": 0.3333333333333333,
+        "mrr": 0.3333333333333333
+      },
+      "20": {
+        "num_tasks": 6,
+        "all_gold": 0.5,
+        "all_gold_hits": 3,
+        "precision": 0.025,
+        "recall": 0.5,
+        "mrr": 0.3472222222222222
+      },
+      "50": {
+        "num_tasks": 6,
+        "all_gold": 0.8333333333333334,
+        "all_gold_hits": 5,
+        "precision": 0.016666666666666666,
+        "recall": 0.8333333333333334,
+        "mrr": 0.3630952380952381
+      }
+    },
+    "disney": {
+      "10": {
+        "num_tasks": 7,
+        "all_gold": 0.14285714285714285,
+        "all_gold_hits": 1,
+        "precision": 0.07142857142857144,
+        "recall": 0.42857142857142855,
+        "mrr": 0.3619047619047619
+      },
+      "20": {
+        "num_tasks": 7,
+        "all_gold": 0.2857142857142857,
+        "all_gold_hits": 2,
+        "precision": 0.04285714285714286,
+        "recall": 0.5,
+        "mrr": 0.3619047619047619
+      },
+      "50": {
+        "num_tasks": 7,
+        "all_gold": 0.7142857142857143,
+        "all_gold_hits": 5,
+        "precision": 0.025714285714285714,
+        "recall": 0.7857142857142857,
+        "mrr": 0.36666666666666664
+      }
+    },
+    "european_football_1": {
+      "10": {
+        "num_tasks": 7,
+        "all_gold": 0.2857142857142857,
+        "all_gold_hits": 2,
+        "precision": 0.04285714285714286,
+        "recall": 0.35714285714285715,
+        "mrr": 0.32142857142857145
+      },
+      "20": {
+        "num_tasks": 7,
+        "all_gold": 0.2857142857142857,
+        "all_gold_hits": 2,
+        "precision": 0.02142857142857143,
+        "recall": 0.35714285714285715,
+        "mrr": 0.32142857142857145
+      },
+      "50": {
+        "num_tasks": 7,
+        "all_gold": 0.5714285714285714,
+        "all_gold_hits": 4,
+        "precision": 0.014285714285714285,
+        "recall": 0.6428571428571429,
+        "mrr": 0.3303244374672946
+      }
+    },
+    "food_inspection": {
+      "10": {
+        "num_tasks": 5,
+        "all_gold": 0.6,
+        "all_gold_hits": 3,
+        "precision": 0.060000000000000005,
+        "recall": 0.6,
+        "mrr": 0.19
+      },
+      "20": {
+        "num_tasks": 5,
+        "all_gold": 0.8,
+        "all_gold_hits": 4,
+        "precision": 0.04,
+        "recall": 0.8,
+        "mrr": 0.2053846153846154
+      },
+      "50": {
+        "num_tasks": 5,
+        "all_gold": 1.0,
+        "all_gold_hits": 5,
+        "precision": 0.02,
+        "recall": 1.0,
+        "mrr": 0.2133846153846154
+      }
+    },
+    "genes": {
+      "10": {
+        "num_tasks": 3,
+        "all_gold": 0.6666666666666666,
+        "all_gold_hits": 2,
+        "precision": 0.06666666666666667,
+        "recall": 0.6666666666666666,
+        "mrr": 0.4444444444444444
+      },
+      "20": {
+        "num_tasks": 3,
+        "all_gold": 0.6666666666666666,
+        "all_gold_hits": 2,
+        "precision": 0.03333333333333333,
+        "recall": 0.6666666666666666,
+        "mrr": 0.4444444444444444
+      },
+      "50": {
+        "num_tasks": 3,
+        "all_gold": 0.6666666666666666,
+        "all_gold_hits": 2,
+        "precision": 0.013333333333333334,
+        "recall": 0.6666666666666666,
+        "mrr": 0.4444444444444444
+      }
+    },
+    "hockey": {
+      "10": {
+        "num_tasks": 14,
+        "all_gold": 0.5714285714285714,
+        "all_gold_hits": 8,
+        "precision": 0.05714285714285715,
+        "recall": 0.5714285714285714,
+        "mrr": 0.2706916099773243
+      },
+      "20": {
+        "num_tasks": 14,
+        "all_gold": 0.6428571428571429,
+        "all_gold_hits": 9,
+        "precision": 0.03214285714285715,
+        "recall": 0.6428571428571429,
+        "mrr": 0.2757936507936508
+      },
+      "50": {
+        "num_tasks": 14,
+        "all_gold": 0.7142857142857143,
+        "all_gold_hits": 10,
+        "precision": 0.014285714285714285,
+        "recall": 0.7142857142857143,
+        "mrr": 0.2772513767411727
+      }
+    },
+    "ice_hockey_draft": {
+      "10": {
+        "num_tasks": 5,
+        "all_gold": 0.8,
+        "all_gold_hits": 4,
+        "precision": 0.08,
+        "recall": 0.8,
+        "mrr": 0.3566666666666667
+      },
+      "20": {
+        "num_tasks": 5,
+        "all_gold": 0.8,
+        "all_gold_hits": 4,
+        "precision": 0.04,
+        "recall": 0.8,
+        "mrr": 0.3566666666666667
+      },
+      "50": {
+        "num_tasks": 5,
+        "all_gold": 1.0,
+        "all_gold_hits": 5,
+        "precision": 0.02,
+        "recall": 1.0,
+        "mrr": 0.36333333333333334
+      }
+    },
+    "image_and_language": {
+      "10": {
+        "num_tasks": 6,
+        "all_gold": 0.3333333333333333,
+        "all_gold_hits": 2,
+        "precision": 0.03333333333333333,
+        "recall": 0.3333333333333333,
+        "mrr": 0.2222222222222222
+      },
+      "20": {
+        "num_tasks": 6,
+        "all_gold": 0.3333333333333333,
+        "all_gold_hits": 2,
+        "precision": 0.016666666666666666,
+        "recall": 0.3333333333333333,
+        "mrr": 0.2222222222222222
+      },
+      "50": {
+        "num_tasks": 6,
+        "all_gold": 0.5,
+        "all_gold_hits": 3,
+        "precision": 0.01,
+        "recall": 0.5,
+        "mrr": 0.22712418300653595
+      }
+    },
+    "law_episode": {
+      "10": {
+        "num_tasks": 8,
+        "all_gold": 0.625,
+        "all_gold_hits": 5,
+        "precision": 0.0625,
+        "recall": 0.625,
+        "mrr": 0.225
+      },
+      "20": {
+        "num_tasks": 8,
+        "all_gold": 0.625,
+        "all_gold_hits": 5,
+        "precision": 0.037500000000000006,
+        "recall": 0.6875,
+        "mrr": 0.2323529411764706
+      },
+      "50": {
+        "num_tasks": 8,
+        "all_gold": 0.875,
+        "all_gold_hits": 7,
+        "precision": 0.02,
+        "recall": 0.9375,
+        "mrr": 0.23869119534848598
+      }
+    },
+    "mental_health_survey": {
+      "10": {
+        "num_tasks": 4,
+        "all_gold": 0.5,
+        "all_gold_hits": 2,
+        "precision": 0.05,
+        "recall": 0.5,
+        "mrr": 0.25
+      },
+      "20": {
+        "num_tasks": 4,
+        "all_gold": 0.5,
+        "all_gold_hits": 2,
+        "precision": 0.025,
+        "recall": 0.5,
+        "mrr": 0.25
+      },
+      "50": {
+        "num_tasks": 4,
+        "all_gold": 0.5,
+        "all_gold_hits": 2,
+        "precision": 0.01,
+        "recall": 0.5,
+        "mrr": 0.25
+      }
+    },
+    "menu": {
+      "10": {
+        "num_tasks": 10,
+        "all_gold": 0.6,
+        "all_gold_hits": 6,
+        "precision": 0.060000000000000005,
+        "recall": 0.6,
+        "mrr": 0.18944444444444444
+      },
+      "20": {
+        "num_tasks": 10,
+        "all_gold": 0.9,
+        "all_gold_hits": 9,
+        "precision": 0.045000000000000005,
+        "recall": 0.9,
+        "mrr": 0.2114520202020202
+      },
+      "50": {
+        "num_tasks": 10,
+        "all_gold": 1.0,
+        "all_gold_hits": 10,
+        "precision": 0.02,
+        "recall": 1.0,
+        "mrr": 0.21408359914938863
+      }
+    },
+    "mondial_geo": {
+      "10": {
+        "num_tasks": 21,
+        "all_gold": 0.7142857142857143,
+        "all_gold_hits": 15,
+        "precision": 0.08095238095238096,
+        "recall": 0.7380952380952381,
+        "mrr": 0.6150793650793651
+      },
+      "20": {
+        "num_tasks": 21,
+        "all_gold": 0.9047619047619048,
+        "all_gold_hits": 19,
+        "precision": 0.05238095238095238,
+        "recall": 0.9285714285714286,
+        "mrr": 0.629057492215387
+      },
+      "50": {
+        "num_tasks": 21,
+        "all_gold": 0.9523809523809523,
+        "all_gold_hits": 20,
+        "precision": 0.021904761904761906,
+        "recall": 0.9523809523809523,
+        "mrr": 0.629057492215387
+      }
+    },
+    "movie_platform": {
+      "10": {
+        "num_tasks": 17,
+        "all_gold": 0.5882352941176471,
+        "all_gold_hits": 10,
+        "precision": 0.05882352941176471,
+        "recall": 0.5882352941176471,
+        "mrr": 0.3892156862745098
+      },
+      "20": {
+        "num_tasks": 17,
+        "all_gold": 0.7058823529411765,
+        "all_gold_hits": 12,
+        "precision": 0.03529411764705882,
+        "recall": 0.7058823529411765,
+        "mrr": 0.3986425339366516
+      },
+      "50": {
+        "num_tasks": 17,
+        "all_gold": 0.8823529411764706,
+        "all_gold_hits": 15,
+        "precision": 0.01764705882352941,
+        "recall": 0.8823529411764706,
+        "mrr": 0.40488596370949315
+      }
+    },
+    "music_tracker": {
+      "10": {
+        "num_tasks": 2,
+        "all_gold": 0.5,
+        "all_gold_hits": 1,
+        "precision": 0.05,
+        "recall": 0.5,
+        "mrr": 0.5
+      },
+      "20": {
+        "num_tasks": 2,
+        "all_gold": 1.0,
+        "all_gold_hits": 2,
+        "precision": 0.05,
+        "recall": 1.0,
+        "mrr": 0.5416666666666666
+      },
+      "50": {
+        "num_tasks": 2,
+        "all_gold": 1.0,
+        "all_gold_hits": 2,
+        "precision": 0.02,
+        "recall": 1.0,
+        "mrr": 0.5416666666666666
+      }
+    },
+    "olympics": {
+      "10": {
+        "num_tasks": 10,
+        "all_gold": 0.6,
+        "all_gold_hits": 6,
+        "precision": 0.060000000000000005,
+        "recall": 0.6,
+        "mrr": 0.31666666666666665
+      },
+      "20": {
+        "num_tasks": 10,
+        "all_gold": 0.7,
+        "all_gold_hits": 7,
+        "precision": 0.035,
+        "recall": 0.7,
+        "mrr": 0.325
+      },
+      "50": {
+        "num_tasks": 10,
+        "all_gold": 0.7,
+        "all_gold_hits": 7,
+        "precision": 0.014,
+        "recall": 0.7,
+        "mrr": 0.325
+      }
+    },
+    "professional_basketball": {
+      "10": {
+        "num_tasks": 10,
+        "all_gold": 0.8,
+        "all_gold_hits": 8,
+        "precision": 0.08,
+        "recall": 0.8,
+        "mrr": 0.4311111111111111
+      },
+      "20": {
+        "num_tasks": 10,
+        "all_gold": 0.8,
+        "all_gold_hits": 8,
+        "precision": 0.04,
+        "recall": 0.8,
+        "mrr": 0.4311111111111111
+      },
+      "50": {
+        "num_tasks": 10,
+        "all_gold": 0.8,
+        "all_gold_hits": 8,
+        "precision": 0.016,
+        "recall": 0.8,
+        "mrr": 0.4311111111111111
+      }
+    },
+    "restaurant": {
+      "10": {
+        "num_tasks": 9,
+        "all_gold": 0.2222222222222222,
+        "all_gold_hits": 2,
+        "precision": 0.044444444444444446,
+        "recall": 0.3333333333333333,
+        "mrr": 0.16155202821869488
+      },
+      "20": {
+        "num_tasks": 9,
+        "all_gold": 0.2222222222222222,
+        "all_gold_hits": 2,
+        "precision": 0.022222222222222223,
+        "recall": 0.3333333333333333,
+        "mrr": 0.16155202821869488
+      },
+      "50": {
+        "num_tasks": 9,
+        "all_gold": 0.6666666666666666,
+        "all_gold_hits": 6,
+        "precision": 0.02,
+        "recall": 0.7777777777777778,
+        "mrr": 0.17586798187288383
+      }
+    },
+    "sales_in_weather": {
+      "10": {
+        "num_tasks": 12,
+        "all_gold": 0.8333333333333334,
+        "all_gold_hits": 10,
+        "precision": 0.08333333333333334,
+        "recall": 0.8333333333333334,
+        "mrr": 0.5101851851851852
+      },
+      "20": {
+        "num_tasks": 12,
+        "all_gold": 0.9166666666666666,
+        "all_gold_hits": 11,
+        "precision": 0.04583333333333334,
+        "recall": 0.9166666666666666,
+        "mrr": 0.5157407407407407
+      },
+      "50": {
+        "num_tasks": 12,
+        "all_gold": 1.0,
+        "all_gold_hits": 12,
+        "precision": 0.02,
+        "recall": 1.0,
+        "mrr": 0.5177248677248677
+      }
+    },
+    "shakespeare": {
+      "10": {
+        "num_tasks": 3,
+        "all_gold": 0.6666666666666666,
+        "all_gold_hits": 2,
+        "precision": 0.06666666666666667,
+        "recall": 0.6666666666666666,
+        "mrr": 0.23333333333333334
+      },
+      "20": {
+        "num_tasks": 3,
+        "all_gold": 0.6666666666666666,
+        "all_gold_hits": 2,
+        "precision": 0.03333333333333333,
+        "recall": 0.6666666666666666,
+        "mrr": 0.23333333333333334
+      },
+      "50": {
+        "num_tasks": 3,
+        "all_gold": 1.0,
+        "all_gold_hits": 3,
+        "precision": 0.02,
+        "recall": 1.0,
+        "mrr": 0.24146341463414633
+      }
+    },
+    "soccer_2016": {
+      "10": {
+        "num_tasks": 29,
+        "all_gold": 0.3103448275862069,
+        "all_gold_hits": 9,
+        "precision": 0.07241379310344828,
+        "recall": 0.47701149425287354,
+        "mrr": 0.2871510673234811
+      },
+      "20": {
+        "num_tasks": 29,
+        "all_gold": 0.4482758620689655,
+        "all_gold_hits": 13,
+        "precision": 0.04827586206896552,
+        "recall": 0.6091954022988506,
+        "mrr": 0.2947865353037767
+      },
+      "50": {
+        "num_tasks": 29,
+        "all_gold": 0.5172413793103449,
+        "all_gold_hits": 15,
+        "precision": 0.020689655172413793,
+        "recall": 0.6436781609195402,
+        "mrr": 0.2947865353037767
+      }
+    },
+    "student_loan": {
+      "10": {
+        "num_tasks": 13,
+        "all_gold": 0.3076923076923077,
+        "all_gold_hits": 4,
+        "precision": 0.03076923076923077,
+        "recall": 0.3076923076923077,
+        "mrr": 0.1371794871794872
+      },
+      "20": {
+        "num_tasks": 13,
+        "all_gold": 0.3076923076923077,
+        "all_gold_hits": 4,
+        "precision": 0.015384615384615385,
+        "recall": 0.3076923076923077,
+        "mrr": 0.1371794871794872
+      },
+      "50": {
+        "num_tasks": 13,
+        "all_gold": 0.8461538461538461,
+        "all_gold_hits": 11,
+        "precision": 0.016923076923076923,
+        "recall": 0.8461538461538461,
+        "mrr": 0.15248098524958464
+      }
+    },
+    "talkingdata": {
+      "10": {
+        "num_tasks": 13,
+        "all_gold": 0.3076923076923077,
+        "all_gold_hits": 4,
+        "precision": 0.03076923076923077,
+        "recall": 0.3076923076923077,
+        "mrr": 0.10384615384615385
+      },
+      "20": {
+        "num_tasks": 13,
+        "all_gold": 0.38461538461538464,
+        "all_gold_hits": 5,
+        "precision": 0.019230769230769232,
+        "recall": 0.38461538461538464,
+        "mrr": 0.10865384615384616
+      },
+      "50": {
+        "num_tasks": 13,
+        "all_gold": 0.6923076923076923,
+        "all_gold_hits": 9,
+        "precision": 0.013846153846153847,
+        "recall": 0.6923076923076923,
+        "mrr": 0.1186979686979687
+      }
+    },
+    "trains": {
+      "10": {
+        "num_tasks": 1,
+        "all_gold": 0.0,
+        "all_gold_hits": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "mrr": 0.0
+      },
+      "20": {
+        "num_tasks": 1,
+        "all_gold": 0.0,
+        "all_gold_hits": 0,
+        "precision": 0.05,
+        "recall": 0.5,
+        "mrr": 0.09090909090909091
+      },
+      "50": {
+        "num_tasks": 1,
+        "all_gold": 0.0,
+        "all_gold_hits": 0,
+        "precision": 0.02,
+        "recall": 0.5,
+        "mrr": 0.09090909090909091
+      }
+    },
+    "university": {
+      "10": {
+        "num_tasks": 7,
+        "all_gold": 0.2857142857142857,
+        "all_gold_hits": 2,
+        "precision": 0.04285714285714286,
+        "recall": 0.35714285714285715,
+        "mrr": 0.1096938775510204
+      },
+      "20": {
+        "num_tasks": 7,
+        "all_gold": 0.2857142857142857,
+        "all_gold_hits": 2,
+        "precision": 0.028571428571428574,
+        "recall": 0.42857142857142855,
+        "mrr": 0.11763038548752834
+      },
+      "50": {
+        "num_tasks": 7,
+        "all_gold": 0.5714285714285714,
+        "all_gold_hits": 4,
+        "precision": 0.017142857142857144,
+        "recall": 0.6428571428571429,
+        "mrr": 0.12334467120181405
+      }
+    },
+    "world": {
+      "10": {
+        "num_tasks": 6,
+        "all_gold": 0.6666666666666666,
+        "all_gold_hits": 4,
+        "precision": 0.13333333333333333,
+        "recall": 0.8333333333333334,
+        "mrr": 0.6111111111111112
+      },
+      "20": {
+        "num_tasks": 6,
+        "all_gold": 1.0,
+        "all_gold_hits": 6,
+        "precision": 0.08333333333333334,
+        "recall": 1.0,
+        "mrr": 0.6111111111111112
+      },
+      "50": {
+        "num_tasks": 6,
+        "all_gold": 1.0,
+        "all_gold_hits": 6,
+        "precision": 0.03333333333333333,
+        "recall": 1.0,
+        "mrr": 0.6111111111111112
+      }
+    },
+    "world_development_indicators": {
+      "10": {
+        "num_tasks": 6,
+        "all_gold": 0.5,
+        "all_gold_hits": 3,
+        "precision": 0.06666666666666667,
+        "recall": 0.5,
+        "mrr": 0.3611111111111111
+      },
+      "20": {
+        "num_tasks": 6,
+        "all_gold": 0.6666666666666666,
+        "all_gold_hits": 4,
+        "precision": 0.04166666666666667,
+        "recall": 0.6666666666666666,
+        "mrr": 0.37037037037037035
+      },
+      "50": {
+        "num_tasks": 6,
+        "all_gold": 0.6666666666666666,
+        "all_gold_hits": 4,
+        "precision": 0.016666666666666666,
+        "recall": 0.6666666666666666,
+        "mrr": 0.37037037037037035
+      }
+    }
+  },
+  "error_count_at_max_k": 80
+}
