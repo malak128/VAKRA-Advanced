@@ -1,0 +1,41 @@
+{
+  "catalogue_records": 9891,
+  "gold_tasks": 2206,
+  "gold_references": 2570,
+  "resolution": {
+    "exact_unique_same_domain": 2567,
+    "alias_candidate_same_domain": 3,
+    "other_domain_only": 0,
+    "ambiguous_same_domain": 0,
+    "unresolved": 0
+  },
+  "globally_duplicated_name_references": 49,
+  "alias_candidates": [
+    {
+      "uuid": "912d5f84749d-304add394274",
+      "domain": "genes",
+      "gold_name": "get_percentage_non_essential_genes_negative_expression_correlation",
+      "catalogue_name": "get_pct_non_essential_genes_negative_expression_correlation",
+      "path": "/v1/genes/percentage_non_essential_genes_negative_expression_correlation",
+      "description": "Retrieves the percentage of non-essential genes that exhibit a negative correlation in their expression. The essentiality parameter is used to filter the genes based on their essentiality status."
+    },
+    {
+      "uuid": "912d5f84749d-6728ae814d43",
+      "domain": "genes",
+      "gold_name": "get_percentage_positive_expression_correlation_by_phenotype_motif",
+      "catalogue_name": "get_pct_positive_expression_correlation_by_phenotype_motif",
+      "path": "/v1/genes/percentage_positive_expression_correlation_by_phenotype_motif",
+      "description": "Retrieves the percentage of genes that exhibit a positive correlation in expression, filtered by a specific phenotype and motif. The phenotype and motif parameters are used to narrow down the selection of genes for analysis."
+    },
+    {
+      "uuid": "486ea46224d1-cdd0b84e2de8",
+      "domain": "world",
+      "gold_name": "get_countries_with_cities_in_population_range_and_low_life_expectancy",
+      "catalogue_name": "get_countries_with_cities_in_population_range_and_low_life",
+      "path": "/v1/world/countries_with_cities_in_population_range_and_low_life_expectancy",
+      "description": "Retrieve the names of countries that have cities with populations between the specified range and a life expectancy lower than 80% of the global average. The population range is defined by the minimum and maximum population parameters."
+    }
+  ],
+  "issues": [],
+  "repeated_domain_name_combinations": {}
+}

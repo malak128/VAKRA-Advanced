@@ -1,0 +1,4331 @@
+{
+  "missing_gold_tools": [
+    {
+      "name": "get_countries_with_cities_in_population_range_and_low_life_expectancy",
+      "tasks": [
+        {
+          "uuid": "486ea46224d1-cdd0b84e2de8",
+          "capability": "capability_2_dashboard_apis",
+          "domain": "world"
+        }
+      ],
+      "candidates": [
+        {
+          "name": "get_countries_with_cities_in_population_range_and_low_life",
+          "domain": "world",
+          "method": "GET",
+          "path": "/v1/world/countries_with_cities_in_population_range_and_low_life_expectancy",
+          "description": "Retrieve the names of countries that have cities with populations between the specified range and a life expectancy lower than 80% of the global average. The population range is defined by the minimum and maximum population parameters.",
+          "parameters": {
+            "min_population": {
+              "type": "int",
+              "description": "Maximum population of the city"
+            },
+            "max_population": {
+              "type": "int",
+              "description": "Maximum population of the city"
+            }
+          }
+        },
+        {
+          "name": "get_country_with_highest_life_expectancy",
+          "domain": "world",
+          "method": "GET",
+          "path": "/v1/world/country_with_highest_life_expectancy",
+          "description": "Retrieves the name of the country with the highest life expectancy, allowing the user to limit the number of results returned.",
+          "parameters": {
+            "limit": {
+              "type": "int",
+              "description": "Limit the number of results"
+            }
+          }
+        },
+        {
+          "name": "get_countries_with_population_growth_and_infant_mortality",
+          "domain": "mondial_geo",
+          "method": "GET",
+          "path": "/v1/mondial_geo/countries_with_population_growth_and_infant_mortality",
+          "description": "Retrieves a list of countries where the population growth rate surpasses a specified threshold and the infant mortality rate is below another specified threshold. The response includes the name and population of each qualifying country.",
+          "parameters": {
+            "population_growth": {
+              "type": "float",
+              "description": "Infant mortality threshold"
+            },
+            "infant_mortality": {
+              "type": "float",
+              "description": "Infant mortality threshold"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "get_percentage_non_essential_genes_negative_expression_correlation",
+      "tasks": [
+        {
+          "uuid": "912d5f84749d-304add394274",
+          "capability": "capability_2_dashboard_apis",
+          "domain": "genes"
+        }
+      ],
+      "candidates": [
+        {
+          "name": "get_pct_non_essential_genes_negative_expression_correlation",
+          "domain": "genes",
+          "method": "GET",
+          "path": "/v1/genes/percentage_non_essential_genes_negative_expression_correlation",
+          "description": "Retrieves the percentage of non-essential genes that exhibit a negative correlation in their expression. The essentiality parameter is used to filter the genes based on their essentiality status.",
+          "parameters": {
+            "essentiality": {
+              "type": "str",
+              "description": "Essentiality"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "get_percentage_positive_expression_correlation_by_phenotype_motif",
+      "tasks": [
+        {
+          "uuid": "912d5f84749d-6728ae814d43",
+          "capability": "capability_2_dashboard_apis",
+          "domain": "genes"
+        }
+      ],
+      "candidates": [
+        {
+          "name": "get_pct_positive_expression_correlation_by_phenotype_motif",
+          "domain": "genes",
+          "method": "GET",
+          "path": "/v1/genes/percentage_positive_expression_correlation_by_phenotype_motif",
+          "description": "Retrieves the percentage of genes that exhibit a positive correlation in expression, filtered by a specific phenotype and motif. The phenotype and motif parameters are used to narrow down the selection of genes for analysis.",
+          "parameters": {
+            "phenotype": {
+              "type": "str",
+              "description": "Motif"
+            },
+            "motif": {
+              "type": "str",
+              "description": "Motif"
+            }
+          }
+        },
+        {
+          "name": "get_percentage_positive_sentiment_by_state",
+          "domain": "social_media",
+          "method": "GET",
+          "path": "/v1/social_media/get_percentage_positive_sentiment_by_state",
+          "description": "Retrieves the proportion of tweets with positive sentiment originating from a specified state. The calculation is based on the total number of tweets from the state.",
+          "parameters": {
+            "state": {
+              "type": "str",
+              "description": "State (e.g., 'California')"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "duplicate_summary": {
+    "catalogue_records": 9891,
+    "unique_names": 9743,
+    "duplicate_names": 117,
+    "extra_duplicate_records": 148,
+    "identical_schema_names": 0,
+    "conflicting_schema_names": 117
+  },
+  "duplicates": {
+    "get_distinct_counties": [
+      {
+        "name": "get_distinct_counties",
+        "domain": "address",
+        "method": "GET",
+        "path": "/v1/address/distinct_counties_by_daylight_savings",
+        "description": "Retrieves a list of unique counties that adhere to a specified daylight savings setting. The operation filters the data based on the provided daylight savings setting and returns the distinct counties that match the criteria.",
+        "parameters": {
+          "daylight_savings": {
+            "type": "str",
+            "description": "Daylight savings setting (e.g., 'Yes' or 'No')"
+          }
+        }
+      },
+      {
+        "name": "get_distinct_counties",
+        "domain": "student_club",
+        "method": "GET",
+        "path": "/v1/student_club/distinct_counties_by_zip_code_type",
+        "description": "Retrieves a list of unique counties that have the specified zip code type. The type parameter is used to filter the results.",
+        "parameters": {
+          "type": {
+            "type": "str",
+            "description": "Type of zip code"
+          }
+        }
+      }
+    ],
+    "get_count_cities": [
+      {
+        "name": "get_count_cities",
+        "domain": "address",
+        "method": "GET",
+        "path": "/v1/address/count_cities_by_area_code_daylight_savings",
+        "description": "Retrieves the total number of cities associated with a specific area code and daylight savings status. The operation uses the provided area code and daylight savings status to filter the data and calculate the count.",
+        "parameters": {
+          "area_code": {
+            "type": "int",
+            "description": "Daylight savings status (Yes/No)"
+          },
+          "daylight_savings": {
+            "type": "str",
+            "description": "Daylight savings status (Yes/No)"
+          }
+        }
+      },
+      {
+        "name": "get_count_cities",
+        "domain": "student_club",
+        "method": "GET",
+        "path": "/v1/student_club/count_cities_in_county_state",
+        "description": "Retrieves the total number of unique cities located within a specified county and state. The operation requires the county and state names as input parameters to filter the data and calculate the count.",
+        "parameters": {
+          "county": {
+            "type": "str",
+            "description": "State name"
+          },
+          "state": {
+            "type": "str",
+            "description": "State name"
+          }
+        }
+      }
+    ],
+    "get_county_by_city": [
+      {
+        "name": "get_county_by_city",
+        "domain": "address",
+        "method": "GET",
+        "path": "/v1/address/county_by_city",
+        "description": "Retrieves the county associated with the specified city. This operation uses the provided city name to search for matching records in the zip_data table, then returns the corresponding county from the country table.",
+        "parameters": {
+          "city": {
+            "type": "str",
+            "description": "City name"
+          }
+        }
+      },
+      {
+        "name": "get_county_by_city",
+        "domain": "restaurant",
+        "method": "GET",
+        "path": "/v1/restaurant/county_by_city",
+        "description": "Retrieves the county associated with a given city. The operation requires the city name as input and returns the corresponding county from the geographic data.",
+        "parameters": {
+          "city": {
+            "type": "str",
+            "description": "City name"
+          }
+        }
+      }
+    ],
+    "get_customer_details": [
+      {
+        "name": "get_customer_details",
+        "domain": "beer_factory",
+        "method": "GET",
+        "path": "/v1/beer_factory/customer_details",
+        "description": "Retrieves the first name, last name, and phone number of customers who match the specified gender, city, and email subscription status. This operation is useful for obtaining detailed customer information based on these criteria.",
+        "parameters": {
+          "gender": {
+            "type": "str",
+            "description": "Email subscription status of the customer"
+          },
+          "city": {
+            "type": "str",
+            "description": "Email subscription status of the customer"
+          },
+          "subscribed_to_email_list": {
+            "type": "str",
+            "description": "Email subscription status of the customer"
+          }
+        }
+      },
+      {
+        "name": "get_customer_details",
+        "domain": "car_retails",
+        "method": "GET",
+        "path": "/v1/car_retails/customer_details_by_check_number",
+        "description": "Retrieves the name and country of a customer who made a payment using a specific check number. The check number is used to filter the results.",
+        "parameters": {
+          "check_number": {
+            "type": "str",
+            "description": "Check number to filter the results"
+          }
+        }
+      },
+      {
+        "name": "get_customer_details",
+        "domain": "retail_world",
+        "method": "GET",
+        "path": "/v1/retail_world/customer_details_by_company_name",
+        "description": "Get customer details such as address, city, region, country, and postal code based on the company name",
+        "parameters": {
+          "company_name": {
+            "type": "str",
+            "description": "Name of the company"
+          }
+        }
+      },
+      {
+        "name": "get_customer_details",
+        "domain": "retails",
+        "method": "GET",
+        "path": "/v1/retails/customer_details",
+        "description": "Retrieves the market segment, name, address, and phone number of a specific customer using their unique key.",
+        "parameters": {
+          "custkey": {
+            "type": "int",
+            "description": "Customer key"
+          }
+        }
+      },
+      {
+        "name": "get_customer_details",
+        "domain": "sales",
+        "method": "GET",
+        "path": "/v1/sales/customer_details_by_salesperson",
+        "description": "Retrieves the full names of customers who were served by the specified salesperson. The salesperson is identified by their unique ID.",
+        "parameters": {
+          "salesperson_id": {
+            "type": "int",
+            "description": "ID of the salesperson"
+          }
+        }
+      },
+      {
+        "name": "get_customer_details",
+        "domain": "software_company",
+        "method": "GET",
+        "path": "/v1/software_company/customer_details_by_attributes",
+        "description": "Retrieves customer education level, occupation, and age based on demographic and personal attributes. The operation filters customers by the number of inhabitants in their area, sex, and marital status.",
+        "parameters": {
+          "inhabitants_k": {
+            "type": "float",
+            "description": "Marital status of the customer"
+          },
+          "sex": {
+            "type": "str",
+            "description": "Marital status of the customer"
+          },
+          "marital_status": {
+            "type": "str",
+            "description": "Marital status of the customer"
+          }
+        }
+      }
+    ],
+    "get_average_star_rating": [
+      {
+        "name": "get_average_star_rating",
+        "domain": "beer_factory",
+        "method": "GET",
+        "path": "/v1/beer_factory/average_star_rating",
+        "description": "Retrieves the average star rating for a specific beer brand and customer gender within a specified date range. The operation considers reviews from customers of the given gender who have reviewed the specified brand between the provided start and end dates.",
+        "parameters": {
+          "brand_id": {
+            "type": "int",
+            "description": "End date of the review period in 'YYYY-MM-DD' format"
+          },
+          "gender": {
+            "type": "str",
+            "description": "End date of the review period in 'YYYY-MM-DD' format"
+          },
+          "start_date": {
+            "type": "str",
+            "description": "End date of the review period in 'YYYY-MM-DD' format"
+          },
+          "end_date": {
+            "type": "str",
+            "description": "End date of the review period in 'YYYY-MM-DD' format"
+          }
+        }
+      },
+      {
+        "name": "get_average_star_rating",
+        "domain": "law_episode",
+        "method": "GET",
+        "path": "/v1/law_episode/average_star_rating",
+        "description": "Retrieves the average star rating for episodes associated with a specific person. The operation calculates the average by summing the total stars received for the episodes and dividing by the total number of episodes. The input parameters allow for filtering the results based on the number of stars and the name of the person.",
+        "parameters": {
+          "stars": {
+            "type": "int",
+            "description": "Name of the person"
+          },
+          "name": {
+            "type": "str",
+            "description": "Name of the person"
+          }
+        }
+      }
+    ],
+    "get_publisher_name_by_title": [
+      {
+        "name": "get_publisher_name_by_title",
+        "domain": "book_publishing_company",
+        "method": "GET",
+        "path": "/v1/book_publishing_company/publisher_name_by_title",
+        "description": "Retrieves the name of the publishing company associated with a given book title. The operation searches for the specified book title in the titles table and returns the corresponding publisher name from the publishers table.",
+        "parameters": {
+          "title": {
+            "type": "str",
+            "description": "Title of the book"
+          }
+        }
+      },
+      {
+        "name": "get_publisher_name_by_title",
+        "domain": "books",
+        "method": "GET",
+        "path": "/v1/books/publisher_name_by_title",
+        "description": "Retrieves the name of the publisher associated with a specific book title. The operation uses the provided book title to search for a match in the book database and returns the corresponding publisher name.",
+        "parameters": {
+          "title": {
+            "type": "str",
+            "description": "Title of the book"
+          }
+        }
+      }
+    ],
+    "get_order_count_by_city": [
+      {
+        "name": "get_order_count_by_city",
+        "domain": "book_publishing_company",
+        "method": "GET",
+        "path": "/v1/book_publishing_company/order_count_by_city",
+        "description": "Retrieves the total number of orders placed from a specified city. The operation calculates the count based on the provided city name, which is used to filter the sales data.",
+        "parameters": {
+          "city": {
+            "type": "str",
+            "description": "City name"
+          }
+        }
+      },
+      {
+        "name": "get_order_count_by_city",
+        "domain": "retail_world",
+        "method": "GET",
+        "path": "/v1/retail_world/order_count_by_employee_city",
+        "description": "Get the count of orders based on a specific employee city",
+        "parameters": {
+          "city": {
+            "type": "str",
+            "description": "City name"
+          }
+        }
+      }
+    ],
+    "get_order_count_by_customer": [
+      {
+        "name": "get_order_count_by_customer",
+        "domain": "books",
+        "method": "GET",
+        "path": "/v1/books/order_count_by_customer",
+        "description": "Retrieves the total number of orders placed by a customer identified by their first and last names. The endpoint uses the provided first and last names to filter the customer records and calculate the order count.",
+        "parameters": {
+          "first_name": {
+            "type": "str",
+            "description": "Last name of the customer"
+          },
+          "last_name": {
+            "type": "str",
+            "description": "Last name of the customer"
+          }
+        }
+      },
+      {
+        "name": "get_order_count_by_customer",
+        "domain": "retail_world",
+        "method": "GET",
+        "path": "/v1/retail_world/order_count_by_customer",
+        "description": "Get the count of orders for a specific customer",
+        "parameters": {
+          "company_name": {
+            "type": "str",
+            "description": "Company name of the customer"
+          }
+        }
+      }
+    ],
+    "get_top_publisher": [
+      {
+        "name": "get_top_publisher",
+        "domain": "books",
+        "method": "GET",
+        "path": "/v1/books/top_publisher",
+        "description": "Retrieves the name of the publisher with the highest number of books in the catalog. The operation ranks publishers by the count of their associated books and returns the top-ranked publisher.",
+        "parameters": {}
+      },
+      {
+        "name": "get_top_publisher",
+        "domain": "video_games",
+        "method": "GET",
+        "path": "/v1/video_games/top_publisher",
+        "description": "Retrieves the name of the publisher with the highest number of distinct video games. This operation identifies the publisher with the most games by counting the unique game IDs associated with each publisher and then selecting the top publisher based on this count.",
+        "parameters": {}
+      }
+    ],
+    "get_publisher_name_by_id": [
+      {
+        "name": "get_publisher_name_by_id",
+        "domain": "books",
+        "method": "GET",
+        "path": "/v1/books/publisher_name_by_id",
+        "description": "Retrieves the name of the publisher associated with the provided publisher ID. This operation allows you to look up the publisher's name using a unique identifier, enabling efficient data retrieval and validation.",
+        "parameters": {
+          "publisher_id": {
+            "type": "int",
+            "description": "ID of the publisher"
+          }
+        }
+      },
+      {
+        "name": "get_publisher_name_by_id",
+        "domain": "superhero",
+        "method": "GET",
+        "path": "/v1/superhero/publisher_name_by_id",
+        "description": "Retrieves the name of the publisher associated with a specific superhero, identified by their unique ID. The publisher name is obtained by joining the superhero and publisher tables using the publisher ID.",
+        "parameters": {
+          "superhero_id": {
+            "type": "int",
+            "description": "ID of the superhero"
+          }
+        }
+      }
+    ],
+    "get_street_names_by_city": [
+      {
+        "name": "get_street_names_by_city",
+        "domain": "books",
+        "method": "GET",
+        "path": "/v1/books/street_names_by_city",
+        "description": "Retrieves a list of street names within the specified city. The operation filters the address records based on the provided city name and returns the corresponding street names.",
+        "parameters": {
+          "city": {
+            "type": "str",
+            "description": "Name of the city"
+          }
+        }
+      },
+      {
+        "name": "get_street_names_by_city",
+        "domain": "restaurant",
+        "method": "GET",
+        "path": "/v1/restaurant/street_names_by_city",
+        "description": "Retrieves a list of street names within the specified city. The operation filters the available location data based on the provided city name and returns the corresponding street names.",
+        "parameters": {
+          "city": {
+            "type": "str",
+            "description": "City name"
+          }
+        }
+      }
+    ],
+    "get_distinct_cities": [
+      {
+        "name": "get_distinct_cities",
+        "domain": "books",
+        "method": "GET",
+        "path": "/v1/books/countries/distinct_cities",
+        "description": "Retrieves a list of unique cities within a specified country. The operation filters the address data based on the provided country name and returns only the distinct city names.",
+        "parameters": {
+          "country_name": {
+            "type": "str",
+            "description": "Country name"
+          }
+        }
+      },
+      {
+        "name": "get_distinct_cities",
+        "domain": "shipping",
+        "method": "GET",
+        "path": "/v1/shipping/distinct_cities_for_customer",
+        "description": "Retrieve a unique list of city names where a given customer has made shipments. The operation requires the customer's name as input to filter the shipment records and identify the distinct cities.",
+        "parameters": {
+          "cust_name": {
+            "type": "str",
+            "description": "Customer name"
+          }
+        }
+      },
+      {
+        "name": "get_distinct_cities",
+        "domain": "social_media",
+        "method": "GET",
+        "path": "/v1/social_media/distinct_cities_by_sentiment",
+        "description": "Retrieves a list of unique cities where the specified sentiment is found in Twitter data. The sentiment parameter determines the emotional tone to filter the cities by.",
+        "parameters": {
+          "sentiment": {
+            "type": "int",
+            "description": "Sentiment value"
+          }
+        }
+      }
+    ],
+    "get_address_details": [
+      {
+        "name": "get_address_details",
+        "domain": "books",
+        "method": "GET",
+        "path": "/v1/books/address_details_by_city",
+        "description": "Retrieves address details, including street number, street name, and country ID, for a specific city. The city name is provided as an input parameter.",
+        "parameters": {
+          "city": {
+            "type": "str",
+            "description": "City name"
+          }
+        }
+      },
+      {
+        "name": "get_address_details",
+        "domain": "works_cycles",
+        "method": "GET",
+        "path": "/v1/works_cycles/address_details_by_business_entity_id",
+        "description": "Retrieves the first and second lines of an address associated with a specific business entity. The business entity is identified by the provided BusinessEntityID.",
+        "parameters": {
+          "business_entity_id": {
+            "type": "int",
+            "description": "BusinessEntityID to filter the address details"
+          }
+        }
+      }
+    ],
+    "get_order_count": [
+      {
+        "name": "get_order_count",
+        "domain": "books",
+        "method": "GET",
+        "path": "/v1/books/order_count_by_date_pattern",
+        "description": "Retrieves the total number of orders placed in a specific month, as determined by the provided date pattern in 'YYYY-MM%' format.",
+        "parameters": {
+          "order_date_pattern": {
+            "type": "str",
+            "description": "Order date pattern in 'YYYY-MM%' format"
+          }
+        }
+      },
+      {
+        "name": "get_order_count",
+        "domain": "car_retails",
+        "method": "GET",
+        "path": "/v1/car_retails/order_count_by_status_and_country",
+        "description": "Retrieves the total number of orders that match a specific status and are associated with a particular country. The operation filters the orders based on the provided status and country parameters.",
+        "parameters": {
+          "status": {
+            "type": "str",
+            "description": "Country to filter the results"
+          },
+          "country": {
+            "type": "str",
+            "description": "Country to filter the results"
+          }
+        }
+      },
+      {
+        "name": "get_order_count",
+        "domain": "retail_world",
+        "method": "GET",
+        "path": "/v1/retail_world/order_count_by_country_year",
+        "description": "Get the count of orders shipped to a specific country in a specific year",
+        "parameters": {
+          "ship_country": {
+            "type": "str",
+            "description": "Year in which the order was shipped in 'YYYY' format"
+          },
+          "ship_year": {
+            "type": "str",
+            "description": "Year in which the order was shipped in 'YYYY' format"
+          }
+        }
+      },
+      {
+        "name": "get_order_count",
+        "domain": "retails",
+        "method": "GET",
+        "path": "/v1/retails/order_count_by_segment_priority",
+        "description": "Retrieves the total number of orders associated with a specific market segment and order priority. This operation provides a quantitative measure of order volume based on the given market segment and order priority, enabling users to analyze order trends and patterns.",
+        "parameters": {
+          "market_segment": {
+            "type": "str",
+            "description": "Order priority"
+          },
+          "order_priority": {
+            "type": "str",
+            "description": "Order priority"
+          }
+        }
+      },
+      {
+        "name": "get_order_count",
+        "domain": "superstore",
+        "method": "GET",
+        "path": "/v1/superstore/order_count_customer_ship_mode",
+        "description": "Retrieves the total number of orders associated with a given customer and ship mode. The operation requires the customer's name and the desired ship mode as input parameters to filter the results accordingly.",
+        "parameters": {
+          "customer_name": {
+            "type": "str",
+            "description": "Ship Mode"
+          },
+          "ship_mode": {
+            "type": "str",
+            "description": "Ship Mode"
+          }
+        }
+      }
+    ],
+    "get_customer_names": [
+      {
+        "name": "get_customer_names",
+        "domain": "books",
+        "method": "GET",
+        "path": "/v1/books/customer_names_by_last_name",
+        "description": "Retrieves the first and last names of customers whose last names match the provided pattern. The pattern should be provided in the format 'K%' to match last names starting with 'K'.",
+        "parameters": {
+          "last_name_pattern": {
+            "type": "str",
+            "description": "Last name pattern in 'K%' format"
+          }
+        }
+      },
+      {
+        "name": "get_customer_names",
+        "domain": "car_retails",
+        "method": "GET",
+        "path": "/v1/car_retails/customer_names_by_order_status",
+        "description": "Retrieves the names of customers who have orders with a specified status. The status parameter is used to filter the orders and identify the relevant customers.",
+        "parameters": {
+          "status": {
+            "type": "str",
+            "description": "Status of the order"
+          }
+        }
+      },
+      {
+        "name": "get_customer_names",
+        "domain": "movie_3",
+        "method": "GET",
+        "path": "/v1/movie_3/customer_names_by_active_status",
+        "description": "Retrieves the first and last names of customers based on their active status, with the option to limit the number of results returned. The active status parameter determines whether to include customers who are currently active or inactive. The limit parameter allows you to specify the maximum number of customer names to return.",
+        "parameters": {
+          "active": {
+            "type": "int",
+            "description": "Number of results to return"
+          },
+          "limit": {
+            "type": "int",
+            "description": "Number of results to return"
+          }
+        }
+      },
+      {
+        "name": "get_customer_names",
+        "domain": "retails",
+        "method": "GET",
+        "path": "/v1/retails/customer_names_acctbal_limit",
+        "description": "Retrieves a specified number of customer names with account balances below a given threshold. This operation is useful for identifying customers with lower account balances, which can be helpful for various business purposes such as targeted promotions or account management.",
+        "parameters": {
+          "acctbal": {
+            "type": "float",
+            "description": "Limit of results"
+          },
+          "limit": {
+            "type": "int",
+            "description": "Limit of results"
+          }
+        }
+      },
+      {
+        "name": "get_customer_names",
+        "domain": "shipping",
+        "method": "GET",
+        "path": "/v1/shipping/customer_names_by_city",
+        "description": "Retrieves the names of customers who have shipments to a specified city. The operation filters shipments by the provided city name and returns the corresponding customer names.",
+        "parameters": {
+          "city_name": {
+            "type": "str",
+            "description": "City name"
+          }
+        }
+      }
+    ],
+    "get_cities_by_country": [
+      {
+        "name": "get_cities_by_country",
+        "domain": "books",
+        "method": "GET",
+        "path": "/v1/books/cities_by_country_name",
+        "description": "Retrieves a list of cities located within a specified country. The operation filters the cities based on the provided country name.",
+        "parameters": {
+          "country_name": {
+            "type": "str",
+            "description": "Country name"
+          }
+        }
+      },
+      {
+        "name": "get_cities_by_country",
+        "domain": "movie_3",
+        "method": "GET",
+        "path": "/v1/movie_3/cities_by_country",
+        "description": "Retrieves a list of cities located within a specified country. The operation filters the city data based on the provided country parameter, returning only the cities that match the given country.",
+        "parameters": {
+          "country": {
+            "type": "str",
+            "description": "Country to look up the cities"
+          }
+        }
+      },
+      {
+        "name": "get_cities_by_country",
+        "domain": "social_media",
+        "method": "GET",
+        "path": "/v1/social_media/cities_by_country",
+        "description": "Retrieves a list of cities within a specified country. The operation filters the location data to exclude null city values and returns only those cities that belong to the provided country.",
+        "parameters": {
+          "country": {
+            "type": "str",
+            "description": "Country name"
+          }
+        }
+      }
+    ],
+    "get_customer_address": [
+      {
+        "name": "get_customer_address",
+        "domain": "books",
+        "method": "GET",
+        "path": "/v1/books/customer_address",
+        "description": "Retrieves the street number, street name, and city of a customer's address using their first and last name. The operation joins multiple tables to accurately locate the customer and their corresponding address details.",
+        "parameters": {
+          "first_name": {
+            "type": "str",
+            "description": "Last name of the customer"
+          },
+          "last_name": {
+            "type": "str",
+            "description": "Last name of the customer"
+          }
+        }
+      },
+      {
+        "name": "get_customer_address",
+        "domain": "car_retails",
+        "method": "GET",
+        "path": "/v1/car_retails/customer_address_by_order_number",
+        "description": "Retrieves the address of a customer associated with a specific order number. The order number is used to identify the customer and retrieve their address details, which include the first and second lines of the address.",
+        "parameters": {
+          "order_number": {
+            "type": "str",
+            "description": "Order number"
+          }
+        }
+      },
+      {
+        "name": "get_customer_address",
+        "domain": "movie_3",
+        "method": "GET",
+        "path": "/v1/movie_3/customer_address",
+        "description": "Retrieves the address of a customer using their first and last names. This operation fetches the address details from the address table, which is linked to the customer table via the address_id field. The customer's first and last names are used to filter the results.",
+        "parameters": {
+          "first_name": {
+            "type": "str",
+            "description": "Last name of the customer"
+          },
+          "last_name": {
+            "type": "str",
+            "description": "Last name of the customer"
+          }
+        }
+      }
+    ],
+    "get_earliest_publisher": [
+      {
+        "name": "get_earliest_publisher",
+        "domain": "books",
+        "method": "GET",
+        "path": "/v1/books/earliest_publisher",
+        "description": "Retrieves the name of the publisher associated with the book that has the earliest publication date. This operation returns the publisher's name as a single result.",
+        "parameters": {}
+      },
+      {
+        "name": "get_earliest_publisher",
+        "domain": "video_games",
+        "method": "GET",
+        "path": "/v1/video_games/earliest_publisher",
+        "description": "Retrieves the name of the publisher that released the earliest game. This operation identifies the publisher responsible for the game with the earliest release year, considering all available games and their respective platforms. The result is a single, distinct publisher name.",
+        "parameters": {}
+      }
+    ],
+    "get_customer_names_by_address": [
+      {
+        "name": "get_customer_names_by_address",
+        "domain": "books",
+        "method": "GET",
+        "path": "/v1/books/customer_names_by_address",
+        "description": "Retrieve a list of unique customer names associated with a specific address, identified by street number, street name, and city.",
+        "parameters": {
+          "street_number": {
+            "type": "int",
+            "description": "City"
+          },
+          "street_name": {
+            "type": "str",
+            "description": "City"
+          },
+          "city": {
+            "type": "str",
+            "description": "City"
+          }
+        }
+      },
+      {
+        "name": "get_customer_names_by_address",
+        "domain": "movie_3",
+        "method": "GET",
+        "path": "/v1/movie_3/customer_names_by_address",
+        "description": "Retrieves the first and last names of customers associated with a given address. The address is provided as an input parameter.",
+        "parameters": {
+          "address": {
+            "type": "str",
+            "description": "Address of the customer"
+          }
+        }
+      }
+    ],
+    "get_zip_codes": [
+      {
+        "name": "get_zip_codes",
+        "domain": "california_schools",
+        "method": "GET",
+        "path": "/v1/california_schools/zip_codes_by_district_and_charter_status",
+        "description": "Retrieves the zip codes of schools in a specific district based on their charter school status. The district is identified by its name, and the charter school status is determined by a binary value (1 for Yes, 0 for No).",
+        "parameters": {
+          "district_name": {
+            "type": "str",
+            "description": "Charter school status (1 for Yes, 0 for No)"
+          },
+          "charter_school_status": {
+            "type": "int",
+            "description": "Charter school status (1 for Yes, 0 for No)"
+          }
+        }
+      },
+      {
+        "name": "get_zip_codes",
+        "domain": "student_club",
+        "method": "GET",
+        "path": "/v1/student_club/zip_codes_by_expense_cost",
+        "description": "Retrieves the zip codes of members who have expenses below a specified cost. This operation allows you to filter members based on their expense cost, providing a list of zip codes that meet the specified criteria.",
+        "parameters": {
+          "cost": {
+            "type": "int",
+            "description": "Maximum cost of the expense"
+          }
+        }
+      }
+    ],
+    "get_employee_count_by_city": [
+      {
+        "name": "get_employee_count_by_city",
+        "domain": "car_retails",
+        "method": "GET",
+        "path": "/v1/car_retails/employee_count_by_city",
+        "description": "Retrieves the total number of employees working in a specified city. The city is identified by its name, which is provided as an input parameter.",
+        "parameters": {
+          "city": {
+            "type": "str",
+            "description": "City name"
+          }
+        }
+      },
+      {
+        "name": "get_employee_count_by_city",
+        "domain": "human_resources",
+        "method": "GET",
+        "path": "/v1/human_resources/employee_count_by_city",
+        "description": "Retrieves the total number of employees working in a specified city. The city is identified by the provided locationcity parameter.",
+        "parameters": {
+          "locationcity": {
+            "type": "str",
+            "description": "City location"
+          }
+        }
+      }
+    ],
+    "get_employee_count": [
+      {
+        "name": "get_employee_count",
+        "domain": "car_retails",
+        "method": "GET",
+        "path": "/v1/car_retails/employee_count_by_job_title_office_code",
+        "description": "Retrieves the total number of employees with a specified job title and office code. The response is based on the provided job title and office code parameters.",
+        "parameters": {
+          "job_title": {
+            "type": "str",
+            "description": "Office code of the employee"
+          },
+          "office_code": {
+            "type": "int",
+            "description": "Office code of the employee"
+          }
+        }
+      },
+      {
+        "name": "get_employee_count",
+        "domain": "human_resources",
+        "method": "GET",
+        "path": "/v1/human_resources/employee_count_by_position_performance_state",
+        "description": "Retrieves the total number of employees who hold a specific job title, have a certain performance rating, and are located in a particular state. The response is based on the provided position title, performance rating, and state.",
+        "parameters": {
+          "position_title": {
+            "type": "str",
+            "description": "State of the employee's location"
+          },
+          "performance": {
+            "type": "str",
+            "description": "State of the employee's location"
+          },
+          "state": {
+            "type": "str",
+            "description": "State of the employee's location"
+          }
+        }
+      },
+      {
+        "name": "get_employee_count",
+        "domain": "retail_world",
+        "method": "GET",
+        "path": "/v1/retail_world/employee_count_by_country_title",
+        "description": "Get the count of employees with a specific title in a specific country",
+        "parameters": {
+          "country": {
+            "type": "str",
+            "description": "Title of the employees"
+          },
+          "title": {
+            "type": "str",
+            "description": "Title of the employees"
+          }
+        }
+      },
+      {
+        "name": "get_employee_count",
+        "domain": "works_cycles",
+        "method": "GET",
+        "path": "/v1/works_cycles/employee_count_by_job_title_birth_date",
+        "description": "Retrieves the total number of employees with a specific job title and birth date who do not have a document summary. The job title and birth date are provided as input parameters.",
+        "parameters": {
+          "job_title": {
+            "type": "str",
+            "description": "Birth date of the employee in 'YYYY-MM-DD' format"
+          },
+          "birth_date": {
+            "type": "str",
+            "description": "Birth date of the employee in 'YYYY-MM-DD' format"
+          }
+        }
+      }
+    ],
+    "get_distinct_customer_names": [
+      {
+        "name": "get_distinct_customer_names",
+        "domain": "car_retails",
+        "method": "GET",
+        "path": "/v1/car_retails/distinct_customer_names_by_payment_amount",
+        "description": "Retrieves a list of unique customer names who have made payments exceeding a specified amount threshold. This operation is useful for identifying customers with significant spending patterns.",
+        "parameters": {
+          "amount": {
+            "type": "float",
+            "description": "Payment amount threshold"
+          }
+        }
+      },
+      {
+        "name": "get_distinct_customer_names",
+        "domain": "regional_sales",
+        "method": "GET",
+        "path": "/v1/regional_sales/distinct_customer_names_by_order_count_and_date",
+        "description": "Retrieve a list of unique customer names that have placed more than a specified number of orders on a given date pattern. The input parameters include the minimum order count and the order date pattern in '%%/%/YY' format.",
+        "parameters": {
+          "min_order_count": {
+            "type": "int",
+            "description": "Order date pattern in '%%/%/YY' format"
+          },
+          "order_date_pattern": {
+            "type": "str",
+            "description": "Order date pattern in '%%/%/YY' format"
+          }
+        }
+      },
+      {
+        "name": "get_distinct_customer_names",
+        "domain": "superstore",
+        "method": "GET",
+        "path": "/v1/superstore/distinct_customer_names",
+        "description": "Retrieve a unique list of customer names who have purchased a specific product on a given date in a particular region. The product name, order date, and region are required as input parameters to filter the results.",
+        "parameters": {
+          "product_name": {
+            "type": "str",
+            "description": "Region"
+          },
+          "order_date": {
+            "type": "str",
+            "description": "Region"
+          },
+          "region": {
+            "type": "str",
+            "description": "Region"
+          }
+        }
+      }
+    ],
+    "get_total_payment_amount": [
+      {
+        "name": "get_total_payment_amount",
+        "domain": "car_retails",
+        "method": "GET",
+        "path": "/v1/car_retails/total_payment_amount_by_country",
+        "description": "Retrieves the total payment amount made by customers from a specified country. The operation calculates the sum of all payments made by customers residing in the provided country.",
+        "parameters": {
+          "country": {
+            "type": "str",
+            "description": "Country of the customer"
+          }
+        }
+      },
+      {
+        "name": "get_total_payment_amount",
+        "domain": "movie_3",
+        "method": "GET",
+        "path": "/v1/movie_3/total_payment_amount",
+        "description": "Retrieves the total payment amount for a given month and year. The input parameter specifies the desired month and year in 'YYYY-MM' format. The operation calculates the sum of all payment amounts for the specified period.",
+        "parameters": {
+          "year_month": {
+            "type": "str",
+            "description": "Year and month in 'YYYY-MM' format"
+          }
+        }
+      }
+    ],
+    "get_count_countries": [
+      {
+        "name": "get_count_countries",
+        "domain": "car_retails",
+        "method": "GET",
+        "path": "/v1/car_retails/count_countries_by_order_status_country",
+        "description": "Get the count of countries for orders based on status and country",
+        "parameters": {
+          "status": {
+            "type": "str",
+            "description": "Count of statuses"
+          },
+          "country": {
+            "type": "str",
+            "description": "Count of statuses"
+          },
+          "count_status": {
+            "type": "int",
+            "description": "Count of statuses"
+          }
+        }
+      },
+      {
+        "name": "get_count_countries",
+        "domain": "world_development_indicators",
+        "method": "GET",
+        "path": "/v1/world_development_indicators/count_countries_by_region_indicator_year_value",
+        "description": "Retrieve the number of countries that meet the specified criteria: a particular region, indicator name, year, and value. The count is based on the intersection of countries that satisfy all conditions.",
+        "parameters": {
+          "region": {
+            "type": "str",
+            "description": "Value of the indicator"
+          },
+          "indicator_name": {
+            "type": "str",
+            "description": "Value of the indicator"
+          },
+          "year": {
+            "type": "int",
+            "description": "Value of the indicator"
+          },
+          "value": {
+            "type": "float",
+            "description": "Value of the indicator"
+          }
+        }
+      }
+    ],
+    "get_average_order_value": [
+      {
+        "name": "get_average_order_value",
+        "domain": "car_retails",
+        "method": "GET",
+        "path": "/v1/car_retails/average_order_value_by_status_country",
+        "description": "Retrieves the average order value for a specific order status and customer country. This operation calculates the total order value by summing the product of quantity ordered and price per unit, then dividing by the total number of orders for the given order status and customer country.",
+        "parameters": {
+          "status": {
+            "type": "str",
+            "description": "Country of the customer"
+          },
+          "country": {
+            "type": "str",
+            "description": "Country of the customer"
+          }
+        }
+      },
+      {
+        "name": "get_average_order_value",
+        "domain": "retail_world",
+        "method": "GET",
+        "path": "/v1/retail_world/average_order_value",
+        "description": "Get the average order value",
+        "parameters": {}
+      }
+    ],
+    "get_employee_names": [
+      {
+        "name": "get_employee_names",
+        "domain": "car_retails",
+        "method": "GET",
+        "path": "/v1/car_retails/employee_names_by_office_city",
+        "description": "Retrieves the first and last names of employees working in the specified office city. The city is provided as an input parameter.",
+        "parameters": {
+          "city": {
+            "type": "str",
+            "description": "City of the office"
+          }
+        }
+      },
+      {
+        "name": "get_employee_names",
+        "domain": "food_inspection_2",
+        "method": "GET",
+        "path": "/v1/food_inspection_2/employee_names_by_inspection_date_title",
+        "description": "Retrieve the unique first and last names of employees who performed inspections during a specific month and year and hold a particular job title. The input parameters include the inspection date in 'YYYY-MM' format and the employee's title.",
+        "parameters": {
+          "inspection_date": {
+            "type": "str",
+            "description": "Title of the employee"
+          },
+          "title": {
+            "type": "str",
+            "description": "Title of the employee"
+          }
+        }
+      },
+      {
+        "name": "get_employee_names",
+        "domain": "retail_world",
+        "method": "GET",
+        "path": "/v1/retail_world/employee_names_by_birthdate",
+        "description": "Retrieves the first and last names of employees who share a specific birth date. The birth date must be provided in 'YYYY-MM-DD HH:MM:SS' format.",
+        "parameters": {
+          "birth_date": {
+            "type": "str",
+            "description": "Birth date in 'YYYY-MM-DD HH:MM:SS' format"
+          }
+        }
+      },
+      {
+        "name": "get_employee_names",
+        "domain": "works_cycles",
+        "method": "GET",
+        "path": "/v1/works_cycles/employee_names_job_title_document_level_status",
+        "description": "Retrieve the full names of employees who hold a specific job title, have a certain document level, and possess a particular status. The results are grouped by first, middle, and last names.",
+        "parameters": {
+          "job_title": {
+            "type": "str",
+            "description": "Status"
+          },
+          "document_level": {
+            "type": "int",
+            "description": "Status"
+          },
+          "status": {
+            "type": "int",
+            "description": "Status"
+          }
+        }
+      }
+    ],
+    "get_employee_details": [
+      {
+        "name": "get_employee_details",
+        "domain": "car_retails",
+        "method": "GET",
+        "path": "/v1/car_retails/employee_details_by_office_city_job_title",
+        "description": "Retrieves the first name, last name, and email of employees who work in a specific office city and hold a particular job title. The city and job title are provided as input parameters.",
+        "parameters": {
+          "city": {
+            "type": "str",
+            "description": "Job title of the employee"
+          },
+          "job_title": {
+            "type": "str",
+            "description": "Job title of the employee"
+          }
+        }
+      },
+      {
+        "name": "get_employee_details",
+        "domain": "food_inspection_2",
+        "method": "GET",
+        "path": "/v1/food_inspection_2/employee_details_by_title_supervisor",
+        "description": "Retrieves the first and last names of employees who hold a specific job title and report to a designated supervisor. The operation requires the employee's title and the supervisor's first and last names as input parameters.",
+        "parameters": {
+          "title": {
+            "type": "str",
+            "description": "Last name of the supervisor"
+          },
+          "supervisor_first_name": {
+            "type": "str",
+            "description": "Last name of the supervisor"
+          },
+          "supervisor_last_name": {
+            "type": "str",
+            "description": "Last name of the supervisor"
+          }
+        }
+      },
+      {
+        "name": "get_employee_details",
+        "domain": "works_cycles",
+        "method": "GET",
+        "path": "/v1/works_cycles/employee_details_by_person_type",
+        "description": "Retrieves the first name, middle name, last name, and gender of employees based on the specified person type. The person type is a categorical identifier that distinguishes between different types of employees.",
+        "parameters": {
+          "person_type": {
+            "type": "str",
+            "description": "Person type (e.g., 'SP')"
+          }
+        }
+      }
+    ],
+    "get_customer_count": [
+      {
+        "name": "get_customer_count",
+        "domain": "car_retails",
+        "method": "GET",
+        "path": "/v1/car_retails/customer_count_by_credit_limit_country",
+        "description": "Retrieves the number of customers who have a credit limit below the specified value and reside in the provided country.",
+        "parameters": {
+          "credit_limit": {
+            "type": "int",
+            "description": "Country of the customer"
+          },
+          "country": {
+            "type": "str",
+            "description": "Country of the customer"
+          }
+        }
+      },
+      {
+        "name": "get_customer_count",
+        "domain": "movie_3",
+        "method": "GET",
+        "path": "/v1/movie_3/customer_count_by_name_return_date",
+        "description": "Get the count of customers with a specific first name, last name, return month, and return year",
+        "parameters": {
+          "first_name": {
+            "type": "str",
+            "description": "Return year in 'YYYY' format"
+          },
+          "last_name": {
+            "type": "str",
+            "description": "Return year in 'YYYY' format"
+          },
+          "return_month": {
+            "type": "str",
+            "description": "Return year in 'YYYY' format"
+          },
+          "return_year": {
+            "type": "str",
+            "description": "Return year in 'YYYY' format"
+          }
+        }
+      },
+      {
+        "name": "get_customer_count",
+        "domain": "retail_world",
+        "method": "GET",
+        "path": "/v1/retail_world/customer_count_by_city",
+        "description": "Retrieves the total number of customers residing in a specified city. The city is provided as an input parameter.",
+        "parameters": {
+          "city": {
+            "type": "str",
+            "description": "City name"
+          }
+        }
+      },
+      {
+        "name": "get_customer_count",
+        "domain": "retails",
+        "method": "GET",
+        "path": "/v1/retails/customer_count_by_nation",
+        "description": "Retrieves the total number of customers associated with a specific nation. The nation is identified by its name, which is provided as an input parameter.",
+        "parameters": {
+          "nation_name": {
+            "type": "str",
+            "description": "Name of the nation"
+          }
+        }
+      },
+      {
+        "name": "get_customer_count",
+        "domain": "software_company",
+        "method": "GET",
+        "path": "/v1/software_company/customer_count_by_age_marital_gender_income",
+        "description": "Retrieve the number of customers within a specified age range, marital status, gender, and income bracket. This operation provides a detailed breakdown of customer demographics, enabling targeted marketing and segmentation strategies.",
+        "parameters": {
+          "min_age": {
+            "type": "int",
+            "description": "Maximum income in thousands"
+          },
+          "max_age": {
+            "type": "int",
+            "description": "Maximum income in thousands"
+          },
+          "marital_status": {
+            "type": "str",
+            "description": "Maximum income in thousands"
+          },
+          "sex": {
+            "type": "str",
+            "description": "Maximum income in thousands"
+          },
+          "min_income": {
+            "type": "int",
+            "description": "Maximum income in thousands"
+          },
+          "max_income": {
+            "type": "int",
+            "description": "Maximum income in thousands"
+          }
+        }
+      }
+    ],
+    "get_top_products_by_stock": [
+      {
+        "name": "get_top_products_by_stock",
+        "domain": "car_retails",
+        "method": "GET",
+        "path": "/v1/car_retails/top_products_by_stock",
+        "description": "Retrieves the top 5 products with the highest stock quantities from a specified product line. The product line is determined by the provided input parameter.",
+        "parameters": {
+          "product_line": {
+            "type": "str",
+            "description": "Product line"
+          }
+        }
+      },
+      {
+        "name": "get_top_products_by_stock",
+        "domain": "retail_world",
+        "method": "GET",
+        "path": "/v1/retail_world/top_products_by_stock",
+        "description": "Get the top products by units in stock",
+        "parameters": {
+          "limit": {
+            "type": "int",
+            "description": "Number of top products to retrieve"
+          }
+        }
+      }
+    ],
+    "get_average_profit_margin": [
+      {
+        "name": "get_average_profit_margin",
+        "domain": "car_retails",
+        "method": "GET",
+        "path": "/v1/car_retails/average_profit_margin",
+        "description": "Retrieves the average profit margin for a specific product by calculating the sum of the difference between the selling price and the purchase price for each order detail, then dividing by the total number of orders for that product.",
+        "parameters": {
+          "product_name": {
+            "type": "str",
+            "description": "Name of the product"
+          }
+        }
+      },
+      {
+        "name": "get_average_profit_margin",
+        "domain": "regional_sales",
+        "method": "GET",
+        "path": "/v1/regional_sales/average_profit_margin",
+        "description": "Retrieves the average profit margin for a specific product sold through a particular sales channel. The calculation is based on the difference between the unit price and unit cost of each sale, divided by the total number of sales for the specified product and sales channel.",
+        "parameters": {
+          "product_name": {
+            "type": "str",
+            "description": "Sales channel"
+          },
+          "sales_channel": {
+            "type": "str",
+            "description": "Sales channel"
+          }
+        }
+      },
+      {
+        "name": "get_average_profit_margin",
+        "domain": "works_cycles",
+        "method": "GET",
+        "path": "/v1/works_cycles/average_profit_margin",
+        "description": "Retrieves the average profit margin for products within a specified category. The calculation is based on the sum of the difference between the list price and standard cost of each product, divided by the total count of products in the category. The category is identified by its name.",
+        "parameters": {
+          "category_name": {
+            "type": "str",
+            "description": "Name of the product category"
+          }
+        }
+      }
+    ],
+    "get_payment_amount": [
+      {
+        "name": "get_payment_amount",
+        "domain": "car_retails",
+        "method": "GET",
+        "path": "/v1/car_retails/payment_amount_by_customer_and_date",
+        "description": "Retrieves the total payment amount made by a specific customer on a given date. The operation requires the customer's name and the payment date in 'YYYY-MM-DD' format to accurately fetch the payment amount.",
+        "parameters": {
+          "customer_name": {
+            "type": "str",
+            "description": "Payment date in 'YYYY-MM-DD' format"
+          },
+          "payment_date": {
+            "type": "str",
+            "description": "Payment date in 'YYYY-MM-DD' format"
+          }
+        }
+      },
+      {
+        "name": "get_payment_amount",
+        "domain": "movie_3",
+        "method": "GET",
+        "path": "/v1/movie_3/payment_amount_by_rental_date_customer_id",
+        "description": "Retrieves the payment amount associated with a specific rental date and customer ID. The operation filters payments based on the provided rental date and customer ID, returning the corresponding payment amount.",
+        "parameters": {
+          "rental_date": {
+            "type": "str",
+            "description": "Customer ID"
+          },
+          "customer_id": {
+            "type": "int",
+            "description": "Customer ID"
+          }
+        }
+      }
+    ],
+    "get_most_recent_product": [
+      {
+        "name": "get_most_recent_product",
+        "domain": "car_retails",
+        "method": "GET",
+        "path": "/v1/car_retails/most_recent_product_by_customer",
+        "description": "Retrieves the name of the most recent product ordered by a specific customer. The operation uses the provided customer number to identify the customer and returns the name of the product from the most recent order. The order date is used to determine the most recent order.",
+        "parameters": {
+          "customer_number": {
+            "type": "str",
+            "description": "Customer number"
+          }
+        }
+      },
+      {
+        "name": "get_most_recent_product",
+        "domain": "superstore",
+        "method": "GET",
+        "path": "/v1/superstore/most_recent_product_customer",
+        "description": "Retrieves the name of the most recent product ordered by the specified customer. The operation uses the customer's name to identify their orders and returns the name of the product from the most recent order.",
+        "parameters": {
+          "customer_name": {
+            "type": "str",
+            "description": "Name of the customer"
+          }
+        }
+      }
+    ],
+    "get_product_names": [
+      {
+        "name": "get_product_names",
+        "domain": "car_retails",
+        "method": "GET",
+        "path": "/v1/car_retails/product_names_by_customer_order_date",
+        "description": "Retrieves the names of products ordered by a specific customer on a given date. The operation requires the customer's name and the order date in 'YYYY-MM-DD' format as input parameters.",
+        "parameters": {
+          "customer_name": {
+            "type": "str",
+            "description": "Order date in 'YYYY-MM-DD' format"
+          },
+          "order_date": {
+            "type": "str",
+            "description": "Order date in 'YYYY-MM-DD' format"
+          }
+        }
+      },
+      {
+        "name": "get_product_names",
+        "domain": "retail_world",
+        "method": "GET",
+        "path": "/v1/retail_world/product_names_by_country_and_year",
+        "description": "Get product names for customers in a specific country and order year",
+        "parameters": {
+          "country": {
+            "type": "str",
+            "description": "Year of the order in 'YYYY' format"
+          },
+          "order_year": {
+            "type": "str",
+            "description": "Year of the order in 'YYYY' format"
+          }
+        }
+      },
+      {
+        "name": "get_product_names",
+        "domain": "works_cycles",
+        "method": "GET",
+        "path": "/v1/works_cycles/product_names_by_make_flag_and_on_order_qty",
+        "description": "Retrieves the names of products that match a specified make flag and on-order quantity, or include those with a null on-order quantity. The make flag is a binary value indicating whether the product is made in-house or not. The on-order quantity represents the number of units currently on order. If the null_on_order_qty parameter is set to true, the operation will also return products with a null on-order quantity.",
+        "parameters": {
+          "make_flag": {
+            "type": "int",
+            "description": "Include null on order quantity"
+          },
+          "on_order_qty": {
+            "type": "int",
+            "description": "Include null on order quantity"
+          },
+          "null_on_order_qty": {
+            "type": "bool",
+            "description": "Include null on order quantity"
+          }
+        }
+      }
+    ],
+    "get_most_expensive_product": [
+      {
+        "name": "get_most_expensive_product",
+        "domain": "car_retails",
+        "method": "GET",
+        "path": "/v1/car_retails/most_expensive_product_by_customer",
+        "description": "Retrieves the product with the highest total cost that a specific customer has purchased. The product is identified by comparing the total cost of each product (price per unit multiplied by quantity ordered) for the given customer. The total cost is calculated based on the customer's order history.",
+        "parameters": {
+          "customer_name": {
+            "type": "str",
+            "description": "Name of the customer"
+          }
+        }
+      },
+      {
+        "name": "get_most_expensive_product",
+        "domain": "sales",
+        "method": "GET",
+        "path": "/v1/sales/most_expensive_product",
+        "description": "Get the name of the most expensive product",
+        "parameters": {}
+      }
+    ],
+    "get_highest_profit_margin_product": [
+      {
+        "name": "get_highest_profit_margin_product",
+        "domain": "car_retails",
+        "method": "GET",
+        "path": "/v1/car_retails/highest_profit_margin_product",
+        "description": "Retrieves the product with the highest profit margin from a specified product line. The profit margin is calculated as the difference between the Manufacturer's Suggested Retail Price (MSRP) and the buy price. The product line is determined by the provided input parameter.",
+        "parameters": {
+          "product_line": {
+            "type": "str",
+            "description": "Product line"
+          }
+        }
+      },
+      {
+        "name": "get_highest_profit_margin_product",
+        "domain": "works_cycles",
+        "method": "GET",
+        "path": "/v1/works_cycles/highest_profit_margin_product",
+        "description": "Retrieves the product with the highest total profit margin, calculated as the difference between the list price and standard cost, multiplied by the total quantity sold. The number of results can be limited by specifying the 'limit' parameter.",
+        "parameters": {
+          "limit": {
+            "type": "int",
+            "description": "Limit the number of results"
+          }
+        }
+      }
+    ],
+    "get_top_expensive_products": [
+      {
+        "name": "get_top_expensive_products",
+        "domain": "car_retails",
+        "method": "GET",
+        "path": "/v1/car_retails/top_expensive_products",
+        "description": "Retrieves the names of the top three most expensive products, based on the highest price per unit. The products are determined by comparing the prices of all items in the order details.",
+        "parameters": {}
+      },
+      {
+        "name": "get_top_expensive_products",
+        "domain": "works_cycles",
+        "method": "GET",
+        "path": "/v1/works_cycles/top_expensive_products",
+        "description": "Retrieves the names of the top N most expensive products, where N is determined by the provided limit parameter. The products are ranked by their list prices in descending order.",
+        "parameters": {
+          "limit": {
+            "type": "int",
+            "description": "Number of top expensive products to retrieve"
+          }
+        }
+      }
+    ],
+    "get_top_5_products": [
+      {
+        "name": "get_top_5_products",
+        "domain": "car_retails",
+        "method": "GET",
+        "path": "/v1/car_retails/top_5_products_by_quantity",
+        "description": "Retrieves the top 5 products with the lowest total quantity ordered. The products are ranked based on the sum of their respective quantities ordered, with the least ordered product appearing first. This operation does not require any input parameters.",
+        "parameters": {}
+      },
+      {
+        "name": "get_top_5_products",
+        "domain": "sales",
+        "method": "GET",
+        "path": "/v1/sales/top_5_products_by_price",
+        "description": "Retrieves the identifiers of the five most expensive products in the catalog.",
+        "parameters": {}
+      }
+    ],
+    "get_total_sales_amount": [
+      {
+        "name": "get_total_sales_amount",
+        "domain": "car_retails",
+        "method": "GET",
+        "path": "/v1/car_retails/total_sales_amount",
+        "description": "Retrieves the total sales amount for a specific product line, customer, and order status. This operation calculates the sum of the product of the price and quantity ordered for the specified product line, customer, and order status. The input parameters allow filtering the results based on the product line, customer name, and order status.",
+        "parameters": {
+          "product_line": {
+            "type": "str",
+            "description": "Order status to filter the results"
+          },
+          "customer_name": {
+            "type": "str",
+            "description": "Order status to filter the results"
+          },
+          "status": {
+            "type": "str",
+            "description": "Order status to filter the results"
+          }
+        }
+      },
+      {
+        "name": "get_total_sales_amount",
+        "domain": "retail_world",
+        "method": "GET",
+        "path": "/v1/retail_world/total_sales_amount_by_product",
+        "description": "Get the total sales amount for a specific product",
+        "parameters": {
+          "product_name": {
+            "type": "str",
+            "description": "Name of the product"
+          }
+        }
+      },
+      {
+        "name": "get_total_sales_amount",
+        "domain": "sales",
+        "method": "GET",
+        "path": "/v1/sales/total_sales_amount_for_customer",
+        "description": "Retrieves the total sales amount for a customer based on their first name. This operation calculates the sum of the product of the price and quantity for all sales made by the customer, providing a comprehensive view of their total sales value.",
+        "parameters": {
+          "first_name": {
+            "type": "str",
+            "description": "First name of the customer"
+          }
+        }
+      }
+    ],
+    "get_average_price_by_country": [
+      {
+        "name": "get_average_price_by_country",
+        "domain": "cars",
+        "method": "GET",
+        "path": "/v1/cars/average_price_by_country",
+        "description": "Retrieves the average price of cars produced in a specified country. The calculation is based on the prices of all cars from the given country, as recorded in the price and production tables. The country of origin is provided as an input parameter.",
+        "parameters": {
+          "country": {
+            "type": "str",
+            "description": "Country of origin"
+          }
+        }
+      },
+      {
+        "name": "get_average_price_by_country",
+        "domain": "debit_card_specializing",
+        "method": "GET",
+        "path": "/v1/debit_card_specializing/average_price_by_country",
+        "description": "Retrieves the average price of transactions conducted in a specified country. The calculation is based on a dataset of transactions and their associated gas station information. The country is identified using its code (e.g., 'CZE').",
+        "parameters": {
+          "country": {
+            "type": "str",
+            "description": "Country code (e.g., 'CZE')"
+          }
+        }
+      }
+    ],
+    "get_average_weight": [
+      {
+        "name": "get_average_weight",
+        "domain": "cars",
+        "method": "GET",
+        "path": "/v1/cars/average_weight_by_year_cylinders_country",
+        "description": "Retrieve the average weight of cars manufactured within a specified range of model years, possessing a certain number of cylinders, and produced in a particular country.",
+        "parameters": {
+          "start_year": {
+            "type": "int",
+            "description": "Country of production"
+          },
+          "end_year": {
+            "type": "int",
+            "description": "Country of production"
+          },
+          "cylinders": {
+            "type": "int",
+            "description": "Country of production"
+          },
+          "country": {
+            "type": "str",
+            "description": "Country of production"
+          }
+        }
+      },
+      {
+        "name": "get_average_weight",
+        "domain": "shipping",
+        "method": "GET",
+        "path": "/v1/shipping/average_weight_for_customer",
+        "description": "Retrieves the average weight of shipments associated with a particular customer. The customer is identified by their name, which is provided as an input parameter.",
+        "parameters": {
+          "cust_name": {
+            "type": "str",
+            "description": "Customer name"
+          }
+        }
+      }
+    ],
+    "get_case_details": [
+      {
+        "name": "get_case_details",
+        "domain": "chicago_crime",
+        "method": "GET",
+        "path": "/v1/chicago_crime/case_details_by_secondary_description",
+        "description": "Retrieves case details, including case number, latitude, and longitude, for crimes that match the provided secondary description. The secondary description is a specific categorization of the crime.",
+        "parameters": {
+          "secondary_description": {
+            "type": "str",
+            "description": "Secondary description of the crime"
+          }
+        }
+      },
+      {
+        "name": "get_case_details",
+        "domain": "shooting",
+        "method": "GET",
+        "path": "/v1/shooting/case_details_by_officer_name",
+        "description": "Retrieves the case number, race, and gender of subjects involved in cases where the specified officer was present. The officer is identified by their first and last names.",
+        "parameters": {
+          "first_name": {
+            "type": "str",
+            "description": "Last name of the officer"
+          },
+          "last_name": {
+            "type": "str",
+            "description": "Last name of the officer"
+          }
+        }
+      }
+    ],
+    "get_person_count": [
+      {
+        "name": "get_person_count",
+        "domain": "computer_student",
+        "method": "GET",
+        "path": "/v1/computer_student/person_count_by_position_phase",
+        "description": "Retrieves the total number of individuals who hold a certain position and are currently in a specific phase. The position and phase statuses are represented as binary values (0 or 1).",
+        "parameters": {
+          "has_position": {
+            "type": "int",
+            "description": "Phase status of the person (0 or 1)"
+          },
+          "in_phase": {
+            "type": "int",
+            "description": "Phase status of the person (0 or 1)"
+          }
+        }
+      },
+      {
+        "name": "get_person_count",
+        "domain": "simpson_episodes",
+        "method": "GET",
+        "path": "/v1/simpson_episodes/person_count_by_height_country",
+        "description": "Retrieves the number of individuals who are taller than the specified height and hail from the given country. The height is provided in meters, and the country is specified by its name.",
+        "parameters": {
+          "height_meters": {
+            "type": "float",
+            "description": "Country of birth"
+          },
+          "birth_country": {
+            "type": "str",
+            "description": "Country of birth"
+          }
+        }
+      }
+    ],
+    "get_male_to_female_ratio": [
+      {
+        "name": "get_male_to_female_ratio",
+        "domain": "cs_semester",
+        "method": "GET",
+        "path": "/v1/cs_semester/male_to_female_prof_ratio",
+        "description": "Retrieves the ratio of male to female professors in the database. This operation calculates the proportion of male professors to female professors, providing a statistical comparison of gender distribution among faculty members.",
+        "parameters": {}
+      },
+      {
+        "name": "get_male_to_female_ratio",
+        "domain": "shooting",
+        "method": "GET",
+        "path": "/v1/shooting/male_to_female_ratio_by_race",
+        "description": "Retrieves the ratio of male to female officers for a specified race. This operation calculates the proportion of male officers to female officers based on the provided gender parameters and race. The result is a numerical value representing the ratio of male to female officers of the given race.",
+        "parameters": {
+          "gender_m": {
+            "type": "str",
+            "description": "Race of the officers"
+          },
+          "gender_f": {
+            "type": "str",
+            "description": "Race of the officers"
+          },
+          "race": {
+            "type": "str",
+            "description": "Race of the officers"
+          }
+        }
+      }
+    ],
+    "get_transaction_count": [
+      {
+        "name": "get_transaction_count",
+        "domain": "debit_card_specializing",
+        "method": "GET",
+        "path": "/v1/debit_card_specializing/transaction_count",
+        "description": "Retrieves the total number of transactions that occurred within a specific date, time range, and country. The date must be provided in 'YYYY-MM-DD' format, while the start and end times should be given in 'HH:MM:SS' format. The country is identified using its code.",
+        "parameters": {
+          "date": {
+            "type": "str",
+            "description": "Country code"
+          },
+          "start_time": {
+            "type": "str",
+            "description": "Country code"
+          },
+          "end_time": {
+            "type": "str",
+            "description": "Country code"
+          },
+          "country": {
+            "type": "str",
+            "description": "Country code"
+          }
+        }
+      },
+      {
+        "name": "get_transaction_count",
+        "domain": "works_cycles",
+        "method": "GET",
+        "path": "/v1/works_cycles/transaction_count_by_product_line",
+        "description": "Retrieves the total number of transactions associated with a specific product line. The product line is identified by the provided input parameter.",
+        "parameters": {
+          "product_line": {
+            "type": "str",
+            "description": "Product line"
+          }
+        }
+      }
+    ],
+    "get_count_movies_by_director": [
+      {
+        "name": "get_count_movies_by_director",
+        "domain": "disney",
+        "method": "GET",
+        "path": "/v1/disney/count_movies_by_director",
+        "description": "Retrieve the total number of movies directed by a given director. The operation requires the director's name as input and returns the corresponding count.",
+        "parameters": {
+          "director": {
+            "type": "str",
+            "description": "Name of the director"
+          }
+        }
+      },
+      {
+        "name": "get_count_movies_by_director",
+        "domain": "movie_platform",
+        "method": "GET",
+        "path": "/v1/movie_platform/count_movies_by_director",
+        "description": "Retrieves the total number of movies directed by a given director. The director's name is used to filter the movies and calculate the count.",
+        "parameters": {
+          "director_name": {
+            "type": "str",
+            "description": "Name of the director"
+          }
+        }
+      }
+    ],
+    "get_movie_count": [
+      {
+        "name": "get_movie_count",
+        "domain": "disney",
+        "method": "GET",
+        "path": "/v1/disney/movie_count_by_rating_genre_release_date",
+        "description": "Retrieves the number of movies that match a specified MPAA rating, genre, and release date range. The response includes the total count of movies that meet the provided criteria.",
+        "parameters": {
+          "mpaa_rating": {
+            "type": "str",
+            "description": "End year of the release date range"
+          },
+          "genre": {
+            "type": "str",
+            "description": "End year of the release date range"
+          },
+          "start_year": {
+            "type": "int",
+            "description": "End year of the release date range"
+          },
+          "end_year": {
+            "type": "int",
+            "description": "End year of the release date range"
+          }
+        }
+      },
+      {
+        "name": "get_movie_count",
+        "domain": "movielens",
+        "method": "GET",
+        "path": "/v1/movielens/movie_count_by_country_and_rating",
+        "description": "Get the count of movies from a specific country with a rating below a specified value",
+        "parameters": {
+          "country": {
+            "type": "str",
+            "description": "Maximum rating of the movie"
+          },
+          "max_rating": {
+            "type": "float",
+            "description": "Maximum rating of the movie"
+          }
+        }
+      }
+    ],
+    "get_directors_by_year_range": [
+      {
+        "name": "get_directors_by_year_range",
+        "domain": "disney",
+        "method": "GET",
+        "path": "/v1/disney/directors_by_year_range",
+        "description": "Retrieves a list of directors who have directed movies released within a specified year range. The range is defined by the start and end years provided as input parameters. The operation returns a distinct list of directors, grouped by their names.",
+        "parameters": {
+          "start_year": {
+            "type": "int",
+            "description": "End year of the range"
+          },
+          "end_year": {
+            "type": "int",
+            "description": "End year of the range"
+          }
+        }
+      },
+      {
+        "name": "get_directors_by_year_range",
+        "domain": "movie_platform",
+        "method": "GET",
+        "path": "/v1/movie_platform/directors_by_year_range",
+        "description": "Retrieve the names of directors who have directed more than a specified number of movies within a given year range. The operation filters movies based on their release year and counts the number of movies directed by each director. It then returns the names of directors who meet the specified minimum number of movies directed within the provided year range.",
+        "parameters": {
+          "start_year": {
+            "type": "int",
+            "description": "Minimum number of movies directed"
+          },
+          "end_year": {
+            "type": "int",
+            "description": "Minimum number of movies directed"
+          },
+          "min_movies": {
+            "type": "int",
+            "description": "Minimum number of movies directed"
+          }
+        }
+      }
+    ],
+    "get_distinct_vendor_names": [
+      {
+        "name": "get_distinct_vendor_names",
+        "domain": "donor",
+        "method": "GET",
+        "path": "/v1/donor/distinct_vendor_names",
+        "description": "Retrieves a unique list of vendor names associated with a specific essay title. The operation filters resources based on the essay title and returns the distinct vendor names linked to those resources.",
+        "parameters": {
+          "title": {
+            "type": "str",
+            "description": "Essay title"
+          }
+        }
+      },
+      {
+        "name": "get_distinct_vendor_names",
+        "domain": "works_cycles",
+        "method": "GET",
+        "path": "/v1/works_cycles/distinct_vendor_names",
+        "description": "Retrieve a unique list of vendor names that match the specified product make flag, style, and subcategory name. This operation filters products based on the provided parameters and returns the distinct names of vendors associated with those products.",
+        "parameters": {
+          "make_flag": {
+            "type": "int",
+            "description": "Name of the product subcategory"
+          },
+          "style": {
+            "type": "str",
+            "description": "Name of the product subcategory"
+          },
+          "subcategory_name": {
+            "type": "str",
+            "description": "Name of the product subcategory"
+          }
+        }
+      }
+    ],
+    "get_match_count": [
+      {
+        "name": "get_match_count",
+        "domain": "european_football_1",
+        "method": "GET",
+        "path": "/v1/european_football_1/match_count_season_away_team_ftr",
+        "description": "Retrieve the total number of matches played in a given season, by a specific away team, and with a particular full-time result. This operation provides a quantitative overview of matches based on the provided criteria.",
+        "parameters": {
+          "season": {
+            "type": "int",
+            "description": "Full-time result (e.g., 'H', 'A', 'D')"
+          },
+          "away_team": {
+            "type": "str",
+            "description": "Full-time result (e.g., 'H', 'A', 'D')"
+          },
+          "ftr": {
+            "type": "str",
+            "description": "Full-time result (e.g., 'H', 'A', 'D')"
+          }
+        }
+      },
+      {
+        "name": "get_match_count",
+        "domain": "european_football_2",
+        "method": "GET",
+        "path": "/v1/european_football_2/match_count_league_season",
+        "description": "Retrieves the total number of matches played in a specific football league during a given season. The league is identified by its name, and the season is specified in the 'YYYY/YYYY' format.",
+        "parameters": {
+          "league_name": {
+            "type": "str",
+            "description": "Season in 'YYYY/YYYY' format"
+          },
+          "season": {
+            "type": "str",
+            "description": "Season in 'YYYY/YYYY' format"
+          }
+        }
+      }
+    ],
+    "get_division_percentage": [
+      {
+        "name": "get_division_percentage",
+        "domain": "european_football_1",
+        "method": "GET",
+        "path": "/v1/european_football_1/division_percentage_by_country",
+        "description": "Retrieves the percentage of football divisions located in a specified European country. The calculation is based on the total number of divisions in the database.",
+        "parameters": {
+          "country": {
+            "type": "str",
+            "description": "Country name"
+          }
+        }
+      },
+      {
+        "name": "get_division_percentage",
+        "domain": "retail_complains",
+        "method": "GET",
+        "path": "/v1/retail_complains/division_percentage_by_stars",
+        "description": "Retrieves the percentage of reviews with a specific star rating that belong to a given division. This operation calculates the proportion of reviews from a particular division with a specified star rating, out of all reviews in the database. The division is identified by its name, and the star rating is a numerical value.",
+        "parameters": {
+          "division": {
+            "type": "str",
+            "description": "Star rating of the product"
+          },
+          "stars": {
+            "type": "int",
+            "description": "Star rating of the product"
+          }
+        }
+      }
+    ],
+    "get_win_percentage_difference": [
+      {
+        "name": "get_win_percentage_difference",
+        "domain": "european_football_1",
+        "method": "GET",
+        "path": "/v1/european_football_1/win_percentage_difference",
+        "description": "Retrieves the difference in home and away win percentages for a specified season. The calculation is based on the total number of home and away wins divided by the total number of matches played in the given season.",
+        "parameters": {
+          "season": {
+            "type": "int",
+            "description": "Season of the matches"
+          }
+        }
+      },
+      {
+        "name": "get_win_percentage_difference",
+        "domain": "hockey",
+        "method": "GET",
+        "path": "/v1/hockey/win_percentage_difference",
+        "description": "Retrieve the difference in win percentage for a specific team between two given years, under the guidance of a particular coach. The calculation considers the total wins and losses of the team in each year.",
+        "parameters": {
+          "year1": {
+            "type": "int",
+            "description": "Last name of the coach"
+          },
+          "year2": {
+            "type": "int",
+            "description": "Last name of the coach"
+          },
+          "team_name": {
+            "type": "str",
+            "description": "Last name of the coach"
+          },
+          "coach_first_name": {
+            "type": "str",
+            "description": "Last name of the coach"
+          },
+          "coach_last_name": {
+            "type": "str",
+            "description": "Last name of the coach"
+          }
+        }
+      },
+      {
+        "name": "get_win_percentage_difference",
+        "domain": "professional_basketball",
+        "method": "GET",
+        "path": "/v1/professional_basketball/win_percentage_difference",
+        "description": "Retrieves the difference in win percentage for a specific team between two given years. The operation calculates the win percentage for each year by dividing the total number of games won by the team in that year by the total number of games played by the team in that year. The result is then subtracted to find the difference in win percentage between the two years.",
+        "parameters": {
+          "year1": {
+            "type": "int",
+            "description": "Team ID"
+          },
+          "year2": {
+            "type": "int",
+            "description": "Team ID"
+          },
+          "tmIDWinner": {
+            "type": "str",
+            "description": "Team ID"
+          }
+        }
+      }
+    ],
+    "get_tallest_player": [
+      {
+        "name": "get_tallest_player",
+        "domain": "european_football_2",
+        "method": "GET",
+        "path": "/v1/european_football_2/tallest_player",
+        "description": "Retrieves the name of the tallest player(s) from the database, with the option to limit the number of results returned.",
+        "parameters": {
+          "limit": {
+            "type": "int",
+            "description": "Limit the number of results"
+          }
+        }
+      },
+      {
+        "name": "get_tallest_player",
+        "domain": "hockey",
+        "method": "GET",
+        "path": "/v1/hockey/tallest_player",
+        "description": "Get the tallest player's nickname and last NHL season",
+        "parameters": {
+          "limit": {
+            "type": "int",
+            "description": "Limit the number of results returned"
+          }
+        }
+      },
+      {
+        "name": "get_tallest_player",
+        "domain": "ice_hockey_draft",
+        "method": "GET",
+        "path": "/v1/ice_hockey_draft/tallest_player",
+        "description": "Retrieves the name of the tallest ice hockey player based on their height in centimeters. The operation sorts players by height in descending order and returns the name of the player with the highest height value.",
+        "parameters": {}
+      },
+      {
+        "name": "get_tallest_player",
+        "domain": "professional_basketball",
+        "method": "GET",
+        "path": "/v1/professional_basketball/tallest_player_team_year",
+        "description": "Retrieves the tallest player(s) from a specified team who played after a given year. The number of results returned can be limited by the user.",
+        "parameters": {
+          "team_name": {
+            "type": "str",
+            "description": "Number of results to return"
+          },
+          "year": {
+            "type": "int",
+            "description": "Number of results to return"
+          },
+          "limit": {
+            "type": "int",
+            "description": "Number of results to return"
+          }
+        }
+      }
+    ],
+    "get_players_taller_than": [
+      {
+        "name": "get_players_taller_than",
+        "domain": "european_football_2",
+        "method": "GET",
+        "path": "/v1/european_football_2/players_taller_than",
+        "description": "Retrieves the names of European football players who are taller than the specified height in centimeters. This operation allows you to filter players based on their height, providing a list of those who exceed the given threshold.",
+        "parameters": {
+          "height": {
+            "type": "int",
+            "description": "Height of the player in cm"
+          }
+        }
+      },
+      {
+        "name": "get_players_taller_than",
+        "domain": "ice_hockey_draft",
+        "method": "GET",
+        "path": "/v1/ice_hockey_draft/players_taller_than",
+        "description": "",
+        "parameters": {
+          "height_in_inch": {
+            "type": "str",
+            "description": "Height in inches in 'X''Y\"' format"
+          }
+        }
+      }
+    ],
+    "get_shortest_player": [
+      {
+        "name": "get_shortest_player",
+        "domain": "european_football_2",
+        "method": "GET",
+        "path": "/v1/european_football_2/shortest_player",
+        "description": "Retrieves the name of the shortest player in the database. The operation sorts all players by height in ascending order and returns the name of the first player in the sorted list.",
+        "parameters": {}
+      },
+      {
+        "name": "get_shortest_player",
+        "domain": "hockey",
+        "method": "GET",
+        "path": "/v1/hockey/shortest_player_year_range",
+        "description": "Get the player ID and team ID of the shortest player within a specific year range",
+        "parameters": {
+          "start_year": {
+            "type": "int",
+            "description": "End year"
+          },
+          "end_year": {
+            "type": "int",
+            "description": "End year"
+          }
+        }
+      }
+    ],
+    "get_players_by_country": [
+      {
+        "name": "get_players_by_country",
+        "domain": "european_football_2",
+        "method": "GET",
+        "path": "/v1/european_football_2/players_by_country",
+        "description": "Retrieve the names of football players who have played a match in a specified European country. The country is identified by its name.",
+        "parameters": {
+          "country_name": {
+            "type": "str",
+            "description": "Name of the country"
+          }
+        }
+      },
+      {
+        "name": "get_players_by_country",
+        "domain": "soccer_2016",
+        "method": "GET",
+        "path": "/v1/soccer_2016/players_by_country",
+        "description": "Retrieves the names of soccer players from a specified country in the 2016 season. The operation filters players based on the provided country name and returns a list of matching player names.",
+        "parameters": {
+          "country_name": {
+            "type": "str",
+            "description": "Name of the country"
+          }
+        }
+      }
+    ],
+    "get_inspection_count": [
+      {
+        "name": "get_inspection_count",
+        "domain": "food_inspection",
+        "method": "GET",
+        "path": "/v1/food_inspection/inspection_count",
+        "description": "Retrieves the total number of inspections conducted for a specific business and inspection type. The operation requires the business name and the type of inspection as input parameters to filter the results accordingly.",
+        "parameters": {
+          "business_name": {
+            "type": "str",
+            "description": "Type of inspection"
+          },
+          "inspection_type": {
+            "type": "str",
+            "description": "Type of inspection"
+          }
+        }
+      },
+      {
+        "name": "get_inspection_count",
+        "domain": "food_inspection_2",
+        "method": "GET",
+        "path": "/v1/food_inspection_2/inspection_count_by_employee_year",
+        "description": "Retrieves the total number of inspections performed by a specific employee in a given year. The operation requires the employee's first and last names, as well as the year of interest in 'YYYY' format.",
+        "parameters": {
+          "year": {
+            "type": "str",
+            "description": "Last name of the employee"
+          },
+          "first_name": {
+            "type": "str",
+            "description": "Last name of the employee"
+          },
+          "last_name": {
+            "type": "str",
+            "description": "Last name of the employee"
+          }
+        }
+      }
+    ],
+    "get_business_count_by_city": [
+      {
+        "name": "get_business_count_by_city",
+        "domain": "food_inspection",
+        "method": "GET",
+        "path": "/v1/food_inspection/business_count_by_city",
+        "description": "Retrieves the total number of businesses located in a specified city. The city is provided as an input parameter.",
+        "parameters": {
+          "city": {
+            "type": "str",
+            "description": "City name"
+          }
+        }
+      },
+      {
+        "name": "get_business_count_by_city",
+        "domain": "public_review_platform",
+        "method": "GET",
+        "path": "/v1/public_review_platform/business_count_by_city",
+        "description": "Retrieves the total number of businesses located in a specified city. The city is identified by its name.",
+        "parameters": {
+          "city": {
+            "type": "str",
+            "description": "City name"
+          }
+        }
+      }
+    ],
+    "get_count_distinct_business_ids": [
+      {
+        "name": "get_count_distinct_business_ids",
+        "domain": "food_inspection",
+        "method": "GET",
+        "path": "/v1/food_inspection/count_distinct_business_ids",
+        "description": "Retrieves the total number of unique businesses that have a specific risk category and violation description in their records. This operation allows you to understand the distribution of businesses based on their risk level and the type of violations they have committed.",
+        "parameters": {
+          "risk_category": {
+            "type": "str",
+            "description": "Description of the violation"
+          },
+          "description": {
+            "type": "str",
+            "description": "Description of the violation"
+          }
+        }
+      },
+      {
+        "name": "get_count_distinct_business_ids",
+        "domain": "public_review_platform",
+        "method": "GET",
+        "path": "/v1/public_review_platform/count_distinct_business_ids",
+        "description": "Retrieves the total number of unique businesses that match a specific attribute, review count, and active status. This operation considers businesses with the provided attribute name, review count, and active status, ensuring that only distinct businesses are counted.",
+        "parameters": {
+          "attribute_name": {
+            "type": "str",
+            "description": "Active status"
+          },
+          "review_count": {
+            "type": "str",
+            "description": "Active status"
+          },
+          "active": {
+            "type": "str",
+            "description": "Active status"
+          }
+        }
+      }
+    ],
+    "get_distinct_employee_names": [
+      {
+        "name": "get_distinct_employee_names",
+        "domain": "food_inspection_2",
+        "method": "GET",
+        "path": "/v1/food_inspection_2/distinct_employee_names",
+        "description": "Retrieve a unique list of employee names who conducted inspections on a specific date and of a particular type. The response includes the first and last names of the employees.",
+        "parameters": {
+          "inspection_date": {
+            "type": "str",
+            "description": "Inspection type"
+          },
+          "inspection_type": {
+            "type": "str",
+            "description": "Inspection type"
+          }
+        }
+      },
+      {
+        "name": "get_distinct_employee_names",
+        "domain": "sales",
+        "method": "GET",
+        "path": "/v1/sales/distinct_employee_names_by_quantity",
+        "description": "Retrieve a unique list of employee names who have made sales of a specific quantity. The quantity is provided as an input parameter.",
+        "parameters": {
+          "quantity": {
+            "type": "int",
+            "description": "Sales quantity"
+          }
+        }
+      }
+    ],
+    "get_employee_titles": [
+      {
+        "name": "get_employee_titles",
+        "domain": "food_inspection_2",
+        "method": "GET",
+        "path": "/v1/food_inspection_2/employee_titles",
+        "description": "Retrieves the job titles of employees who conducted a specific food inspection. The operation requires the unique identifier of the inspection as input and returns a list of corresponding employee titles.",
+        "parameters": {
+          "inspection_id": {
+            "type": "int",
+            "description": "Inspection ID"
+          }
+        }
+      },
+      {
+        "name": "get_employee_titles",
+        "domain": "retail_world",
+        "method": "GET",
+        "path": "/v1/retail_world/employee_titles_by_order_count",
+        "description": "Get employee titles based on the number of orders",
+        "parameters": {
+          "limit": {
+            "type": "int",
+            "description": "Limit the number of results"
+          }
+        }
+      }
+    ],
+    "get_distinct_categories": [
+      {
+        "name": "get_distinct_categories",
+        "domain": "food_inspection_2",
+        "method": "GET",
+        "path": "/v1/food_inspection_2/distinct_categories_by_establishment_name",
+        "description": "Retrieve a unique set of categories associated with a specific establishment. The operation filters the categories based on the provided establishment name.",
+        "parameters": {
+          "dba_name": {
+            "type": "str",
+            "description": "Name of the establishment"
+          }
+        }
+      },
+      {
+        "name": "get_distinct_categories",
+        "domain": "talkingdata",
+        "method": "GET",
+        "path": "/v1/talkingdata/distinct_categories_by_event_id",
+        "description": "Retrieves a unique set of categories associated with a specific event ID. This operation identifies distinct categories by examining the relationships between event IDs, app IDs, and label IDs in the database. The provided event ID is used to filter the results.",
+        "parameters": {
+          "event_id": {
+            "type": "int",
+            "description": "Event ID"
+          }
+        }
+      }
+    ],
+    "get_driver_details": [
+      {
+        "name": "get_driver_details",
+        "domain": "formula_1",
+        "method": "GET",
+        "path": "/v1/formula_1/driver_details_by_race_and_time",
+        "description": "Retrieves unique driver details, including their forename, surname, and URL, based on a specific race ID and a lap time pattern. The lap time pattern is used to filter the results, ensuring that only drivers with lap times matching the provided pattern are returned.",
+        "parameters": {
+          "race_id": {
+            "type": "int",
+            "description": "Lap time pattern (e.g., '1:27%')"
+          },
+          "time_pattern": {
+            "type": "str",
+            "description": "Lap time pattern (e.g., '1:27%')"
+          }
+        }
+      },
+      {
+        "name": "get_driver_details",
+        "domain": "shipping",
+        "method": "GET",
+        "path": "/v1/shipping/driver_details_by_city_and_month",
+        "description": "Retrieves the first and last names of drivers who have made deliveries to a specified city during a given month and year. The city is identified by its name, and the month and year are determined by the shipment date in the 'YYYY-MM%' format.",
+        "parameters": {
+          "city_name": {
+            "type": "str",
+            "description": "Ship date in 'YYYY-MM%' format"
+          },
+          "ship_date": {
+            "type": "str",
+            "description": "Ship date in 'YYYY-MM%' format"
+          }
+        }
+      }
+    ],
+    "get_height_difference": [
+      {
+        "name": "get_height_difference",
+        "domain": "hockey",
+        "method": "GET",
+        "path": "/v1/hockey/height_difference_by_birth_year",
+        "description": "Retrieves the difference in average height between hockey players born before and after a specified year. This operation calculates the average height of players born before the input year and subtracts it from the average height of players born in the input year or later. The result provides insights into the height trends of hockey players across different birth years.",
+        "parameters": {
+          "birth_year": {
+            "type": "int",
+            "description": "Year to compare birth years"
+          }
+        }
+      },
+      {
+        "name": "get_height_difference",
+        "domain": "ice_hockey_draft",
+        "method": "GET",
+        "path": "/v1/ice_hockey_draft/height_difference",
+        "description": "Get the height difference in centimeters between two players",
+        "parameters": {
+          "player_name_1": {
+            "type": "str",
+            "description": "Name of the second player"
+          },
+          "player_name_2": {
+            "type": "str",
+            "description": "Name of the second player"
+          }
+        }
+      }
+    ],
+    "get_count_players_award_birth_city": [
+      {
+        "name": "get_count_players_award_birth_city",
+        "domain": "hockey",
+        "method": "GET",
+        "path": "/v1/hockey/count_players_award_birth_city",
+        "description": "Retrieves the total number of hockey players who have received a specific award and were born in a particular city. The operation requires the name of the award and the birth city as input parameters.",
+        "parameters": {
+          "award": {
+            "type": "str",
+            "description": "Birth city of the player"
+          },
+          "birth_city": {
+            "type": "str",
+            "description": "Birth city of the player"
+          }
+        }
+      },
+      {
+        "name": "get_count_players_award_birth_city",
+        "domain": "professional_basketball",
+        "method": "GET",
+        "path": "/v1/professional_basketball/count_players_award_birth_city",
+        "description": "Retrieve the number of unique professional basketball players who have received a specific award and were born in a particular city.",
+        "parameters": {
+          "award": {
+            "type": "str",
+            "description": "Birth city of the player"
+          },
+          "birth_city": {
+            "type": "str",
+            "description": "Birth city of the player"
+          }
+        }
+      }
+    ],
+    "get_average_height_by_position": [
+      {
+        "name": "get_average_height_by_position",
+        "domain": "hockey",
+        "method": "GET",
+        "path": "/v1/hockey/average_height_by_position",
+        "description": "Retrieves the average height of hockey players who have been awarded and play in either the first or second specified position. The calculation is based on the sum of the heights of all qualifying players divided by their count.",
+        "parameters": {
+          "pos1": {
+            "type": "str",
+            "description": "Second position"
+          },
+          "pos2": {
+            "type": "str",
+            "description": "Second position"
+          }
+        }
+      },
+      {
+        "name": "get_average_height_by_position",
+        "domain": "ice_hockey_draft",
+        "method": "GET",
+        "path": "/v1/ice_hockey_draft/average_height_by_position",
+        "description": "Retrieves the average height of ice hockey players based on their position. The position is specified as an input parameter, with 'D' representing defense, for example. The calculation is performed by summing the heights of all players in the specified position and dividing by the total count of players in that position.",
+        "parameters": {
+          "position_info": {
+            "type": "str",
+            "description": "Position of the player (e.g., 'D' for defense)"
+          }
+        }
+      }
+    ],
+    "get_average_salary": [
+      {
+        "name": "get_average_salary",
+        "domain": "human_resources",
+        "method": "GET",
+        "path": "/v1/human_resources/average_salary_by_performance_position",
+        "description": "Retrieves the average salary of employees who have a specified performance rating and hold a particular position. The performance rating and position title are used to filter the employees and calculate the average salary.",
+        "parameters": {
+          "performance": {
+            "type": "str",
+            "description": "Position title of the employee"
+          },
+          "position_title": {
+            "type": "str",
+            "description": "Position title of the employee"
+          }
+        }
+      },
+      {
+        "name": "get_average_salary",
+        "domain": "retail_world",
+        "method": "GET",
+        "path": "/v1/retail_world/average_salary_by_title_and_country",
+        "description": "Get the average salary of employees with a specific title and country",
+        "parameters": {
+          "title": {
+            "type": "str",
+            "description": "Country of the employee"
+          },
+          "country": {
+            "type": "str",
+            "description": "Country of the employee"
+          }
+        }
+      }
+    ],
+    "get_top_player_by_games_played": [
+      {
+        "name": "get_top_player_by_games_played",
+        "domain": "ice_hockey_draft",
+        "method": "GET",
+        "path": "/v1/ice_hockey_draft/top_player_by_games_played_season_league",
+        "description": "Retrieves the name of the player who has played the most games in a specified season and league. The season is denoted by a range of years in 'YYYY-YYYY' format, and the league is identified by its name.",
+        "parameters": {
+          "season": {
+            "type": "str",
+            "description": "League name"
+          },
+          "league": {
+            "type": "str",
+            "description": "League name"
+          }
+        }
+      },
+      {
+        "name": "get_top_player_by_games_played",
+        "domain": "professional_basketball",
+        "method": "GET",
+        "path": "/v1/professional_basketball/top_player_by_games_played",
+        "description": "Retrieves the ID of the professional basketball player who played the most games in a specified year. The year is provided as an input parameter.",
+        "parameters": {
+          "year": {
+            "type": "int",
+            "description": "Year"
+          }
+        }
+      }
+    ],
+    "get_youngest_player": [
+      {
+        "name": "get_youngest_player",
+        "domain": "ice_hockey_draft",
+        "method": "GET",
+        "path": "/v1/ice_hockey_draft/youngest_player_season_gametype_team",
+        "description": "Retrieves the name of the youngest player for a given season, game type, and team. The operation filters the SeasonStatus table based on the provided season, game type, and team, then joins it with the PlayerInfo table to obtain player details. The result is sorted by birthdate in ascending order, and the name of the youngest player is returned.",
+        "parameters": {
+          "season": {
+            "type": "str",
+            "description": "Team name"
+          },
+          "game_type": {
+            "type": "str",
+            "description": "Team name"
+          },
+          "team": {
+            "type": "str",
+            "description": "Team name"
+          }
+        }
+      },
+      {
+        "name": "get_youngest_player",
+        "domain": "soccer_2016",
+        "method": "GET",
+        "path": "/v1/soccer_2016/youngest_player",
+        "description": "Retrieves the name of the youngest player in the 2016 soccer roster. The operation sorts the players by their date of birth in descending order and returns the name of the first player in the sorted list.",
+        "parameters": {}
+      }
+    ],
+    "get_keywords_by_episode_title": [
+      {
+        "name": "get_keywords_by_episode_title",
+        "domain": "law_episode",
+        "method": "GET",
+        "path": "/v1/law_episode/keywords_by_episode_title",
+        "description": "Retrieves a list of keywords linked to a specific episode, identified by its title. The operation searches for the episode using the provided title and returns the associated keywords.",
+        "parameters": {
+          "title": {
+            "type": "str",
+            "description": "Title of the episode"
+          }
+        }
+      },
+      {
+        "name": "get_keywords_by_episode_title",
+        "domain": "simpson_episodes",
+        "method": "GET",
+        "path": "/v1/simpson_episodes/keywords_by_episode_title",
+        "description": "Retrieves a list of keywords associated with a specific episode of The Simpsons, based on the provided episode title.",
+        "parameters": {
+          "title": {
+            "type": "str",
+            "description": "Title of the episode"
+          }
+        }
+      }
+    ],
+    "get_episode_titles_by_keyword": [
+      {
+        "name": "get_episode_titles_by_keyword",
+        "domain": "law_episode",
+        "method": "GET",
+        "path": "/v1/law_episode/episode_titles_by_keyword",
+        "description": "Retrieves the titles of episodes that are associated with a given keyword. The keyword is used to filter the episodes and return only those that match the specified keyword.",
+        "parameters": {
+          "keyword": {
+            "type": "str",
+            "description": "Keyword to search for"
+          }
+        }
+      },
+      {
+        "name": "get_episode_titles_by_keyword",
+        "domain": "simpson_episodes",
+        "method": "GET",
+        "path": "/v1/simpson_episodes/episode_titles_by_keyword",
+        "description": "Retrieve a specified number of episode titles that contain a given keyword. The keyword is used to filter the episodes, and the limit parameter determines the maximum number of results returned.",
+        "parameters": {
+          "keyword": {
+            "type": "str",
+            "description": "Number of results to return"
+          },
+          "limit": {
+            "type": "int",
+            "description": "Number of results to return"
+          }
+        }
+      }
+    ],
+    "get_top_episode_by_stars": [
+      {
+        "name": "get_top_episode_by_stars",
+        "domain": "law_episode",
+        "method": "GET",
+        "path": "/v1/law_episode/top_episode_by_stars",
+        "description": "Retrieve the title of the episode that has the highest number of votes for a given star rating. The episode is selected based on the specified star rating and the number of votes it has received.",
+        "parameters": {
+          "stars": {
+            "type": "int",
+            "description": "Star rating"
+          }
+        }
+      },
+      {
+        "name": "get_top_episode_by_stars",
+        "domain": "simpson_episodes",
+        "method": "GET",
+        "path": "/v1/simpson_episodes/top_episode_by_stars",
+        "description": "Retrieves the top-rated episode based on the specified number of stars. The episode is determined by the highest percentage of votes with the given star rating. The result is a single episode ID.",
+        "parameters": {
+          "stars": {
+            "type": "int",
+            "description": "Number of stars"
+          }
+        }
+      }
+    ],
+    "get_award_count": [
+      {
+        "name": "get_award_count",
+        "domain": "law_episode",
+        "method": "GET",
+        "path": "/v1/law_episode/award_count_by_result_award_organization",
+        "description": "Retrieves the total number of awards that match the specified result, award name, and awarding organization. This operation is useful for understanding the distribution of awards based on these criteria.",
+        "parameters": {
+          "result": {
+            "type": "str",
+            "description": "Organization that awarded"
+          },
+          "award": {
+            "type": "str",
+            "description": "Organization that awarded"
+          },
+          "organization": {
+            "type": "str",
+            "description": "Organization that awarded"
+          }
+        }
+      },
+      {
+        "name": "get_award_count",
+        "domain": "simpson_episodes",
+        "method": "GET",
+        "path": "/v1/simpson_episodes/award_count_by_type_result",
+        "description": "Retrieves the total count of a specific award type with a given result. This operation allows you to determine the number of times an award has been received or nominated, providing insights into the frequency and distribution of awards.",
+        "parameters": {
+          "award": {
+            "type": "str",
+            "description": "Result of the award (e.g., Nominee, Winner)"
+          },
+          "result": {
+            "type": "str",
+            "description": "Result of the award (e.g., Nominee, Winner)"
+          }
+        }
+      }
+    ],
+    "get_episode_titles": [
+      {
+        "name": "get_episode_titles",
+        "domain": "law_episode",
+        "method": "GET",
+        "path": "/v1/law_episode/episode_titles_by_award",
+        "description": "Retrieves the titles of episodes that have been awarded a specific honor. The operation filters episodes based on the provided award name and returns their respective titles.",
+        "parameters": {
+          "award": {
+            "type": "str",
+            "description": "Name of the award"
+          }
+        }
+      },
+      {
+        "name": "get_episode_titles",
+        "domain": "simpson_episodes",
+        "method": "GET",
+        "path": "/v1/simpson_episodes/episode_titles_by_rating_range",
+        "description": "Retrieve a specified number of episode titles with ratings that fall within a given range. The range is defined by a minimum and maximum rating, and the number of results returned is limited by the provided limit parameter.",
+        "parameters": {
+          "min_rating": {
+            "type": "int",
+            "description": "Number of results to return"
+          },
+          "max_rating": {
+            "type": "int",
+            "description": "Number of results to return"
+          },
+          "limit": {
+            "type": "int",
+            "description": "Number of results to return"
+          }
+        }
+      }
+    ],
+    "get_top_voted_episode": [
+      {
+        "name": "get_top_voted_episode",
+        "domain": "law_episode",
+        "method": "GET",
+        "path": "/v1/law_episode/top_voted_episode",
+        "description": "Retrieves the title of the episode that has received the most votes. This operation identifies the episode with the highest cumulative vote count and returns its title. The result is determined by aggregating votes across all episodes and ranking them in descending order.",
+        "parameters": {}
+      },
+      {
+        "name": "get_top_voted_episode",
+        "domain": "simpson_episodes",
+        "method": "GET",
+        "path": "/v1/simpson_episodes/top_voted_episode",
+        "description": "Retrieves the top-voted episode(s) from the database, based on the specified limit. The operation returns the episode ID(s) of the episode(s) with the highest number of votes, up to the provided limit.",
+        "parameters": {
+          "limit": {
+            "type": "int",
+            "description": "Limit the number of top voted episodes to return"
+          }
+        }
+      }
+    ],
+    "get_most_populous_city": [
+      {
+        "name": "get_most_populous_city",
+        "domain": "mondial_geo",
+        "method": "GET",
+        "path": "/v1/mondial_geo/most_populous_city_in_country",
+        "description": "Retrieves the name of the city with the highest population in a specified country. The operation uses the provided country name to search for the corresponding country record and then identifies the city with the maximum population within that country.",
+        "parameters": {
+          "country_name": {
+            "type": "str",
+            "description": "Name of the country"
+          }
+        }
+      },
+      {
+        "name": "get_most_populous_city",
+        "domain": "world",
+        "method": "GET",
+        "path": "/v1/world/most_populous_city",
+        "description": "Retrieves the name of the most populous city, or cities, based on the provided limit. The operation returns the city name(s) with the highest population, up to the specified limit.",
+        "parameters": {
+          "limit": {
+            "type": "int",
+            "description": "Limit the number of results"
+          }
+        }
+      }
+    ],
+    "get_count_cities_in_country": [
+      {
+        "name": "get_count_cities_in_country",
+        "domain": "mondial_geo",
+        "method": "GET",
+        "path": "/v1/mondial_geo/count_cities_in_country",
+        "description": "Retrieves the total number of cities in a specified country. The operation calculates this count by considering the cities that belong to the provinces of the given country. The country is identified by its name.",
+        "parameters": {
+          "country_name": {
+            "type": "str",
+            "description": "Name of the country"
+          }
+        }
+      },
+      {
+        "name": "get_count_cities_in_country",
+        "domain": "soccer_2016",
+        "method": "GET",
+        "path": "/v1/soccer_2016/count_cities_in_country",
+        "description": "Retrieves the total number of cities in a specified country. The operation calculates the sum of cities based on the provided country name, which is used to filter the data from the cities and countries tables.",
+        "parameters": {
+          "country_name": {
+            "type": "str",
+            "description": "Name of the country"
+          }
+        }
+      }
+    ],
+    "get_highest_budget_movie": [
+      {
+        "name": "get_highest_budget_movie",
+        "domain": "movie",
+        "method": "GET",
+        "path": "/v1/movie/highest_budget_movie",
+        "description": "Retrieves the title of the movie with the highest budget from the database.",
+        "parameters": {}
+      },
+      {
+        "name": "get_highest_budget_movie",
+        "domain": "movies_4",
+        "method": "GET",
+        "path": "/v1/movies_4/highest_budget_movie",
+        "description": "Retrieves the title of the movie with the highest budget from the database.",
+        "parameters": {}
+      }
+    ],
+    "get_top_customer": [
+      {
+        "name": "get_top_customer",
+        "domain": "movie_3",
+        "method": "GET",
+        "path": "/v1/movie_3/top_customer_by_rentals",
+        "description": "Retrieves the customer who has rented the most movies. The response includes the first and last name of the top customer.",
+        "parameters": {}
+      },
+      {
+        "name": "get_top_customer",
+        "domain": "sales",
+        "method": "GET",
+        "path": "/v1/sales/top_customer_by_sales_quantity",
+        "description": "Retrieves the customer who has made the highest sales quantity. The operation returns the first name and last name of the top customer.",
+        "parameters": {}
+      }
+    ],
+    "get_actor_count": [
+      {
+        "name": "get_actor_count",
+        "domain": "movie_3",
+        "method": "GET",
+        "path": "/v1/movie_3/actor_count_by_film",
+        "description": "Retrieves the total number of actors associated with a particular film, identified by its unique film ID.",
+        "parameters": {
+          "film_id": {
+            "type": "int",
+            "description": "Film ID"
+          }
+        }
+      },
+      {
+        "name": "get_actor_count",
+        "domain": "movielens",
+        "method": "GET",
+        "path": "/v1/movielens/actor_count_by_quality_and_rating",
+        "description": "Retrieve the number of actors who possess a specified quality and have appeared in movies with a certain rating. This operation considers the quality of the actor and the rating of the movies they have been in to provide an accurate count.",
+        "parameters": {
+          "a_quality": {
+            "type": "int",
+            "description": "Rating of the movie"
+          },
+          "rating": {
+            "type": "int",
+            "description": "Rating of the movie"
+          }
+        }
+      }
+    ],
+    "get_category_count_difference": [
+      {
+        "name": "get_category_count_difference",
+        "domain": "movie_3",
+        "method": "GET",
+        "path": "/v1/movie_3/category_count_difference",
+        "description": "Retrieves the difference in the number of movies between two specified categories. The operation compares the count of movies in the first category with the count in the second category and returns the difference.",
+        "parameters": {
+          "category1": {
+            "type": "str",
+            "description": "Second category name"
+          },
+          "category2": {
+            "type": "str",
+            "description": "Second category name"
+          }
+        }
+      },
+      {
+        "name": "get_category_count_difference",
+        "domain": "public_review_platform",
+        "method": "GET",
+        "path": "/v1/public_review_platform/category_count_difference",
+        "description": "Retrieves the difference in the number of businesses between two specified categories. The operation compares the count of businesses in the first category with that of the second category and returns the difference.",
+        "parameters": {
+          "category_name_1": {
+            "type": "str",
+            "description": "Name of the second category"
+          },
+          "category_name_2": {
+            "type": "str",
+            "description": "Name of the second category"
+          }
+        }
+      }
+    ],
+    "get_customer_country": [
+      {
+        "name": "get_customer_country",
+        "domain": "movie_3",
+        "method": "GET",
+        "path": "/v1/movie_3/customer_country",
+        "description": "Retrieves the country of a customer based on their first and last names. This operation uses the provided names to search for the customer in the database and returns the associated country.",
+        "parameters": {
+          "first_name": {
+            "type": "str",
+            "description": "Last name of the customer"
+          },
+          "last_name": {
+            "type": "str",
+            "description": "Last name of the customer"
+          }
+        }
+      },
+      {
+        "name": "get_customer_country",
+        "domain": "retail_world",
+        "method": "GET",
+        "path": "/v1/retail_world/customer_country_by_company_name",
+        "description": "Get the country of a customer based on the company name",
+        "parameters": {
+          "company_name": {
+            "type": "str",
+            "description": "Company name of the customer"
+          }
+        }
+      }
+    ],
+    "get_most_popular_movie_details": [
+      {
+        "name": "get_most_popular_movie_details",
+        "domain": "movie_platform",
+        "method": "GET",
+        "path": "/v1/movie_platform/most_popular_movie_details",
+        "description": "Retrieves the title, release year, and director of the most popular movie, as determined by popularity rankings.",
+        "parameters": {}
+      },
+      {
+        "name": "get_most_popular_movie_details",
+        "domain": "movies_4",
+        "method": "GET",
+        "path": "/v1/movies_4/most_popular_movie_details",
+        "description": "Get the release date and language of the most popular movie",
+        "parameters": {}
+      }
+    ],
+    "get_highest_rated_movie_by_director": [
+      {
+        "name": "get_highest_rated_movie_by_director",
+        "domain": "movie_platform",
+        "method": "GET",
+        "path": "/v1/movie_platform/highest_rated_movie_by_director",
+        "description": "Retrieves the movie with the highest average rating directed by a specified director. The input parameter is the director's name, which is used to filter the results and identify the top-rated movie.",
+        "parameters": {
+          "director_name": {
+            "type": "str",
+            "description": "Name of the director"
+          }
+        }
+      },
+      {
+        "name": "get_highest_rated_movie_by_director",
+        "domain": "movies_4",
+        "method": "GET",
+        "path": "/v1/movies_4/highest_rated_movie_by_director",
+        "description": "Retrieves the title of the highest-rated movie directed by a specified individual, based on their name and job title. The operation filters movies by the provided job title and name, then sorts them by their average rating to determine the top-rated film.",
+        "parameters": {
+          "person_name": {
+            "type": "str",
+            "description": "Job title of the person"
+          },
+          "job": {
+            "type": "str",
+            "description": "Job title of the person"
+          }
+        }
+      }
+    ],
+    "get_department_name": [
+      {
+        "name": "get_department_name",
+        "domain": "movies_4",
+        "method": "GET",
+        "path": "/v1/movies_4/department_name_by_person_and_title",
+        "description": "Retrieves the department name of a specific person involved in a given movie. The operation requires the person's name and the movie title as input parameters to accurately identify the department.",
+        "parameters": {
+          "person_name": {
+            "type": "str",
+            "description": "Title of the movie"
+          },
+          "title": {
+            "type": "str",
+            "description": "Title of the movie"
+          }
+        }
+      },
+      {
+        "name": "get_department_name",
+        "domain": "works_cycles",
+        "method": "GET",
+        "path": "/v1/works_cycles/department_name",
+        "description": "Get the department name based on group name",
+        "parameters": {
+          "group_name": {
+            "type": "str",
+            "description": "Group name"
+          }
+        }
+      }
+    ],
+    "get_character_names": [
+      {
+        "name": "get_character_names",
+        "domain": "movies_4",
+        "method": "GET",
+        "path": "/v1/movies_4/character_names_by_gender",
+        "description": "Retrieve the names of movie cast members who identify as a specific gender. The operation filters the cast members based on the provided gender and returns their character names.",
+        "parameters": {
+          "gender": {
+            "type": "str",
+            "description": "Gender of the cast member"
+          }
+        }
+      },
+      {
+        "name": "get_character_names",
+        "domain": "shakespeare",
+        "method": "GET",
+        "path": "/v1/shakespeare/character_names_by_description_id_count",
+        "description": "Retrieves the names of characters that appear a specified number of times in a chapter with a given description and ID. The characters with stage directions are excluded from the results.",
+        "parameters": {
+          "description": {
+            "type": "str",
+            "description": "Count of appearances"
+          },
+          "chapter_id": {
+            "type": "int",
+            "description": "Count of appearances"
+          },
+          "count": {
+            "type": "int",
+            "description": "Count of appearances"
+          }
+        }
+      }
+    ],
+    "get_person_names": [
+      {
+        "name": "get_person_names",
+        "domain": "movies_4",
+        "method": "GET",
+        "path": "/v1/movies_4/person_names_by_job",
+        "description": "Retrieve a list of names of individuals who hold a specific role in movie crews, sorted by the popularity of the movies they have worked on. The number of results can be limited by specifying a maximum count.",
+        "parameters": {
+          "job": {
+            "type": "str",
+            "description": "Limit the number of results"
+          },
+          "limit": {
+            "type": "int",
+            "description": "Limit the number of results"
+          }
+        }
+      },
+      {
+        "name": "get_person_names",
+        "domain": "simpson_episodes",
+        "method": "GET",
+        "path": "/v1/simpson_episodes/person_names_by_birthyear_region",
+        "description": "Retrieves the names of individuals born in a specific year and region. The year of birth should be provided in 'YYYY' format, and the region of birth must be specified. This operation returns a list of names that match the given birth year and region.",
+        "parameters": {
+          "birth_year": {
+            "type": "str",
+            "description": "Region of birth"
+          },
+          "birth_region": {
+            "type": "str",
+            "description": "Region of birth"
+          }
+        }
+      },
+      {
+        "name": "get_person_names",
+        "domain": "works_cycles",
+        "method": "GET",
+        "path": "/v1/works_cycles/person_names_by_type",
+        "description": "Retrieves the first and last names of individuals categorized under a specific type, sorted by their business entity ID. The operation allows for filtering by person type, enabling targeted retrieval of relevant records.",
+        "parameters": {
+          "person_type": {
+            "type": "str",
+            "description": "Person type"
+          }
+        }
+      }
+    ],
+    "get_country_details": [
+      {
+        "name": "get_country_details",
+        "domain": "movies_4",
+        "method": "GET",
+        "path": "/v1/movies_4/country_details",
+        "description": "Retrieves the unique identifier and ISO code of a country, based on the provided country name. This operation allows you to look up a country's details using its name as a reference.",
+        "parameters": {
+          "country_name": {
+            "type": "str",
+            "description": "Name of the country"
+          }
+        }
+      },
+      {
+        "name": "get_country_details",
+        "domain": "world_development_indicators",
+        "method": "GET",
+        "path": "/v1/world_development_indicators/country_details_currency_income",
+        "description": "Retrieves unique country details, including the country code, currency unit, and income group, based on a specified currency unit and a partial or full income group match. The income group parameter supports wildcard searches using the '%' symbol.",
+        "parameters": {
+          "currency_unit": {
+            "type": "str",
+            "description": "Income group of the country (use % for wildcard)"
+          },
+          "income_group": {
+            "type": "str",
+            "description": "Income group of the country (use % for wildcard)"
+          }
+        }
+      }
+    ],
+    "get_event_count": [
+      {
+        "name": "get_event_count",
+        "domain": "olympics",
+        "method": "GET",
+        "path": "/v1/olympics/event_count_person_event_name",
+        "description": "Retrieve the total number of events a specific individual has participated in, based on a specified event name pattern. This operation filters the results by the full name of the person and the event name pattern, providing a count of matching events.",
+        "parameters": {
+          "full_name": {
+            "type": "str",
+            "description": "Pattern of the event name"
+          },
+          "event_name_pattern": {
+            "type": "str",
+            "description": "Pattern of the event name"
+          }
+        }
+      },
+      {
+        "name": "get_event_count",
+        "domain": "talkingdata",
+        "method": "GET",
+        "path": "/v1/talkingdata/event_count_by_gender_date_age",
+        "description": "Retrieves the total count of events that occurred on a specific date, filtered by gender and age. The response provides a comprehensive view of event activity based on these demographic factors.",
+        "parameters": {
+          "gender": {
+            "type": "str",
+            "description": "Age"
+          },
+          "date": {
+            "type": "str",
+            "description": "Age"
+          },
+          "age": {
+            "type": "int",
+            "description": "Age"
+          }
+        }
+      }
+    ],
+    "get_average_age": [
+      {
+        "name": "get_average_age",
+        "domain": "olympics",
+        "method": "GET",
+        "path": "/v1/olympics/average_age_by_game_and_region",
+        "description": "Retrieves the average age of competitors who participated in a specific Olympic game from a particular region. The operation requires the name of the game and the region as input parameters.",
+        "parameters": {
+          "games_name": {
+            "type": "str",
+            "description": "Name of the region"
+          },
+          "region_name": {
+            "type": "str",
+            "description": "Name of the region"
+          }
+        }
+      },
+      {
+        "name": "get_average_age",
+        "domain": "works_cycles",
+        "method": "GET",
+        "path": "/v1/works_cycles/average_age_by_person_type",
+        "description": "Retrieves the average age of employees of a specified type, calculated based on the provided year. The age is determined by subtracting the birth year from the given year.",
+        "parameters": {
+          "year": {
+            "type": "int",
+            "description": "Type of person (e.g., 'SP')"
+          },
+          "person_type": {
+            "type": "str",
+            "description": "Type of person (e.g., 'SP')"
+          }
+        }
+      }
+    ],
+    "get_category_ratio": [
+      {
+        "name": "get_category_ratio",
+        "domain": "public_review_platform",
+        "method": "GET",
+        "path": "/v1/public_review_platform/category_ratio",
+        "description": "Retrieves the ratio of businesses in the first category to the second category. This operation compares the number of businesses in two specified categories and returns the ratio between them. The input parameters define the categories to be compared.",
+        "parameters": {
+          "category_name_1": {
+            "type": "str",
+            "description": "Second category name"
+          },
+          "category_name_2": {
+            "type": "str",
+            "description": "Second category name"
+          }
+        }
+      },
+      {
+        "name": "get_category_ratio",
+        "domain": "talkingdata",
+        "method": "GET",
+        "path": "/v1/talkingdata/category_ratio",
+        "description": "Retrieves the ratio of the specified categories by calculating the proportion of the first category relative to the second category. This operation considers all labels associated with the categories and returns the calculated ratio.",
+        "parameters": {
+          "category1": {
+            "type": "str",
+            "description": "Second category"
+          },
+          "category2": {
+            "type": "str",
+            "description": "Second category"
+          }
+        }
+      }
+    ],
+    "get_count_distinct_orders": [
+      {
+        "name": "get_count_distinct_orders",
+        "domain": "regional_sales",
+        "method": "GET",
+        "path": "/v1/regional_sales/count_distinct_orders",
+        "description": "Retrieves the count of unique orders that match the specified sales channel, warehouse code, and discount applied. This operation filters the sales orders based on the provided parameters and returns the count of distinct orders that meet the criteria.",
+        "parameters": {
+          "sales_channel": {
+            "type": "str",
+            "description": "Discount applied (e.g., '0.4')"
+          },
+          "warehouse_code": {
+            "type": "str",
+            "description": "Discount applied (e.g., '0.4')"
+          },
+          "discount_applied": {
+            "type": "str",
+            "description": "Discount applied (e.g., '0.4')"
+          }
+        }
+      },
+      {
+        "name": "get_count_distinct_orders",
+        "domain": "superstore",
+        "method": "GET",
+        "path": "/v1/superstore/count_distinct_orders_product_customer",
+        "description": "Retrieve the number of unique orders placed by a specific customer for a particular product. This operation requires the customer's name and the product's name as input parameters.",
+        "parameters": {
+          "customer_name": {
+            "type": "str",
+            "description": "Name of the product"
+          },
+          "product_name": {
+            "type": "str",
+            "description": "Name of the product"
+          }
+        }
+      }
+    ],
+    "get_distinct_customer_names_by_ship_date": [
+      {
+        "name": "get_distinct_customer_names_by_ship_date",
+        "domain": "regional_sales",
+        "method": "GET",
+        "path": "/v1/regional_sales/distinct_customer_names_by_ship_date",
+        "description": "Retrieves a list of unique customer names associated with a specific ship date. The ship date must be provided in 'M/D/YY' format. This operation returns a comprehensive set of distinct customer names, excluding any null or duplicate entries.",
+        "parameters": {
+          "ship_date": {
+            "type": "str",
+            "description": "Ship date in 'M/D/YY' format"
+          }
+        }
+      },
+      {
+        "name": "get_distinct_customer_names_by_ship_date",
+        "domain": "superstore",
+        "method": "GET",
+        "path": "/v1/superstore/east/distinct_customer_names_by_ship_date",
+        "description": "Retrieves a list of unique customer names from the east_superstore dataset, filtered by a specific ship date. The ship date is provided in 'YYYY-MM-DD' format.",
+        "parameters": {
+          "ship_date": {
+            "type": "str",
+            "description": "Ship date in 'YYYY-MM-DD' format"
+          }
+        }
+      }
+    ],
+    "get_city_with_highest_population": [
+      {
+        "name": "get_city_with_highest_population",
+        "domain": "regional_sales",
+        "method": "GET",
+        "path": "/v1/regional_sales/city_with_highest_population",
+        "description": "Retrieves the name of the city with the highest population from the store locations data. The operation allows you to limit the number of results returned, if desired.",
+        "parameters": {
+          "limit": {
+            "type": "int",
+            "description": "Limit the number of results returned"
+          }
+        }
+      },
+      {
+        "name": "get_city_with_highest_population",
+        "domain": "shipping",
+        "method": "GET",
+        "path": "/v1/shipping/city_with_highest_population",
+        "description": "Retrieves the name of the city with the highest population in the specified state. The operation filters the cities based on the provided state and identifies the one with the maximum population.",
+        "parameters": {
+          "state": {
+            "type": "str",
+            "description": "State to filter the city by"
+          }
+        }
+      }
+    ],
+    "get_product_name": [
+      {
+        "name": "get_product_name",
+        "domain": "regional_sales",
+        "method": "GET",
+        "path": "/v1/regional_sales/product_name_by_order_quantity_ship_date",
+        "description": "Retrieve the name of the product with the highest profit margin for orders that exceed a specified quantity and have a ship date matching a given pattern. The profit margin is calculated by subtracting the unit cost from the unit price. The order quantity and ship date pattern are provided as input parameters.",
+        "parameters": {
+          "order_quantity": {
+            "type": "int",
+            "description": "Ship date pattern in 'MM/DD/YY' format"
+          },
+          "ship_date_pattern": {
+            "type": "str",
+            "description": "Ship date pattern in 'MM/DD/YY' format"
+          }
+        }
+      },
+      {
+        "name": "get_product_name",
+        "domain": "works_cycles",
+        "method": "GET",
+        "path": "/v1/works_cycles/product_name_by_id",
+        "description": "Retrieves the name of a specific product using its unique identifier. The product name is obtained by querying the product and product model tables, ensuring that the product ID matches the provided input parameter.",
+        "parameters": {
+          "product_id": {
+            "type": "int",
+            "description": "Product ID"
+          }
+        }
+      }
+    ],
+    "get_total_order_quantity": [
+      {
+        "name": "get_total_order_quantity",
+        "domain": "retail_world",
+        "method": "GET",
+        "path": "/v1/retail_world/total_order_quantity_by_customer_and_date",
+        "description": "Get the total quantity of orders for a specific customer on a specific date",
+        "parameters": {
+          "customer_id": {
+            "type": "str",
+            "description": "Order date in 'YYYY-MM-DD%' format"
+          },
+          "order_date": {
+            "type": "str",
+            "description": "Order date in 'YYYY-MM-DD%' format"
+          }
+        }
+      },
+      {
+        "name": "get_total_order_quantity",
+        "domain": "works_cycles",
+        "method": "GET",
+        "path": "/v1/works_cycles/total_order_quantity_product_line",
+        "description": "Retrieves the total quantity of orders for a specific product line. The product line is specified as an input parameter, and the operation calculates the sum of order quantities for all products within that line.",
+        "parameters": {
+          "product_line": {
+            "type": "str",
+            "description": "Product line"
+          }
+        }
+      }
+    ],
+    "get_supplier_count": [
+      {
+        "name": "get_supplier_count",
+        "domain": "retail_world",
+        "method": "GET",
+        "path": "/v1/retail_world/supplier_count_by_country",
+        "description": "Retrieves the total number of suppliers based in the specified country.",
+        "parameters": {
+          "country": {
+            "type": "str",
+            "description": "Country of the supplier"
+          }
+        }
+      },
+      {
+        "name": "get_supplier_count",
+        "domain": "retails",
+        "method": "GET",
+        "path": "/v1/retails/supplier_count_by_region",
+        "description": "Retrieves the number of suppliers with a negative account balance in a specified region. The operation requires the account balance and region name as input parameters to filter the suppliers and region, respectively.",
+        "parameters": {
+          "account_balance": {
+            "type": "float",
+            "description": "Region name"
+          },
+          "region_name": {
+            "type": "str",
+            "description": "Region name"
+          }
+        }
+      }
+    ],
+    "get_top_product_by_quantity": [
+      {
+        "name": "get_top_product_by_quantity",
+        "domain": "retail_world",
+        "method": "GET",
+        "path": "/v1/retail_world/top_product_by_quantity",
+        "description": "Get the product ID with the highest total quantity ordered",
+        "parameters": {}
+      },
+      {
+        "name": "get_top_product_by_quantity",
+        "domain": "sales",
+        "method": "GET",
+        "path": "/v1/sales/top_product_by_quantity",
+        "description": "Retrieves the name of the product that has been sold in the highest quantity. The operation calculates the total quantity sold for each product and returns the product with the maximum quantity.",
+        "parameters": {}
+      },
+      {
+        "name": "get_top_product_by_quantity",
+        "domain": "superstore",
+        "method": "GET",
+        "path": "/v1/superstore/top_product_by_quantity",
+        "description": "Retrieves the name of the product with the highest quantity in the specified region of the east superstore.",
+        "parameters": {
+          "region": {
+            "type": "str",
+            "description": "Region"
+          }
+        }
+      }
+    ],
+    "get_total_quantity_by_product_name": [
+      {
+        "name": "get_total_quantity_by_product_name",
+        "domain": "retail_world",
+        "method": "GET",
+        "path": "/v1/retail_world/total_quantity_by_product_name",
+        "description": "Get the total quantity of a product with a specific name pattern",
+        "parameters": {
+          "product_name_pattern": {
+            "type": "str",
+            "description": "Pattern to match the product name (use %% for wildcard)"
+          }
+        }
+      },
+      {
+        "name": "get_total_quantity_by_product_name",
+        "domain": "superstore",
+        "method": "GET",
+        "path": "/v1/superstore/total_quantity_by_product_name",
+        "description": "Retrieves the total quantity of a specific product from the central superstore database. The product is identified by its name, which is provided as an input parameter.",
+        "parameters": {
+          "product_name": {
+            "type": "str",
+            "description": "Product Name"
+          }
+        }
+      }
+    ],
+    "get_order_details": [
+      {
+        "name": "get_order_details",
+        "domain": "retail_world",
+        "method": "GET",
+        "path": "/v1/retail_world/order_details_by_total_price",
+        "description": "Get order details where the total price exceeds a specified amount",
+        "parameters": {
+          "total_price": {
+            "type": "float",
+            "description": "Total price threshold"
+          }
+        }
+      },
+      {
+        "name": "get_order_details",
+        "domain": "retails",
+        "method": "GET",
+        "path": "/v1/retails/order_details_by_customer",
+        "description": "Retrieves the total number of orders and the sum of the extended prices (after discount and tax) for a specific customer's orders. The customer is identified by their name.",
+        "parameters": {
+          "customer_name": {
+            "type": "str",
+            "description": "Customer name"
+          }
+        }
+      }
+    ],
+    "get_supplier_names": [
+      {
+        "name": "get_supplier_names",
+        "domain": "retail_world",
+        "method": "GET",
+        "path": "/v1/retail_world/supplier_names_by_country",
+        "description": "Get supplier names based on country",
+        "parameters": {
+          "country": {
+            "type": "str",
+            "description": "Country of the supplier"
+          }
+        }
+      },
+      {
+        "name": "get_supplier_names",
+        "domain": "retails",
+        "method": "GET",
+        "path": "/v1/retails/supplier_names_by_part",
+        "description": "Retrieves the names of suppliers who provide a specific part. The part is identified by its name, which is provided as an input parameter.",
+        "parameters": {
+          "part_name": {
+            "type": "str",
+            "description": "Part name"
+          }
+        }
+      }
+    ],
+    "get_product_count": [
+      {
+        "name": "get_product_count",
+        "domain": "retail_world",
+        "method": "GET",
+        "path": "/v1/retail_world/product_count_by_supplier_stock_order",
+        "description": "Get the count of products from a specific supplier with specific stock and order status",
+        "parameters": {
+          "company_name": {
+            "type": "str",
+            "description": "Units on order"
+          },
+          "units_in_stock": {
+            "type": "int",
+            "description": "Units on order"
+          },
+          "units_on_order": {
+            "type": "int",
+            "description": "Units on order"
+          }
+        }
+      },
+      {
+        "name": "get_product_count",
+        "domain": "works_cycles",
+        "method": "GET",
+        "path": "/v1/works_cycles/product_count_by_name_patterns",
+        "description": "Retrieves the total count of products that match either of the provided name patterns. The operation uses the specified patterns to filter the product names and returns the count of matching products.",
+        "parameters": {
+          "name_pattern1": {
+            "type": "str",
+            "description": "Second name pattern"
+          },
+          "name_pattern2": {
+            "type": "str",
+            "description": "Second name pattern"
+          }
+        }
+      }
+    ],
+    "get_total_profit": [
+      {
+        "name": "get_total_profit",
+        "domain": "retails",
+        "method": "GET",
+        "path": "/v1/retails/total_profit_by_part",
+        "description": "Retrieves the total profit generated by a specific part. This operation calculates the total profit by summing the extended price (after discount) of all line items for the specified part, subtracting the total supply cost for the part. The part name is required as an input parameter.",
+        "parameters": {
+          "part_name": {
+            "type": "str",
+            "description": "Part name"
+          }
+        }
+      },
+      {
+        "name": "get_total_profit",
+        "domain": "works_cycles",
+        "method": "GET",
+        "path": "/v1/works_cycles/total_profit_by_shopping_cart",
+        "description": "Retrieves the total profit generated by a specific shopping cart. This is calculated by summing the profit from each item in the cart, which is determined by subtracting the standard cost from the list price and then multiplying by the quantity of each item.",
+        "parameters": {
+          "shopping_cart_id": {
+            "type": "int",
+            "description": "Shopping cart ID"
+          }
+        }
+      }
+    ],
+    "get_customer_percentage": [
+      {
+        "name": "get_customer_percentage",
+        "domain": "retails",
+        "method": "GET",
+        "path": "/v1/retails/customer_percentage_nation_segment",
+        "description": "Retrieves the percentage of customers from a specified nation within a given market segment. This operation calculates the proportion of customers from the provided nation in the specified market segment, providing insights into customer distribution across nations and segments.",
+        "parameters": {
+          "nation_name": {
+            "type": "str",
+            "description": "Market segment"
+          },
+          "market_segment": {
+            "type": "str",
+            "description": "Market segment"
+          }
+        }
+      },
+      {
+        "name": "get_customer_percentage",
+        "domain": "shipping",
+        "method": "GET",
+        "path": "/v1/shipping/customer_percentage_by_type_and_state",
+        "description": "Retrieves the percentage of customers of a specific type residing in a given state. The operation calculates this percentage by summing the number of customers of the specified type in the provided state and dividing it by the total number of customers in that state.",
+        "parameters": {
+          "cust_type": {
+            "type": "str",
+            "description": "State"
+          },
+          "state": {
+            "type": "str",
+            "description": "State"
+          }
+        }
+      }
+    ],
+    "get_distinct_product_names": [
+      {
+        "name": "get_distinct_product_names",
+        "domain": "sales",
+        "method": "GET",
+        "path": "/v1/sales/distinct_product_names_by_salesperson",
+        "description": "Retrieves a list of unique product names sold by a specific salesperson. The operation requires the salesperson's ID as input to filter the sales records and identify the distinct products they have sold.",
+        "parameters": {
+          "salesperson_id": {
+            "type": "int",
+            "description": "ID of the salesperson"
+          }
+        }
+      },
+      {
+        "name": "get_distinct_product_names",
+        "domain": "superstore",
+        "method": "GET",
+        "path": "/v1/superstore/distinct_product_names_by_order_id",
+        "description": "Retrieves a unique list of product names associated with a specific order ID. This operation fetches the distinct product names from the central superstore data, based on the provided order ID.",
+        "parameters": {
+          "order_id": {
+            "type": "str",
+            "description": "Order ID"
+          }
+        }
+      },
+      {
+        "name": "get_distinct_product_names",
+        "domain": "works_cycles",
+        "method": "GET",
+        "path": "/v1/works_cycles/distinct_product_names_by_class_transaction_type",
+        "description": "Retrieves a list of unique product names that belong to a specified product class and are associated with a given transaction type. The products are sorted alphabetically by name.",
+        "parameters": {
+          "product_class": {
+            "type": "str",
+            "description": "Transaction type"
+          },
+          "transaction_type": {
+            "type": "str",
+            "description": "Transaction type"
+          }
+        }
+      }
+    ],
+    "get_distinct_product_ids": [
+      {
+        "name": "get_distinct_product_ids",
+        "domain": "sales",
+        "method": "GET",
+        "path": "/v1/sales/distinct_product_ids_by_customer_first_name",
+        "description": "Retrieves a unique set of product identifiers associated with sales made by customers who share a specified first name. This operation allows for the identification of products that are popular among customers with a particular first name.",
+        "parameters": {
+          "first_name": {
+            "type": "str",
+            "description": "First name of the customer"
+          }
+        }
+      },
+      {
+        "name": "get_distinct_product_ids",
+        "domain": "works_cycles",
+        "method": "GET",
+        "path": "/v1/works_cycles/distinct_product_ids",
+        "description": "Retrieves a unique set of product identifiers for items where the difference between the standard price and the last receipt cost is less than the specified price difference threshold.",
+        "parameters": {
+          "price_difference": {
+            "type": "float",
+            "description": "Price difference threshold"
+          }
+        }
+      }
+    ],
+    "get_employee_last_names": [
+      {
+        "name": "get_employee_last_names",
+        "domain": "sales",
+        "method": "GET",
+        "path": "/v1/sales/employee_last_names_by_sales_id",
+        "description": "Retrieves the last names of employees who were involved in a sale identified by the provided sales ID. This operation returns a list of last names, providing insight into the employees associated with the specified sale.",
+        "parameters": {
+          "sales_id": {
+            "type": "int",
+            "description": "ID of the sale"
+          }
+        }
+      },
+      {
+        "name": "get_employee_last_names",
+        "domain": "works_cycles",
+        "method": "GET",
+        "path": "/v1/works_cycles/employee_last_names_by_business_entity_ids",
+        "description": "Retrieve the last names of employees associated with the provided business entity IDs. This operation fetches the last names from the Person table, joining it with the Employee and JobCandidate tables based on the BusinessEntityID. The input parameters specify the BusinessEntityIDs to filter the results.",
+        "parameters": {
+          "business_entity_id_1": {
+            "type": "int",
+            "description": "Second business entity ID"
+          },
+          "business_entity_id_2": {
+            "type": "int",
+            "description": "Second business entity ID"
+          }
+        }
+      }
+    ],
+    "get_count_products": [
+      {
+        "name": "get_count_products",
+        "domain": "sales",
+        "method": "GET",
+        "path": "/v1/sales/count_products_by_customer_and_price",
+        "description": "Retrieves the total number of products that a particular customer has purchased at a specific price. The operation requires the customer's ID and the product's price as input parameters.",
+        "parameters": {
+          "customer_id": {
+            "type": "int",
+            "description": "Price of the product"
+          },
+          "price": {
+            "type": "float",
+            "description": "Price of the product"
+          }
+        }
+      },
+      {
+        "name": "get_count_products",
+        "domain": "works_cycles",
+        "method": "GET",
+        "path": "/v1/works_cycles/count_products_by_on_order_qty",
+        "description": "Retrieves the total count of products that have a specified on-order quantity or no on-order quantity at all. The response is based on the provided on-order quantity or a flag indicating whether to include products with null on-order quantity.",
+        "parameters": {
+          "on_order_qty": {
+            "type": "int",
+            "description": "Include null on order quantity"
+          },
+          "null_on_order_qty": {
+            "type": "bool",
+            "description": "Include null on order quantity"
+          }
+        }
+      }
+    ],
+    "get_price_difference": [
+      {
+        "name": "get_price_difference",
+        "domain": "sales",
+        "method": "GET",
+        "path": "/v1/sales/price_difference_between_products",
+        "description": "Retrieves the price difference between two specified products. The operation compares the prices of the products provided as input parameters and returns the difference.",
+        "parameters": {
+          "product_name_1": {
+            "type": "str",
+            "description": "Name of the second product"
+          },
+          "product_name_2": {
+            "type": "str",
+            "description": "Name of the second product"
+          }
+        }
+      },
+      {
+        "name": "get_price_difference",
+        "domain": "works_cycles",
+        "method": "GET",
+        "path": "/v1/works_cycles/price_difference",
+        "description": "Retrieves the price difference between the list price and the standard cost for a specific product. The product is identified by its unique ID, which is provided as an input parameter. This operation returns the calculated difference, offering insights into the product's pricing dynamics.",
+        "parameters": {
+          "product_id": {
+            "type": "int",
+            "description": "Product ID"
+          }
+        }
+      }
+    ],
+    "get_weight_difference": [
+      {
+        "name": "get_weight_difference",
+        "domain": "shipping",
+        "method": "GET",
+        "path": "/v1/shipping/weight_difference_between_cities",
+        "description": "Retrieves the difference in total weight of shipments between two specified cities. The operation calculates the sum of weights for shipments in the first city and subtracts the sum of weights for shipments in the second city.",
+        "parameters": {
+          "city1": {
+            "type": "str",
+            "description": "Second city name"
+          },
+          "city2": {
+            "type": "str",
+            "description": "Second city name"
+          }
+        }
+      },
+      {
+        "name": "get_weight_difference",
+        "domain": "superhero",
+        "method": "GET",
+        "path": "/v1/superhero/get_weight_difference",
+        "description": "This operation computes the weight difference between two specified superheroes. It takes the full names of the two superheroes as input and returns the difference in their weights in kilograms. The result is calculated by subtracting the weight of the second superhero from the weight of the first superhero.",
+        "parameters": {
+          "full_name1": {
+            "type": "str",
+            "description": "Full name of the second superhero"
+          },
+          "full_name2": {
+            "type": "str",
+            "description": "Full name of the second superhero"
+          }
+        }
+      }
+    ],
+    "get_city_population": [
+      {
+        "name": "get_city_population",
+        "domain": "shipping",
+        "method": "GET",
+        "path": "/v1/shipping/city_population_by_shipment_id",
+        "description": "Retrieves the population of the city associated with the provided shipment ID. This operation fetches the city's population from the database using the shipment ID as a reference.",
+        "parameters": {
+          "ship_id": {
+            "type": "str",
+            "description": "Shipment ID"
+          }
+        }
+      },
+      {
+        "name": "get_city_population",
+        "domain": "world",
+        "method": "GET",
+        "path": "/v1/world/city_population",
+        "description": "Retrieves the population of a country associated with the specified city. The operation uses the provided city name to look up the corresponding country and its population.",
+        "parameters": {
+          "city_name": {
+            "type": "str",
+            "description": "Name of the city"
+          }
+        }
+      }
+    ],
+    "get_average_height": [
+      {
+        "name": "get_average_height",
+        "domain": "simpson_episodes",
+        "method": "GET",
+        "path": "/v1/simpson_episodes/average_height",
+        "description": "Retrieves the average height of all persons in the database, expressed in meters.",
+        "parameters": {}
+      },
+      {
+        "name": "get_average_height",
+        "domain": "superhero",
+        "method": "GET",
+        "path": "/v1/superhero/get_average_height",
+        "description": "Retrieves the average height of all superheroes in the database, calculated by summing up the heights and dividing by the total number of superheroes.",
+        "parameters": {}
+      }
+    ],
+    "get_country_name": [
+      {
+        "name": "get_country_name",
+        "domain": "soccer_2016",
+        "method": "GET",
+        "path": "/v1/soccer_2016/country_name_by_city",
+        "description": "Retrieves the name of the country associated with the specified city. The operation uses the provided city name to search for a match in the city database and returns the corresponding country name.",
+        "parameters": {
+          "city_name": {
+            "type": "str",
+            "description": "Name of the city"
+          }
+        }
+      },
+      {
+        "name": "get_country_name",
+        "domain": "university",
+        "method": "GET",
+        "path": "/v1/university/country_name_by_id",
+        "description": "Retrieves the name of a specific country based on its unique identifier. The operation requires the country's ID as input and returns the corresponding country name.",
+        "parameters": {
+          "country_id": {
+            "type": "int",
+            "description": "ID of the country"
+          }
+        }
+      }
+    ],
+    "get_languages_by_country": [
+      {
+        "name": "get_languages_by_country",
+        "domain": "social_media",
+        "method": "GET",
+        "path": "/v1/social_media/languages_by_country",
+        "description": "Retrieves a unique set of languages used in tweets originating from a specified country. The operation filters tweets based on the provided country and returns the distinct languages used in those tweets.",
+        "parameters": {
+          "country": {
+            "type": "str",
+            "description": "Country of the tweet"
+          }
+        }
+      },
+      {
+        "name": "get_languages_by_country",
+        "domain": "world",
+        "method": "GET",
+        "path": "/v1/world/languages_by_country",
+        "description": "Retrieve the languages spoken in a specified country. The operation filters the available languages based on the provided country code.",
+        "parameters": {
+          "country_code": {
+            "type": "str",
+            "description": "Country code to filter by"
+          }
+        }
+      }
+    ],
+    "get_income_percentage": [
+      {
+        "name": "get_income_percentage",
+        "domain": "software_company",
+        "method": "GET",
+        "path": "/v1/software_company/income_percentage_by_marital_status",
+        "description": "Retrieves the percentage of customers with an income above a specified threshold, categorized by their marital status. This operation calculates the proportion of customers who meet the income criterion within each marital status category.",
+        "parameters": {
+          "income_threshold": {
+            "type": "int",
+            "description": "Marital status"
+          },
+          "marital_status": {
+            "type": "str",
+            "description": "Marital status"
+          }
+        }
+      },
+      {
+        "name": "get_income_percentage",
+        "domain": "student_club",
+        "method": "GET",
+        "path": "/v1/student_club/income_percentage_by_position_and_tshirt_size",
+        "description": "Retrieves the percentage of members with a specific role and t-shirt size who have a certain income level. The operation calculates this percentage by comparing the count of members with the specified income, position, and t-shirt size to the total number of members with the same position and t-shirt size.",
+        "parameters": {
+          "amount": {
+            "type": "int",
+            "description": "T-shirt size of the member"
+          },
+          "position": {
+            "type": "str",
+            "description": "T-shirt size of the member"
+          },
+          "t_shirt_size": {
+            "type": "str",
+            "description": "T-shirt size of the member"
+          }
+        }
+      }
+    ],
+    "get_publisher_id_by_name": [
+      {
+        "name": "get_publisher_id_by_name",
+        "domain": "superhero",
+        "method": "GET",
+        "path": "/v1/superhero/get_publisher_id_by_name",
+        "description": "Retrieves the unique identifier of a publisher based on their name. The operation requires the name of the publisher as input and returns the corresponding publisher ID.",
+        "parameters": {
+          "publisher_name": {
+            "type": "str",
+            "description": "Name of the publisher"
+          }
+        }
+      },
+      {
+        "name": "get_publisher_id_by_name",
+        "domain": "video_games",
+        "method": "GET",
+        "path": "/v1/video_games/publisher_id_by_name",
+        "description": "Retrieves the unique identifier of a video game publisher based on the provided publisher name.",
+        "parameters": {
+          "publisher_name": {
+            "type": "str",
+            "description": "Name of the publisher"
+          }
+        }
+      }
+    ],
+    "get_sales_difference": [
+      {
+        "name": "get_sales_difference",
+        "domain": "video_games",
+        "method": "GET",
+        "path": "/v1/video_games/sales_difference_by_platform_region",
+        "description": "Retrieve the difference in sales, in units of 100,000, between two specified game platforms within a given region. This operation calculates the total sales for each platform and subtracts the lower value from the higher one, providing a clear comparison of their performance in the selected region.",
+        "parameters": {
+          "platform_id_1": {
+            "type": "int",
+            "description": "Region ID"
+          },
+          "platform_id_2": {
+            "type": "int",
+            "description": "Region ID"
+          },
+          "region_id": {
+            "type": "int",
+            "description": "Region ID"
+          }
+        }
+      },
+      {
+        "name": "get_sales_difference",
+        "domain": "works_cycles",
+        "method": "GET",
+        "path": "/v1/works_cycles/sales_difference",
+        "description": "Retrieves the difference between the year-to-date sales and the sales quota for a specific salesperson, identified by their Business Entity ID.",
+        "parameters": {
+          "business_entity_id": {
+            "type": "int",
+            "description": "Business Entity ID of the salesperson"
+          }
+        }
+      }
+    ]
+  }
+}

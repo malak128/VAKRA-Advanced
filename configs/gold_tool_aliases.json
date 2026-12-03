@@ -1,0 +1,23 @@
+{
+  "description": "Explicit mappings from original gold labels to catalogue tool names. The original gold_tools.json is never modified.",
+  "aliases": [
+    {
+      "domain": "genes",
+      "gold_name": "get_percentage_non_essential_genes_negative_expression_correlation",
+      "catalogue_name": "get_pct_non_essential_genes_negative_expression_correlation",
+      "reason": "The catalogue name abbreviates percentage as pct; the endpoint path and description identify the same operation."
+    },
+    {
+      "domain": "genes",
+      "gold_name": "get_percentage_positive_expression_correlation_by_phenotype_motif",
+      "catalogue_name": "get_pct_positive_expression_correlation_by_phenotype_motif",
+      "reason": "The catalogue name abbreviates percentage as pct; the endpoint path and description identify the same operation."
+    },
+    {
+      "domain": "world",
+      "gold_name": "get_countries_with_cities_in_population_range_and_low_life_expectancy",
+      "catalogue_name": "get_countries_with_cities_in_population_range_and_low_life",
+      "reason": "The catalogue name is shortened, but the endpoint path contains the full low_life_expectancy operation."
+    }
+  ]
+}

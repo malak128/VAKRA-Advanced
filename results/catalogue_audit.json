@@ -1,0 +1,47 @@
+{
+  "catalogue_records": 9891,
+  "unique_catalogue_names": 9743,
+  "gold_tasks": 2206,
+  "gold_tool_references": 2570,
+  "tasks_with_missing_tools": 3,
+  "unique_missing_tools": 3,
+  "missing_references": 3,
+  "missing_by_capability": {
+    "capability_2_dashboard_apis": 3
+  },
+  "missing_tools": [
+    {
+      "name": "get_percentage_non_essential_genes_negative_expression_correlation",
+      "reference_count": 1,
+      "examples": [
+        {
+          "uuid": "912d5f84749d-304add394274",
+          "capability": "capability_2_dashboard_apis",
+          "domain": "genes"
+        }
+      ]
+    },
+    {
+      "name": "get_percentage_positive_expression_correlation_by_phenotype_motif",
+      "reference_count": 1,
+      "examples": [
+        {
+          "uuid": "912d5f84749d-6728ae814d43",
+          "capability": "capability_2_dashboard_apis",
+          "domain": "genes"
+        }
+      ]
+    },
+    {
+      "name": "get_countries_with_cities_in_population_range_and_low_life_expectancy",
+      "reference_count": 1,
+      "examples": [
+        {
+          "uuid": "486ea46224d1-cdd0b84e2de8",
+          "capability": "capability_2_dashboard_apis",
+          "domain": "world"
+        }
+      ]
+    }
+  ]
+}
