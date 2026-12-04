@@ -32,27 +32,29 @@ All team methods should implement:
 
 ## Development results
 
-All results below use the 331-task development split, seed 42, and MCP-verified capability-domain inventories.
+The results below use the 331-task development split, seed 42, and MCP-verified capability-domain inventories. They are internal retrieval metrics, not official VAKRA leaderboard scores.
 
 | Method | All-gold@10 | All-gold@20 | All-gold@50 | Precision@20 | Recall@20 | MRR@20 |
 |---|---:|---:|---:|---:|---:|---:|
 | TF-IDF | 64.35% | 75.83% | 92.75% | 4.53% | 79.20% | 0.4175 |
-| BM25 | 66.47% | 77.04% | 93.35% | 4.56% | 80.72% | 0.4759 |
+| BM25 baseline | 66.47% | 77.04% | 93.35% | 4.56% | 80.72% | 0.4759 |
+| BM25 tuned (k1=1.5, b=1.0) | 67.07% | 78.25% | 92.45% | 4.59% | 81.02% | 0.4683 |
 | BM25-split | 70.39% | 81.87% | 93.66% | 4.82% | 84.74% | 0.4933 |
-| Embeddings | 76.44% | 87.31% | 95.77% | 5.11% | 90.13% | 0.5574 |
-| Hybrid | 80.97% | 87.61% | 98.19% | 5.14% | 90.43% | 0.5966 |
 
-Hybrid achieved the strongest overall development retrieval results. These are internal retrieval metrics, not official VAKRA leaderboard scores. All-gold@k measures whether every gold tool for a task appears in the top-k results; it does not measure complete tool execution or workflow correctness.
+BM25 tuning improved All-gold@20 from 77.04% to 78.25% compared with the baseline, while BM25-split achieved the strongest All-gold@20 result in these verified runs. The tuned BM25 configuration did not improve every metric; its MRR@20 is lower than the baseline.
+
+All-gold@k measures whether every gold tool for a task appears in the top-k results. It does not measure complete tool execution or workflow correctness.
+
+Dense embedding and hybrid implementations are present in the repository, but their previous reported scores are not included here because corresponding verified experiment artifacts are not available in this results snapshot.
 
 ### Runtime comparison
 
 | Method | Fit time (s) | Mean latency (ms) | Median latency (ms) | P95 latency (ms) |
 |---|---:|---:|---:|---:|
 | TF-IDF | 0.144 | 0.625 | 0.588 | 0.712 |
-| BM25 | 0.177 | 0.661 | 0.522 | 1.508 |
-| BM25-split | 0.494 | 0.547 | 0.418 | 1.320 |
-| Embeddings | 151.190 | 19.034 | 18.588 | 23.343 |
-| Hybrid | 155.255 | 19.063 | 18.816 | 23.768 |
+| BM25 baseline | 0.108 | 0.427 | 0.361 | 1.007 |
+| BM25 tuned (k1=1.5, b=1.0) | 0.100 | 0.387 | 0.320 | 0.948 |
+| BM25-split | 0.336 | 0.481 | 0.395 | 1.118 |
 
 Fit time covers 54 capability-domain models. Query latency is per query. Runtime is environment-dependent.
 
@@ -68,7 +70,7 @@ Create a Python virtual environment, activate it, and install dependencies:
 
 ## Reproduce the baselines
 
-From the repository root, with dependencies installed. The Member 1 experiments were tested in WSL using Python 3.14.4:
+From the repository root, with dependencies installed. The repository tests were run in WSL using Python 3.14.4:
 
 ```
 python -m unittest discover -s tests
