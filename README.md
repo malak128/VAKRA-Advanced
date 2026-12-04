@@ -26,10 +26,6 @@ Each gold record contains a UUID, capability, domain, query, and list of gold to
 
 The evaluator fits separate shortlisters for capability-domain pairs using their verified tool inventories.
 
-All methods implement:
-- `fit(tools)` to prepare the retrieval index.
-- `rank(query, top_k=20)` to return an ordered list of tool names.
-
 All team methods should implement:
 - `fit(tools)` to prepare the retrieval index.
 - `rank(query, top_k=20)` to return an ordered list of tool names.

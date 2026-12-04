@@ -75,7 +75,14 @@ def load_record(method, split, experiment):
     }
 
 
-rows = [load_record(*run) for run in RUNS]
+rows = []
+for run in RUNS:
+    try:
+        rows.append(load_record(*run))
+    except FileNotFoundError as exc:
+        print(f"WARNING: skipped, run not found: {exc}")
+if not rows:
+    raise SystemExit("No experiment runs found.")
 
 OUTPUT.parent.mkdir(parents=True, exist_ok=True)
 
