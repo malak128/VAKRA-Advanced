@@ -98,6 +98,33 @@ def parse_args():
         help="BM25 document-length normalization parameter.",
     )
 
+    parser.add_argument(
+        "--embedding-model",
+        default="BAAI/bge-small-en-v1.5",
+        help="sentence-transformers model for the embeddings method.",
+    )
+
+    parser.add_argument(
+        "--embedding-text-mode",
+        default="bm25_split",
+        choices=["name", "name_desc", "full", "bm25_split"],
+        help="How each tool is turned into text before encoding.",
+    )
+
+    parser.add_argument(
+        "--embedding-query-prefix",
+        default="auto",
+        help="'auto' (model-recommended), 'none', or a literal prefix string.",
+    )
+
+    parser.add_argument("--embedding-batch-size", type=int, default=64)
+
+    parser.add_argument(
+        "--embedding-cache-dir",
+        default="cache/embeddings",
+        help="Tool-vector cache directory; pass 'none' to disable.",
+    )
+
     parser.add_argument("--run-name", default=None)
 
     parser.add_argument(
@@ -151,7 +178,16 @@ def main():
 
     # TF-IDF and standard BM25 support the schema_text basic/expanded modes.
     # BM25 additionally exposes k1 and b for parameter tuning.
-    if args.method == "bm25":
+    if args.method == "embeddings":
+        shortlister_factory = partial(
+            shortlister_class,
+            model_name=args.embedding_model,
+            batch_size=args.embedding_batch_size,
+            text_mode=args.embedding_text_mode,
+            query_prefix=args.embedding_query_prefix,
+            cache_dir=None if args.embedding_cache_dir == "none" else args.embedding_cache_dir,
+        )
+    elif args.method == "bm25":
         shortlister_factory = partial(
             shortlister_class,
             schema_mode=args.schema_mode,
@@ -202,11 +238,18 @@ def main():
             "bm25_split_k1": 1.5 if args.method in {"bm25_split", "hybrid"} else None,
             "bm25_split_b": 0.75 if args.method in {"bm25_split", "hybrid"} else None,
             "embedding_model_name": (
-                "BAAI/bge-small-en-v1.5"
-                if args.method in {"embeddings", "hybrid"} else None
+                args.embedding_model if args.method == "embeddings"
+                else "BAAI/bge-small-en-v1.5" if args.method == "hybrid" else None
             ),
             "embedding_batch_size": (
-                64 if args.method in {"embeddings", "hybrid"} else None
+                args.embedding_batch_size if args.method == "embeddings"
+                else 64 if args.method == "hybrid" else None
+            ),
+            "embedding_text_mode": (
+                args.embedding_text_mode if args.method == "embeddings" else None
+            ),
+            "embedding_query_prefix": (
+                args.embedding_query_prefix if args.method == "embeddings" else None
             ),
             "hybrid_rrf_k": 60 if args.method == "hybrid" else None,
             "hybrid_bm25_weight": 1.0 if args.method == "hybrid" else None,
