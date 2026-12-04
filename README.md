@@ -109,3 +109,32 @@ python -m scripts.run_experiment --method bm25_split --split dev \
 ```
 
 Keep this repository private until the benchmark and dataset redistribution terms have been checked.
+
+## Member 2 (V2): Dense embedding retrieval
+
+Method: `src/shortlisters/embeddings.py`. Each tool is turned into text, encoded with a
+pretrained sentence-embedding model, and ranked by cosine similarity to the query.
+Advanced variant: contrastive fine-tuning (`scripts/finetune_embeddings.py`,
+MultipleNegativesRankingLoss with mined same-domain hard negatives) on the **train split only**.
+
+External resources (cited in the paper): BAAI/bge-small-en-v1.5, BAAI/bge-base-en-v1.5,
+sentence-transformers/all-MiniLM-L6-v2, the Sentence-Transformers library.
+
+```bash
+pip install -r requirements.txt -r requirements-embeddings.txt
+python -m unittest discover -s tests
+bash scripts/run_member2_all.sh          # all runs, about 1-3 h on CPU
+python -m scripts.member2_summary         # table + head-to-head vs BM25-split
+```
+
+| Run name | Change (one at a time) |
+|---|---|
+| bge_small_default | pretrained bge-small, BM25-split tool text, BGE query prefix |
+| bge_small_noprefix | no query prefix |
+| bge_small_text_{name,name_desc,full} | tool text representation |
+| minilm_full, bge_base_full | model choice |
+| bge_small_ft_s{42,1,2} | fine-tuned on train split, 3 seeds |
+
+Results: `results/reports/member2_dense_summary.md`. Fine-tuned models are saved in
+`models/` (git-ignored, regenerate with the script). Tool vectors are cached in `cache/`.
+AI-assistant use: code in this section was written with help from Claude (Anthropic) and reviewed by the team.

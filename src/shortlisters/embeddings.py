@@ -12,6 +12,7 @@ Experiment knobs:
   repeated runs do not re-encode the catalogue.
 """
 
+import ast
 import hashlib
 import re
 from pathlib import Path
@@ -32,6 +33,12 @@ def _readable(name: str) -> str:
 
 def _param_text(tool: dict[str, Any]) -> str:
     params_obj = tool.get("parameters", {})
+    if isinstance(params_obj, str):
+        # The catalogue stores parameters as a Python-literal string.
+        try:
+            params_obj = ast.literal_eval(params_obj)
+        except (ValueError, SyntaxError):
+            return params_obj
     parts: list[str] = []
     if isinstance(params_obj, dict):
         props = params_obj.get("properties")
