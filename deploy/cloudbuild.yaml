@@ -1,0 +1,16 @@
+# gcloud builds submit --config deploy/cloudbuild.yaml --substitutions=_MODEL_PATH=BAAI/bge-small-en-v1.5
+substitutions:
+  _MODEL_PATH: BAAI/bge-small-en-v1.5
+  _TEXT_MODE: full
+  _QUERY_PREFIX: none
+steps:
+- name: gcr.io/cloud-builders/docker
+  args: ["build", "-f", "deploy/Dockerfile",
+         "--build-arg", "MODEL_PATH=${_MODEL_PATH}",
+         "--build-arg", "MODEL_TEXT_MODE=${_TEXT_MODE}",
+         "--build-arg", "MODEL_QUERY_PREFIX=${_QUERY_PREFIX}",
+         "-t", "gcr.io/$PROJECT_ID/toolscout", "."]
+images: ["gcr.io/$PROJECT_ID/toolscout"]
+timeout: 1800s
+options:
+  machineType: E2_HIGHCPU_8

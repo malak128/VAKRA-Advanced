@@ -1,0 +1,14 @@
+{
+  "base_model": "BAAI/bge-small-en-v1.5",
+  "text_mode": "full",
+  "query_prefix": "none",
+  "epochs": 2,
+  "batch_size": 32,
+  "lr": 2e-05,
+  "warmup_ratio": 0.1,
+  "hard_negatives": true,
+  "seed": 1,
+  "output": "models/bge_small_ft_s1",
+  "train_pairs": 1800,
+  "split_used": "train"
+}

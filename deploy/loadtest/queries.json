@@ -1,0 +1,1657 @@
+[
+{
+"query": "List the professor IDs who taught the course IDs from 121 to 130 of basic undergraduate courses at the level with the most number of teachers.",
+"capability": "capability_3_multihop_reasoning",
+"domain": "computer_student"
+},
+{
+"query": "Which establishment has the highest number of inspections done? Give the name of the establishment and calculate for its average score per inspection.",
+"capability": "capability_2_dashboard_apis",
+"domain": "food_inspection"
+},
+{
+"query": "How many app users belong to label ID of \"48\"?",
+"capability": "capability_2_dashboard_apis",
+"domain": "talkingdata"
+},
+{
+"query": "Among all the players that are right-shooted, how many of them weigh over 90 kg?",
+"capability": "capability_2_dashboard_apis",
+"domain": "ice_hockey_draft"
+},
+{
+"query": "List the ISBN of the books that cost 7.5 dollars.",
+"capability": "capability_2_dashboard_apis",
+"domain": "books"
+},
+{
+"query": "Which of the app is the best selling app and what is the sentiments polarity of it?",
+"capability": "capability_2_dashboard_apis",
+"domain": "app_store"
+},
+{
+"query": "What is the ID of the menu with the most number of dishes?",
+"capability": "capability_2_dashboard_apis",
+"domain": "menu"
+},
+{
+"query": "Name the university that had the most students in 2011.",
+"capability": "capability_2_dashboard_apis",
+"domain": "university"
+},
+{
+"query": "Among the books published by Birlinn in 2008, how many books have pages around 600 to 700?",
+"capability": "capability_2_dashboard_apis",
+"domain": "books"
+},
+{
+"query": "How many students are disabled?",
+"capability": "capability_2_dashboard_apis",
+"domain": "student_loan"
+},
+{
+"query": "How many customers ordered the oldest book?",
+"capability": "capability_2_dashboard_apis",
+"domain": "books"
+},
+{
+"query": "In the 2014 Winter game, what is the percentage of competitors who age 28 years old?",
+"capability": "capability_2_dashboard_apis",
+"domain": "olympics"
+},
+{
+"query": "Provide the city where zip code 19019 is located and the alias of that city.",
+"capability": "capability_2_dashboard_apis",
+"domain": "address"
+},
+{
+"query": "In how many matches in the Seria A division did both teams have equal goals?",
+"capability": "capability_2_dashboard_apis",
+"domain": "european_football_1"
+},
+{
+"query": "In the year 1958, what is the total number of players that became hall of famers?",
+"capability": "capability_2_dashboard_apis",
+"domain": "hockey"
+},
+{
+"query": "What is the average BMI of all the coaches who have gotten in the Hall of Fame?",
+"capability": "capability_2_dashboard_apis",
+"domain": "hockey"
+},
+{
+"query": "Indicate the coordinates of all the deserts whose area is in more than one country.",
+"capability": "capability_2_dashboard_apis",
+"domain": "mondial_geo"
+},
+{
+"query": "What is the average number of movies added to the lists of user 8516503? Give the user profile image URL on Mubi.",
+"capability": "capability_2_dashboard_apis",
+"domain": "movie_platform"
+},
+{
+"query": "Calculate the average runs scored during the first half of all first innings.",
+"capability": "capability_2_dashboard_apis",
+"domain": "soccer_2016"
+},
+{
+"query": "Give the number of followers for the user who posted the most lists.",
+"capability": "capability_2_dashboard_apis",
+"domain": "movie_platform"
+},
+{
+"query": "Name the publisher of the oldest book.",
+"capability": "capability_2_dashboard_apis",
+"domain": "books"
+},
+{
+"query": "List all titles which have year to date sales higher than the average order by pubisher name.",
+"capability": "capability_2_dashboard_apis",
+"domain": "book_publishing_company"
+},
+{
+"query": "What are the attributes of the widest object in image 400?",
+"capability": "capability_2_dashboard_apis",
+"domain": "image_and_language"
+},
+{
+"query": "Calculate the percentage of cars that belong to the origin country of Chevrolet Malibu.",
+"capability": "capability_3_multihop_reasoning",
+"domain": "cars"
+},
+{
+"query": "For the flight from ATL to PHL on 2018/8/1 that scheduled local departure time as \"2040\", which air carrier does this flight belong to?",
+"capability": "capability_2_dashboard_apis",
+"domain": "airline"
+},
+{
+"query": "What is the average number of students for each advisor?",
+"capability": "capability_2_dashboard_apis",
+"domain": "computer_student"
+},
+{
+"query": "Who is the CBSA officer of the post point in the area with the highest number of employees?",
+"capability": "capability_2_dashboard_apis",
+"domain": "address"
+},
+{
+"query": "How many matches did the team that won the most number of matches in season 1 play in Season 8?",
+"capability": "capability_3_multihop_reasoning",
+"domain": "soccer_2016"
+},
+{
+"query": "Please list the IDs of all the menus that are DIYs of the restaurant.",
+"capability": "capability_2_dashboard_apis",
+"domain": "menu"
+},
+{
+"query": "Which team recorded the most number of road victories in 2005? Indicate the team ID.",
+"capability": "capability_2_dashboard_apis",
+"domain": "hockey"
+},
+{
+"query": "How many times did Anna Himes use the same credit card type as Kenneth Walton when paying between 12/25/2014 and 5/20/2016?",
+"capability": "capability_3_multihop_reasoning",
+"domain": "beer_factory"
+},
+{
+"query": "Provide the name of artists who released at least two bootlegs in 2016.",
+"capability": "capability_2_dashboard_apis",
+"domain": "music_tracker"
+},
+{
+"query": "How many orders did Antonia Poltun return?",
+"capability": "capability_2_dashboard_apis",
+"domain": "books"
+},
+{
+"query": "Among all the employees, how many percent more for the publishers than designers?",
+"capability": "capability_2_dashboard_apis",
+"domain": "book_publishing_company"
+},
+{
+"query": "List the full name of players who are drafted from round 1 in 1973 but not born in USA.",
+"capability": "capability_2_dashboard_apis",
+"domain": "professional_basketball"
+},
+{
+"query": "Among the states that start with letter A and attained a national sector average of 16.5, give the number of degree-seeking students in the cohort of those students in 2012 .",
+"capability": "capability_2_dashboard_apis",
+"domain": "college_completion"
+},
+{
+"query": "What is the acceleration of the most expensive car?",
+"capability": "capability_2_dashboard_apis",
+"domain": "cars"
+},
+{
+"query": "How many matches were held in 2011?",
+"capability": "capability_2_dashboard_apis",
+"domain": "soccer_2016"
+},
+{
+"query": "Who played the role of the \"president of NBC West Coast\" in the first episode?",
+"capability": "capability_2_dashboard_apis",
+"domain": "law_episode"
+},
+{
+"query": "For the game on 2008/5/12, who was the man of the match?",
+"capability": "capability_2_dashboard_apis",
+"domain": "soccer_2016"
+},
+{
+"query": "Who is the youngest person to ever play a \"clerk\" role in the series?",
+"capability": "capability_2_dashboard_apis",
+"domain": "law_episode"
+},
+{
+"query": "Which crytocurrency was not opened on 2013/5/3?",
+"capability": "capability_2_dashboard_apis",
+"domain": "coinmarketcap"
+},
+{
+"query": "Please list the titles of all the recipes that may lead to constipation, feeling sick or stomach pain.",
+"capability": "capability_2_dashboard_apis",
+"domain": "cookbook"
+},
+{
+"query": "Which sport does the event \"Shooting Women's Trap\" belong to?",
+"capability": "capability_2_dashboard_apis",
+"domain": "olympics"
+},
+{
+"query": "In 2019, how many users in the United States have a family history of mental illness?",
+"capability": "capability_2_dashboard_apis",
+"domain": "mental_health_survey"
+},
+{
+"query": "What is the name of the school with the highest difference in the average completion rate for the national in which it belongs? Indicate the state appropriations to higher education in fiscal year 2011 per resident to which the school belongs.",
+"capability": "capability_2_dashboard_apis",
+"domain": "college_completion"
+},
+{
+"query": "For a game that had a score of 1-8 in the year 2011, which team won the match in the same division on 2020/10/2?",
+"capability": "capability_3_multihop_reasoning",
+"domain": "european_football_1"
+},
+{
+"query": "List the dishes included on page number 30 with the least in full height.",
+"capability": "capability_2_dashboard_apis",
+"domain": "menu"
+},
+{
+"query": "What is the average number of papers published in the journal \"Molecular Brain\" every year from 2008 to 2011?",
+"capability": "capability_2_dashboard_apis",
+"domain": "authors"
+},
+{
+"query": "Among all the trips, which day had the most bikes borrowed? What was the average coldest temperature on that day?",
+"capability": "capability_2_dashboard_apis",
+"domain": "bike_share_1"
+},
+{
+"query": "Name the paper which is cited most times and the paper which is cited least times? Also, find the number of times each one is cited.",
+"capability": "capability_2_dashboard_apis",
+"domain": "citeseer"
+},
+{
+"query": "How many users participated in the Survey No.2016?",
+"capability": "capability_2_dashboard_apis",
+"domain": "mental_health_survey"
+},
+{
+"query": "What is the percentage of the trip were done by a subscriber?",
+"capability": "capability_2_dashboard_apis",
+"domain": "bike_share_1"
+},
+{
+"query": "How many businesses were founded after 1960 in a nation that wasn't independent?",
+"capability": "capability_2_dashboard_apis",
+"domain": "mondial_geo"
+},
+{
+"query": "How many matches did the second team in the match with the lowest winning margin play in Season 8?",
+"capability": "capability_3_multihop_reasoning",
+"domain": "soccer_2016"
+},
+{
+"query": "How many persons in total have participated in 12 meter Mixed Sailing competitions?",
+"capability": "capability_2_dashboard_apis",
+"domain": "olympics"
+},
+{
+"query": "Please list the IDs of the events happened on all the vivo devices.",
+"capability": "capability_2_dashboard_apis",
+"domain": "talkingdata"
+},
+{
+"query": "What is the average cost of root beers purchased for more than 2 dollars and sold in the same container type as root beer ID 10054?",
+"capability": "capability_3_multihop_reasoning",
+"domain": "beer_factory"
+},
+{
+"query": "Calculate the average price of cars from Europe.",
+"capability": "capability_2_dashboard_apis",
+"domain": "cars"
+},
+{
+"query": "List out the id of event that achieve the gold medal.",
+"capability": "capability_2_dashboard_apis",
+"domain": "olympics"
+},
+{
+"query": "For all the goalies born in year 1987, who are good in both right hand and left hand? Calculate his percentage of winning for every season he played.",
+"capability": "capability_2_dashboard_apis",
+"domain": "hockey"
+},
+{
+"query": "What is the percentage difference between the attendence of disabled and non-disable students? Do the disable students show better attendance than non-disable students?",
+"capability": "capability_2_dashboard_apis",
+"domain": "student_loan"
+},
+{
+"query": "How many methods with solutions with path 'maravillas_linq-to-delicious\\tasty.sln'?",
+"capability": "capability_2_dashboard_apis",
+"domain": "codebase_comments"
+},
+{
+"query": "For the player who scored 7 shorthanded goals in 1989, what's his dominant hand?",
+"capability": "capability_2_dashboard_apis",
+"domain": "hockey"
+},
+{
+"query": "Which coach has the most 'won' than 'lost' in year '1988'?",
+"capability": "capability_2_dashboard_apis",
+"domain": "professional_basketball"
+},
+{
+"query": "State the max temperature of the weather station which has the no.21 store on 2012/11/9.",
+"capability": "capability_2_dashboard_apis",
+"domain": "sales_in_weather"
+},
+{
+"query": "What are the average maximum and minimum temperatures in May 2015 when the mean humidity is between 65 and 75?",
+"capability": "capability_2_dashboard_apis",
+"domain": "bike_share_1"
+},
+{
+"query": "Provide the position status and IDs of professor who advised student ID \"303\".",
+"capability": "capability_2_dashboard_apis",
+"domain": "computer_student"
+},
+{
+"query": "How many users belong to the MOBA category?",
+"capability": "capability_2_dashboard_apis",
+"domain": "talkingdata"
+},
+{
+"query": "List the top five dishes, by descending order, in terms of highest price.",
+"capability": "capability_2_dashboard_apis",
+"domain": "menu"
+},
+{
+"query": "Among the countries that have a GNP greater than 1500, what is the percentage of countries that have the same language as the country with the shortest life expectancy?",
+"capability": "capability_3_multihop_reasoning",
+"domain": "world"
+},
+{
+"query": "Which department has the most disabled students?",
+"capability": "capability_2_dashboard_apis",
+"domain": "student_loan"
+},
+{
+"query": "How many paying subscribers gave a rating to the movie \"One Flew Over the Cuckoo's Nest\"?",
+"capability": "capability_2_dashboard_apis",
+"domain": "movie_platform"
+},
+{
+"query": "Among the books ordered by Lucas Wyldbore, how many of them are over 300 pages?",
+"capability": "capability_2_dashboard_apis",
+"domain": "books"
+},
+{
+"query": "How many OPPO users participated in events which were held around 12 AM on 1st May,2016?",
+"capability": "capability_2_dashboard_apis",
+"domain": "talkingdata"
+},
+{
+"query": "List out the country name of lower earning countries",
+"capability": "capability_2_dashboard_apis",
+"domain": "world_development_indicators"
+},
+{
+"query": "Who is the hero character of the movie whose total gross was $222,527,828?",
+"capability": "capability_2_dashboard_apis",
+"domain": "disney"
+},
+{
+"query": "For the pairs of genes both from the class ATPases, what is the average expression correlation score?",
+"capability": "capability_2_dashboard_apis",
+"domain": "genes"
+},
+{
+"query": "What is the employment, disability, gender and school debt status for student180 and student117?",
+"capability": "capability_2_dashboard_apis",
+"domain": "student_loan"
+},
+{
+"query": "What is the border length between the two nations that are separated from one another by the longest border and the nation of 'MEX'?",
+"capability": "capability_3_multihop_reasoning",
+"domain": "mondial_geo"
+},
+{
+"query": "Compute the average height of competitors whose age ranges from 22 to 28.",
+"capability": "capability_2_dashboard_apis",
+"domain": "olympics"
+},
+{
+"query": "What is the power play percentage of the team with the most number of loses?",
+"capability": "capability_2_dashboard_apis",
+"domain": "hockey"
+},
+{
+"query": "How many students have never been absent from school?",
+"capability": "capability_2_dashboard_apis",
+"domain": "student_loan"
+},
+{
+"query": "How many stations were able to sell item 5 on January 2014?",
+"capability": "capability_2_dashboard_apis",
+"domain": "sales_in_weather"
+},
+{
+"query": "What is the number of growth population for country with the lowest infant mortality?",
+"capability": "capability_2_dashboard_apis",
+"domain": "mondial_geo"
+},
+{
+"query": "How many restaurants can we find at number 871 on its street?",
+"capability": "capability_2_dashboard_apis",
+"domain": "restaurant"
+},
+{
+"query": "What was the average temperature difference between store number 18 and 19 on 16 September 2022?",
+"capability": "capability_2_dashboard_apis",
+"domain": "sales_in_weather"
+},
+{
+"query": "State the coordinate of Sac State American River Courtyard.",
+"capability": "capability_2_dashboard_apis",
+"domain": "beer_factory"
+},
+{
+"query": "Calculate the ratio between the number of representatives in Alabama and the number of representatives in Illinois.",
+"capability": "capability_2_dashboard_apis",
+"domain": "address"
+},
+{
+"query": "What is the name of the 24 hour diner at the most popular restaurant among the diners in San Francisco?",
+"capability": "capability_3_multihop_reasoning",
+"domain": "restaurant"
+},
+{
+"query": "How many students have been absent above 2 months?",
+"capability": "capability_2_dashboard_apis",
+"domain": "student_loan"
+},
+{
+"query": "How many keywords are there for season 9, episode 23 of law_and_order?",
+"capability": "capability_2_dashboard_apis",
+"domain": "law_episode"
+},
+{
+"query": "What is the total Sentiment polarity score of the most expensive app?",
+"capability": "capability_2_dashboard_apis",
+"domain": "app_store"
+},
+{
+"query": "In total, all the students in the year and phase status of the student with the most number of advisors are advised by how many professors?",
+"capability": "capability_3_multihop_reasoning",
+"domain": "computer_student"
+},
+{
+"query": "State the full name of conference for paper \"The Dissimilarity Representation as a Tool for Three-Way Data Classification: A 2D Measure\".",
+"capability": "capability_2_dashboard_apis",
+"domain": "authors"
+},
+{
+"query": "What is the maximum sweep volume of a car that costs less than $30000?",
+"capability": "capability_2_dashboard_apis",
+"domain": "cars"
+},
+{
+"query": "Provide the numbers of the menu item which includes Fresh lobsters in every style and location where that dish was used on a menu.",
+"capability": "capability_2_dashboard_apis",
+"domain": "menu"
+},
+{
+"query": "List down the match ID of matches that the \"man of the match\" award was given to the player who won the first ever \"man of the match\" award.",
+"capability": "capability_3_multihop_reasoning",
+"domain": "soccer_2016"
+},
+{
+"query": "What star rating is the most common for beers containing corn syrup?",
+"capability": "capability_2_dashboard_apis",
+"domain": "beer_factory"
+},
+{
+"query": "How many users gave \"Pavee Lackeen: The Traveller Girl\" movie a rating score of 4?",
+"capability": "capability_2_dashboard_apis",
+"domain": "movie_platform"
+},
+{
+"query": "In which year did university ID 1 have the most students?",
+"capability": "capability_2_dashboard_apis",
+"domain": "university"
+},
+{
+"query": "List the team name and the total wins of the team in year 2005 which has greater winning from the previous year.",
+"capability": "capability_2_dashboard_apis",
+"domain": "professional_basketball"
+},
+{
+"query": "At what age did Michael Fred Phelps, II join the Olympics?",
+"capability": "capability_2_dashboard_apis",
+"domain": "olympics"
+},
+{
+"query": "For the customer who leaves the review content of \"Tastes like Australia.\", when was his/her first purchase date?",
+"capability": "capability_2_dashboard_apis",
+"domain": "beer_factory"
+},
+{
+"query": "Please provide the path of solution of method whose full comment is Feeds data into the parser.",
+"capability": "capability_2_dashboard_apis",
+"domain": "codebase_comments"
+},
+{
+"query": "What is the sea level and average speed for store number 3 and store number 4?",
+"capability": "capability_2_dashboard_apis",
+"domain": "sales_in_weather"
+},
+{
+"query": "In how many counties is there a street called Appian Way?",
+"capability": "capability_2_dashboard_apis",
+"domain": "restaurant"
+},
+{
+"query": "Which date has the most ordered quantity? What is the total order quantity on that day?",
+"capability": "capability_2_dashboard_apis",
+"domain": "book_publishing_company"
+},
+{
+"query": "What is the name of the establishment with the lowest inspection score of all time?",
+"capability": "capability_2_dashboard_apis",
+"domain": "food_inspection"
+},
+{
+"query": "Indicate the name of the most versatile players of the team that won by wickets in match ID 335993.",
+"capability": "capability_3_multihop_reasoning",
+"domain": "soccer_2016"
+},
+{
+"query": "How many PG adventure movies did the director of the movie with the most voice actors direct?",
+"capability": "capability_3_multihop_reasoning",
+"domain": "disney"
+},
+{
+"query": "How many users belong to \"Financial Information\" category?",
+"capability": "capability_2_dashboard_apis",
+"domain": "talkingdata"
+},
+{
+"query": "What is the date of birth of the actor who played the role of a \"writer\"?",
+"capability": "capability_2_dashboard_apis",
+"domain": "law_episode"
+},
+{
+"query": "Who is the eldest player and where did he/she come from?",
+"capability": "capability_2_dashboard_apis",
+"domain": "soccer_2016"
+},
+{
+"query": "For the state which has the 113 2-year public schools, tell the number of graduated Asian students who seeks another type of degree or certificate at a 2-year institution in 2013.",
+"capability": "capability_2_dashboard_apis",
+"domain": "college_completion"
+},
+{
+"query": "How many cities are there in Monterey?",
+"capability": "capability_2_dashboard_apis",
+"domain": "restaurant"
+},
+{
+"query": "Name the country with fastest growth in adjusted net national income in 1980 and state the currency used by this country.",
+"capability": "capability_2_dashboard_apis",
+"domain": "world_development_indicators"
+},
+{
+"query": "How many players have won at least 5 man of the match awards?",
+"capability": "capability_2_dashboard_apis",
+"domain": "soccer_2016"
+},
+{
+"query": "Please list the villains of all the movies directed by the most productive director.",
+"capability": "capability_3_multihop_reasoning",
+"domain": "disney"
+},
+{
+"query": "List the names and menu page IDs of the dishes that first appeared in 1861.",
+"capability": "capability_2_dashboard_apis",
+"domain": "menu"
+},
+{
+"query": "What are the corresponding classes for the \"very large bike\" attribute?",
+"capability": "capability_2_dashboard_apis",
+"domain": "image_and_language"
+},
+{
+"query": "In English speaking countries, provide the difference between the number of countries with the form of government that the city of Manila has and the number of countries with constitutional monarchy as its government form.",
+"capability": "capability_3_multihop_reasoning",
+"domain": "world"
+},
+{
+"query": "What is the average population ratio of the countries in which organizations were established in 1947?",
+"capability": "capability_2_dashboard_apis",
+"domain": "mondial_geo"
+},
+{
+"query": "Among the repositories whose number of stars received are between 6,000 to 9,000, which repository has the highest number of solution paths and many of those solution paths needs to be compiled if user wants to implement it?",
+"capability": "capability_2_dashboard_apis",
+"domain": "codebase_comments"
+},
+{
+"query": "What were the locations of the events on 8th May, 2016?",
+"capability": "capability_2_dashboard_apis",
+"domain": "talkingdata"
+},
+{
+"query": "How many basic and medium undergraduate courses are taught by the faculty member who is teaching the most courses?",
+"capability": "capability_3_multihop_reasoning",
+"domain": "computer_student"
+},
+{
+"query": "How many stores belong to the station with the highest recorded heat of all time?",
+"capability": "capability_2_dashboard_apis",
+"domain": "sales_in_weather"
+},
+{
+"query": "What is the average of Indian players that were born between 1975 and 1985 among all players who played in the last match held at the venue where the last match was held?",
+"capability": "capability_3_multihop_reasoning",
+"domain": "soccer_2016"
+},
+{
+"query": "What is the average ranking episodes that are nominated for an award?",
+"capability": "capability_2_dashboard_apis",
+"domain": "law_episode"
+},
+{
+"query": "Which customer has the most addresses?",
+"capability": "capability_2_dashboard_apis",
+"domain": "books"
+},
+{
+"query": "In the match ID 419135, what was the point of the winning margin for the team that won by runs in their match against Royal Challengers Bangalore on May 28, 2008?",
+"capability": "capability_3_multihop_reasoning",
+"domain": "soccer_2016"
+},
+{
+"query": "What is the provincial capital of the province with a population of less than 80,000 that has the highest average population per area?",
+"capability": "capability_2_dashboard_apis",
+"domain": "mondial_geo"
+},
+{
+"query": "How many cities are there in the database from the country where the majority of the players are from?",
+"capability": "capability_3_multihop_reasoning",
+"domain": "soccer_2016"
+},
+{
+"query": "What is the percentage for free application with a rating 4.5 and above have not been updated since 2018?",
+"capability": "capability_2_dashboard_apis",
+"domain": "app_store"
+},
+{
+"query": "Which year has the least number of movies that was released and what is the title of the movie in that year that has the highest number of rating score of 1?",
+"capability": "capability_2_dashboard_apis",
+"domain": "movie_platform"
+},
+{
+"query": "How many victory matches were there in 2008?",
+"capability": "capability_2_dashboard_apis",
+"domain": "soccer_2016"
+},
+{
+"query": "Provide the ISBN and price of the book with book ID 7160.",
+"capability": "capability_2_dashboard_apis",
+"domain": "books"
+},
+{
+"query": "List down the districts belong to the country headed by Adolf Ogi.",
+"capability": "capability_2_dashboard_apis",
+"domain": "world"
+},
+{
+"query": "Which recipes contain almond extract?",
+"capability": "capability_2_dashboard_apis",
+"domain": "cookbook"
+},
+{
+"query": "Which business had the most number of inspections? Give the Id number for that business.",
+"capability": "capability_2_dashboard_apis",
+"domain": "food_inspection"
+},
+{
+"query": "What is the percentage of female OPPO users against the male OPPO users?",
+"capability": "capability_2_dashboard_apis",
+"domain": "talkingdata"
+},
+{
+"query": "What is the name of the tallest player?",
+"capability": "capability_2_dashboard_apis",
+"domain": "ice_hockey_draft"
+},
+{
+"query": "What is the area code of the city with the largest land area?",
+"capability": "capability_2_dashboard_apis",
+"domain": "address"
+},
+{
+"query": "How many cancelled flights are there?",
+"capability": "capability_2_dashboard_apis",
+"domain": "airline"
+},
+{
+"query": "Indicate the name of all the journals published in the paper database in the year 2001.",
+"capability": "capability_2_dashboard_apis",
+"domain": "authors"
+},
+{
+"query": "In the Y coordinate of image ID 12, how many are 0?",
+"capability": "capability_2_dashboard_apis",
+"domain": "image_and_language"
+},
+{
+"query": "How many students were there in university ID 1 in 2011?",
+"capability": "capability_2_dashboard_apis",
+"domain": "university"
+},
+{
+"query": "How many players have the bowling skill greater than 2?",
+"capability": "capability_2_dashboard_apis",
+"domain": "soccer_2016"
+},
+{
+"query": "What is the description of the chapter with the longest number of paragraphs?",
+"capability": "capability_2_dashboard_apis",
+"domain": "shakespeare"
+},
+{
+"query": "How many universities are there in the country that had the highest number of international students in 2015?",
+"capability": "capability_3_multihop_reasoning",
+"domain": "university"
+},
+{
+"query": "How many cities are located in the country where St. George's Park is located?",
+"capability": "capability_3_multihop_reasoning",
+"domain": "soccer_2016"
+},
+{
+"query": "Of the genes whose phenotype and motif are nucleic acid metabolism defects, PS00107, what percentage perform positive interaction with another gene?",
+"capability": "capability_2_dashboard_apis",
+"domain": "genes"
+},
+{
+"query": "Who is the sponsor of menu with ID 12463?",
+"capability": "capability_2_dashboard_apis",
+"domain": "menu"
+},
+{
+"query": "Provide the github address with the summary of method \"A test for Decompose\n\".",
+"capability": "capability_2_dashboard_apis",
+"domain": "codebase_comments"
+},
+{
+"query": "How many menus were created for lunch?",
+"capability": "capability_2_dashboard_apis",
+"domain": "menu"
+},
+{
+"query": "How many respondents of the mental health survey were diagnosed with 'Substance Use Disorder'?",
+"capability": "capability_2_dashboard_apis",
+"domain": "mental_health_survey"
+},
+{
+"query": "Among the coaches who have received an award after the year 1940, how many of them have already died?",
+"capability": "capability_2_dashboard_apis",
+"domain": "hockey"
+},
+{
+"query": "How many of the matches that match ID 336000 won are Superover?",
+"capability": "capability_3_multihop_reasoning",
+"domain": "soccer_2016"
+},
+{
+"query": "How many female students are disabled?",
+"capability": "capability_2_dashboard_apis",
+"domain": "student_loan"
+},
+{
+"query": "What was the winning margin in points in the match between the team that played in match ID 335990 and Royal Challengers Bangalore on May 28, 2008?",
+"capability": "capability_3_multihop_reasoning",
+"domain": "soccer_2016"
+},
+{
+"query": "State the name and affiliation of author for the 'Education, democracy and growth' paper?",
+"capability": "capability_2_dashboard_apis",
+"domain": "authors"
+},
+{
+"query": "How many mountains are there in the country with the greatest population?",
+"capability": "capability_2_dashboard_apis",
+"domain": "mondial_geo"
+},
+{
+"query": "Give the number of male users who use phone branded HTC.",
+"capability": "capability_2_dashboard_apis",
+"domain": "talkingdata"
+},
+{
+"query": "List all the streets where pizza-serving restaurants are found in the same city as the restaurant named \"Sanuki Restaurant\".",
+"capability": "capability_3_multihop_reasoning",
+"domain": "restaurant"
+},
+{
+"query": "How many representatives are there in the state with the highest monthly benefit payments for retired workers?",
+"capability": "capability_2_dashboard_apis",
+"domain": "address"
+},
+{
+"query": "How many times is the number of keywords in the episode with the keyword \"laundering money\" than in the \"Shield\" episode?",
+"capability": "capability_3_multihop_reasoning",
+"domain": "law_episode"
+},
+{
+"query": "For the professor who advised student no.6, please list the IDs of the courses he or she teaches.",
+"capability": "capability_2_dashboard_apis",
+"domain": "computer_student"
+},
+{
+"query": "What is the population of the country with the highest infant mortality rate?",
+"capability": "capability_2_dashboard_apis",
+"domain": "mondial_geo"
+},
+{
+"query": "What is the device model of the device used by the oldest user?",
+"capability": "capability_2_dashboard_apis",
+"domain": "talkingdata"
+},
+{
+"query": "What is the percentage of the ratings were rated by user who was a subcriber?",
+"capability": "capability_2_dashboard_apis",
+"domain": "movie_platform"
+},
+{
+"query": "Which season played the highest number of matches at the venue name of the city of M Chinnaswamy Stadium?",
+"capability": "capability_3_multihop_reasoning",
+"domain": "soccer_2016"
+},
+{
+"query": "Name the title with the highest price published by the publisher which has the most titles published in 1991.",
+"capability": "capability_3_multihop_reasoning",
+"domain": "book_publishing_company"
+},
+{
+"query": "For the player who was drafted in the 1st round, 6th position in 1976, which team did he play in that year?",
+"capability": "capability_2_dashboard_apis",
+"domain": "professional_basketball"
+},
+{
+"query": "How many trains that have 2 or less cars and are running west have double sided cars in the 3rd position?",
+"capability": "capability_3_multihop_reasoning",
+"domain": "trains"
+},
+{
+"query": "Who is the most valuable player who played in the 2000-2001 season of the International league?",
+"capability": "capability_2_dashboard_apis",
+"domain": "ice_hockey_draft"
+},
+{
+"query": "In the countries for which the latest trade data are from 2013, what was the GDP growth in 2014? List them in the ascending order of GDP.",
+"capability": "capability_2_dashboard_apis",
+"domain": "world_development_indicators"
+},
+{
+"query": "What was the final score for the game Bursaspor vs Denizlispor on 2009/4/26?",
+"capability": "capability_2_dashboard_apis",
+"domain": "european_football_1"
+},
+{
+"query": "What is the percentage of users gave \"5\" to the movie \"Go Go Tales\"?",
+"capability": "capability_2_dashboard_apis",
+"domain": "movie_platform"
+},
+{
+"query": "Among the independent countries, how many of them has a GDP per capita of over 5000?",
+"capability": "capability_2_dashboard_apis",
+"domain": "mondial_geo"
+},
+{
+"query": "Among the lists with at least one follower, how many were created by user who was subscriber when created the list?",
+"capability": "capability_2_dashboard_apis",
+"domain": "movie_platform"
+},
+{
+"query": "How many different events are there of Modern Pentathlon?",
+"capability": "capability_2_dashboard_apis",
+"domain": "olympics"
+},
+{
+"query": "Among the works of Shakespeare, how many of them have the word \"Henry\" on its title?",
+"capability": "capability_2_dashboard_apis",
+"domain": "shakespeare"
+},
+{
+"query": "In 2010, how many loses made by team 'BOS' and how many assists were made by the players?",
+"capability": "capability_2_dashboard_apis",
+"domain": "hockey"
+},
+{
+"query": "How many matches were held during the 2021 season's Premier League?",
+"capability": "capability_2_dashboard_apis",
+"domain": "european_football_1"
+},
+{
+"query": "What is the average of players born between 1975 and 1985 among all players from the country to which Ranchi city belongs?",
+"capability": "capability_3_multihop_reasoning",
+"domain": "soccer_2016"
+},
+{
+"query": "If a pair of genes is positively correlated, what is the possibility of it being composed of two genes both with over 10 chromosomes?",
+"capability": "capability_2_dashboard_apis",
+"domain": "genes"
+},
+{
+"query": "Which car is the cheapest? Provide its acceleration, number of cylinders, and producing year.",
+"capability": "capability_2_dashboard_apis",
+"domain": "cars"
+},
+{
+"query": "Among the coaches who won the 'ABA Coach of the Year' award, which is the coach with the highest number of won games?",
+"capability": "capability_2_dashboard_apis",
+"domain": "professional_basketball"
+},
+{
+"query": "What is the average rating score of the movie \"When Will I Be Loved\" and who was its director?",
+"capability": "capability_2_dashboard_apis",
+"domain": "movie_platform"
+},
+{
+"query": "Which method has the summary \"Write a command to the log\"?",
+"capability": "capability_2_dashboard_apis",
+"domain": "codebase_comments"
+},
+{
+"query": "Among the countries with a population of over 10000000, how many of them have a GDP of over 500000?",
+"capability": "capability_2_dashboard_apis",
+"domain": "mondial_geo"
+},
+{
+"query": "Identify the players who weigh 120 kg.",
+"capability": "capability_2_dashboard_apis",
+"domain": "ice_hockey_draft"
+},
+{
+"query": "How many questions did user No.5 answer?",
+"capability": "capability_2_dashboard_apis",
+"domain": "mental_health_survey"
+},
+{
+"query": "Who among the players drafted by Arizona Coyotes in 2000 has committed the highest rule violations?",
+"capability": "capability_2_dashboard_apis",
+"domain": "ice_hockey_draft"
+},
+{
+"query": "Among the devices on which an event happened on 2016/5/1, how many of them are used by a male user?",
+"capability": "capability_2_dashboard_apis",
+"domain": "talkingdata"
+},
+{
+"query": "Which team won the match in the EC division on January 20, 2008 at home?",
+"capability": "capability_2_dashboard_apis",
+"domain": "european_football_1"
+},
+{
+"query": "How many recipes are non-dairy?",
+"capability": "capability_2_dashboard_apis",
+"domain": "cookbook"
+},
+{
+"query": "Indicate street and number of the Adelitas Taqueria Restaurants.",
+"capability": "capability_2_dashboard_apis",
+"domain": "restaurant"
+},
+{
+"query": "Among the books ordered by Lucas Wyldbore, what is the percentage of those books over $13?",
+"capability": "capability_2_dashboard_apis",
+"domain": "books"
+},
+{
+"query": "Who is the hero character of the movie whose villain is Commander Rourke and which was released on 2016/3/4?",
+"capability": "capability_3_multihop_reasoning",
+"domain": "disney"
+},
+{
+"query": "Give the time stamp for event No.887711.",
+"capability": "capability_2_dashboard_apis",
+"domain": "talkingdata"
+},
+{
+"query": "What is the name of the event where competitors received the most gold medals?",
+"capability": "capability_2_dashboard_apis",
+"domain": "olympics"
+},
+{
+"query": "What's the url of user 39115684's rating on the movie 'When Will I Be Loved'?",
+"capability": "capability_2_dashboard_apis",
+"domain": "movie_platform"
+},
+{
+"query": "In the state where Lisa Murkowski is the representative, how many cities have zero employees?",
+"capability": "capability_2_dashboard_apis",
+"domain": "address"
+},
+{
+"query": "Please list all release titles whose tag is jazz in 2005.",
+"capability": "capability_2_dashboard_apis",
+"domain": "music_tracker"
+},
+{
+"query": "Give the area code of the city with the white population ranging between 1700 to 2000.",
+"capability": "capability_2_dashboard_apis",
+"domain": "address"
+},
+{
+"query": "Calculate the percentage of students who have never been absent.",
+"capability": "capability_2_dashboard_apis",
+"domain": "student_loan"
+},
+{
+"query": "How many teams did the team with the most victories in 1915 play against?\nIndicate the name of the team who won the most games in 1915, as well as the names of the opposing team.",
+"capability": "capability_2_dashboard_apis",
+"domain": "hockey"
+},
+{
+"query": "Please list the movies rated by the user who created the movie list \"250 Favourite Films\".",
+"capability": "capability_2_dashboard_apis",
+"domain": "movie_platform"
+},
+{
+"query": "How many ingredients are there in the recipe that is best in helping your body's natural defence against illness and infection?",
+"capability": "capability_2_dashboard_apis",
+"domain": "cookbook"
+},
+{
+"query": "What is the book with the most orders?",
+"capability": "capability_2_dashboard_apis",
+"domain": "books"
+},
+{
+"query": "Which professor taught the most courses and what is the position of this person in the university?",
+"capability": "capability_2_dashboard_apis",
+"domain": "computer_student"
+},
+{
+"query": "In which year were the most organizations created on the continent with the country that has experienced the most erosion of real income?",
+"capability": "capability_3_multihop_reasoning",
+"domain": "mondial_geo"
+},
+{
+"query": "Among the flights with air carrier named Republic Airline, how many of the flights have departure delay of 30 minutes and above?",
+"capability": "capability_2_dashboard_apis",
+"domain": "airline"
+},
+{
+"query": "Which year do the majority of the players were born?",
+"capability": "capability_2_dashboard_apis",
+"domain": "soccer_2016"
+},
+{
+"query": "When was the first movie released and who directed it?",
+"capability": "capability_2_dashboard_apis",
+"domain": "movie_platform"
+},
+{
+"query": "What is the sum of the number of pages of the books ordered by Mick Sever?",
+"capability": "capability_2_dashboard_apis",
+"domain": "books"
+},
+{
+"query": "What object class is in the X and Y coordinates of 126 and 363?",
+"capability": "capability_2_dashboard_apis",
+"domain": "image_and_language"
+},
+{
+"query": "Provide the name of the university with the highest number of male students.",
+"capability": "capability_2_dashboard_apis",
+"domain": "university"
+},
+{
+"query": "What is the name and ID of the most popular restaurant among the diners located at Ocean Avenue, San Francisco?",
+"capability": "capability_3_multihop_reasoning",
+"domain": "restaurant"
+},
+{
+"query": "Provide list titles created by user who are eligible for trial when he created the list.",
+"capability": "capability_2_dashboard_apis",
+"domain": "movie_platform"
+},
+{
+"query": "In total, how many Hispanic male students graduated from the institute that is harder to graduate for a bachelor between Amridge University and Auburn University?",
+"capability": "capability_3_multihop_reasoning",
+"domain": "college_completion"
+},
+{
+"query": "Provide the number of orders by Daisey Lamball in 2021.",
+"capability": "capability_2_dashboard_apis",
+"domain": "books"
+},
+{
+"query": "What proportion of rivers have a length of more than 3,000 miles? Please provide the name of a Russian river that is more than 3,000 miles long.",
+"capability": "capability_2_dashboard_apis",
+"domain": "mondial_geo"
+},
+{
+"query": "What is the time of sampling of the solution with the highest sampling time? Indicate the id number of the solution.",
+"capability": "capability_2_dashboard_apis",
+"domain": "codebase_comments"
+},
+{
+"query": "Which weather station does store no.20 belong to?",
+"capability": "capability_2_dashboard_apis",
+"domain": "sales_in_weather"
+},
+{
+"query": "In the Bay Area, what is the most common type of food served by restaurants?",
+"capability": "capability_2_dashboard_apis",
+"domain": "restaurant"
+},
+{
+"query": "Among the stations with 3 stores, how many stations have a station pressure of no more than 30 on February 18, 2014?",
+"capability": "capability_2_dashboard_apis",
+"domain": "sales_in_weather"
+},
+{
+"query": "Please list the full names of any three countries that have their series code with a description of UN Energy Statistics (2014).",
+"capability": "capability_2_dashboard_apis",
+"domain": "world_development_indicators"
+},
+{
+"query": "By how much did the indicator on Adolescent fertility rate increase from 1960 to 1961 in the country whose Alpha2Code is 1A?",
+"capability": "capability_2_dashboard_apis",
+"domain": "world_development_indicators"
+},
+{
+"query": "Which country has the lowest inflation rate?",
+"capability": "capability_2_dashboard_apis",
+"domain": "mondial_geo"
+},
+{
+"query": "In how many venues did team 2 win the toss and lose the match?",
+"capability": "capability_2_dashboard_apis",
+"domain": "soccer_2016"
+},
+{
+"query": "Show the name of the university with the lowest number of students in 2015.",
+"capability": "capability_2_dashboard_apis",
+"domain": "university"
+},
+{
+"query": "What is the name of the station that is less used by customers who borrow bikes from? Indicate when was the station installed.",
+"capability": "capability_2_dashboard_apis",
+"domain": "bike_share_1"
+},
+{
+"query": "How many objects are there in the attribute class id with the highest number of objects?",
+"capability": "capability_2_dashboard_apis",
+"domain": "image_and_language"
+},
+{
+"query": "What is the full name of the journal that published the paper \"Multiple paternity in a natural population of a salamander with long-term sperm storage\"?",
+"capability": "capability_2_dashboard_apis",
+"domain": "authors"
+},
+{
+"query": "What is the highest price of dishes with menu item ID 1 to 5?",
+"capability": "capability_2_dashboard_apis",
+"domain": "menu"
+},
+{
+"query": "What is the URL to the rating on Mubi made by user 45579900 for the movie \"The Vertical Ray of the Sun\" that received 20 likes?",
+"capability": "capability_2_dashboard_apis",
+"domain": "movie_platform"
+},
+{
+"query": "How many units of item no.5 were sold in store no.3 on average on the days when the max temperature exceeded 90?",
+"capability": "capability_2_dashboard_apis",
+"domain": "sales_in_weather"
+},
+{
+"query": "How many authors is affiliated to the organization \"Otterbein University\"?",
+"capability": "capability_2_dashboard_apis",
+"domain": "authors"
+},
+{
+"query": "Player from which team has the highest point per minute in NBA from 1991 to 2000?",
+"capability": "capability_2_dashboard_apis",
+"domain": "professional_basketball"
+},
+{
+"query": "How many units of item no.9 were sold in store no.1 in total in January, 2012?",
+"capability": "capability_2_dashboard_apis",
+"domain": "sales_in_weather"
+},
+{
+"query": "What was the dew point on the day the most units of item no.5 were sold in store no.3 in 2012?",
+"capability": "capability_2_dashboard_apis",
+"domain": "sales_in_weather"
+},
+{
+"query": "In the year 1997 allstar game, which teams did the players had the most rebounds play in? List their team ids.",
+"capability": "capability_2_dashboard_apis",
+"domain": "professional_basketball"
+},
+{
+"query": "What was the difference of number of units sold in station number 1 and number 2 on year 2012?",
+"capability": "capability_2_dashboard_apis",
+"domain": "sales_in_weather"
+},
+{
+"query": "How many movies were released between 1937 and 1950?",
+"capability": "capability_2_dashboard_apis",
+"domain": "disney"
+},
+{
+"query": "Please list the names of the movies that received more than 20 likes?",
+"capability": "capability_2_dashboard_apis",
+"domain": "movie_platform"
+},
+{
+"query": "What is the average weight of the players who have won the award of Rookie of the year?",
+"capability": "capability_2_dashboard_apis",
+"domain": "professional_basketball"
+},
+{
+"query": "What is the average rating for each episode in season 9?",
+"capability": "capability_2_dashboard_apis",
+"domain": "law_episode"
+},
+{
+"query": "Please list the deserts in the countries whose population is over 100000 and covers an area of under 500000.",
+"capability": "capability_2_dashboard_apis",
+"domain": "mondial_geo"
+},
+{
+"query": "Calculate the percentage of recipes with no cholesterol included and have a cooking time less than 20 minutes among all recipes.",
+"capability": "capability_2_dashboard_apis",
+"domain": "cookbook"
+},
+{
+"query": "What is the average of players that were born between 1975 and 1985 among all players from the same country as SB Joshi?",
+"capability": "capability_3_multihop_reasoning",
+"domain": "soccer_2016"
+},
+{
+"query": "Name the dishes that cost 180,000.",
+"capability": "capability_2_dashboard_apis",
+"domain": "menu"
+},
+{
+"query": "Who is the director of the movie which was released on 2007/3/30 and has Taran as the main character?",
+"capability": "capability_3_multihop_reasoning",
+"domain": "disney"
+},
+{
+"query": "Give the web site address for the school in \"PA\" state with the highest latitude.",
+"capability": "capability_2_dashboard_apis",
+"domain": "college_completion"
+},
+{
+"query": "What is the earliest sunrise recorded in the stations with no more than 1 store in February 2012?",
+"capability": "capability_2_dashboard_apis",
+"domain": "sales_in_weather"
+},
+{
+"query": "What is the number of air carriers in the database?",
+"capability": "capability_2_dashboard_apis",
+"domain": "airline"
+},
+{
+"query": "Tell the Id number of the business with the most number of violations.",
+"capability": "capability_2_dashboard_apis",
+"domain": "food_inspection"
+},
+{
+"query": "Among the players whose short handed assists are greater or equal to 7, what is the final standing of the team with the most number of assists? Indicate the year to which the most number of assists was achieved and the name of the team.",
+"capability": "capability_2_dashboard_apis",
+"domain": "hockey"
+},
+{
+"query": "What is the name of the university that was drafted from the player who won the NBA Finals MVP in 1990?",
+"capability": "capability_2_dashboard_apis",
+"domain": "professional_basketball"
+},
+{
+"query": "What is the most common domain for the email address among all the customers?",
+"capability": "capability_2_dashboard_apis",
+"domain": "books"
+},
+{
+"query": "What is the oldest published book?",
+"capability": "capability_2_dashboard_apis",
+"domain": "authors"
+},
+{
+"query": "How many countries have Socialistic Republic form of government?",
+"capability": "capability_2_dashboard_apis",
+"domain": "world"
+},
+{
+"query": "What is the repository id of the method with tokenized name \"crc parameters get hash code\"?",
+"capability": "capability_2_dashboard_apis",
+"domain": "codebase_comments"
+},
+{
+"query": "Please provide the number of forks that the repository of the solution 35 have.",
+"capability": "capability_2_dashboard_apis",
+"domain": "codebase_comments"
+},
+{
+"query": "What is the cheapest order price of the book \"The Little House\"?",
+"capability": "capability_2_dashboard_apis",
+"domain": "books"
+},
+{
+"query": "How many books were ordered by customer Kandy Adamec?",
+"capability": "capability_2_dashboard_apis",
+"domain": "books"
+},
+{
+"query": "How many people have won the gold medal of the event \"Rowing Women's Coxed Eights\"?",
+"capability": "capability_2_dashboard_apis",
+"domain": "olympics"
+},
+{
+"query": "List the area code of the city with the highest Hispanic population.",
+"capability": "capability_2_dashboard_apis",
+"domain": "address"
+},
+{
+"query": "What is the episode rating with the most award won?",
+"capability": "capability_2_dashboard_apis",
+"domain": "law_episode"
+},
+{
+"query": "Among the solutions that contain files within the repository needing the longest processed time to download, how many of them doesn't need to be\ncompiled if user wants to implement it?",
+"capability": "capability_2_dashboard_apis",
+"domain": "codebase_comments"
+},
+{
+"query": "List any five female students' names who enlisted for the air force.",
+"capability": "capability_2_dashboard_apis",
+"domain": "student_loan"
+},
+{
+"query": "For all cities where Seine is located at, which city has the greatest population? Calculate the difference from the city with least population.",
+"capability": "capability_2_dashboard_apis",
+"domain": "mondial_geo"
+},
+{
+"query": "Calculate the average of object samples for the image.",
+"capability": "capability_2_dashboard_apis",
+"domain": "image_and_language"
+},
+{
+"query": "Provide the players' names in both teams of the match that was held in June 2014.",
+"capability": "capability_2_dashboard_apis",
+"domain": "soccer_2016"
+},
+{
+"query": "How many restaurants have not obtained a minimum of 3 in their reviews?",
+"capability": "capability_2_dashboard_apis",
+"domain": "restaurant"
+},
+{
+"query": "In the state with the highest number of schools, how many institutions have a percentage of no less than 90 of undergraduates who attend full-time? List all of the institutions' names.",
+"capability": "capability_2_dashboard_apis",
+"domain": "college_completion"
+},
+{
+"query": "How many events were held at coordinate 97,40?",
+"capability": "capability_2_dashboard_apis",
+"domain": "talkingdata"
+},
+{
+"query": "Calculate the average duration of absense of female students.",
+"capability": "capability_2_dashboard_apis",
+"domain": "student_loan"
+},
+{
+"query": "What are the URL to the list page on Mubi of the lists with followers between 1-2 and whose last update timestamp was on 2012?",
+"capability": "capability_2_dashboard_apis",
+"domain": "movie_platform"
+},
+{
+"query": "Among the race of all students, what is the number of 4-year public schools in UT whose graduation rate exceeds the average for the state, considering the control and level of institution with the highest number of students?",
+"capability": "capability_3_multihop_reasoning",
+"domain": "college_completion"
+},
+{
+"query": "What is the difference in the average number of players out by lbw and runout in the matches?",
+"capability": "capability_2_dashboard_apis",
+"domain": "soccer_2016"
+},
+{
+"query": "Among the movies directed by the director of Disney's lowest grossing movie, how many of them are Comedies?",
+"capability": "capability_3_multihop_reasoning",
+"domain": "disney"
+},
+{
+"query": "How many subscribers are in the zip code of 94301 and what is the hottest temperature recorded on that zip code?",
+"capability": "capability_2_dashboard_apis",
+"domain": "bike_share_1"
+},
+{
+"query": "What percentage of matches played on 2005/07/30 belong to the F1 division?",
+"capability": "capability_2_dashboard_apis",
+"domain": "european_football_1"
+},
+{
+"query": "In the state of Connecticut, what is the average number of Black students per year who were bachelor's/equivalent-seeking cohort at 4-year institutions between 2002 to 2005 in the institution with the highest percent rank for freshman retention percentage within the sector?",
+"capability": "capability_3_multihop_reasoning",
+"domain": "college_completion"
+},
+{
+"query": "How many cars with horsepower greater than 200 were produced in 1975?",
+"capability": "capability_2_dashboard_apis",
+"domain": "cars"
+},
+{
+"query": "Mention the name of students who filed for bankruptcy and have never been absent from school.",
+"capability": "capability_2_dashboard_apis",
+"domain": "student_loan"
+},
+{
+"query": "What are the full names of any two countries that use the same system of trade as Bulgaria, which carried an average number of passengers via air transport per year between 1970 to 1980?",
+"capability": "capability_3_multihop_reasoning",
+"domain": "world_development_indicators"
+},
+{
+"query": "How many Indian cities are there in the database where the last match was held?",
+"capability": "capability_3_multihop_reasoning",
+"domain": "soccer_2016"
+},
+{
+"query": "What's the number of the paying subscribers when rating a movie after the year 2014?",
+"capability": "capability_2_dashboard_apis",
+"domain": "movie_platform"
+},
+{
+"query": "What is the title of the first book that was published in 1900?",
+"capability": "capability_2_dashboard_apis",
+"domain": "books"
+},
+{
+"query": "What percentage of all tied games did the Sassuolo team play in?",
+"capability": "capability_2_dashboard_apis",
+"domain": "european_football_1"
+},
+{
+"query": "How many players with a left-hand batting style are from the country of the city named \"Rajkot\"?",
+"capability": "capability_3_multihop_reasoning",
+"domain": "soccer_2016"
+},
+{
+"query": "Please provide a disability breakdown for each school.",
+"capability": "capability_2_dashboard_apis",
+"domain": "student_loan"
+},
+{
+"query": "Which Arabic-speaking country has the smallest population?",
+"capability": "capability_2_dashboard_apis",
+"domain": "mondial_geo"
+},
+{
+"query": "Of all the teams coached by the winner of the 1994 NBA Coach of the Year award, which team has lost the most times playing at home?",
+"capability": "capability_2_dashboard_apis",
+"domain": "professional_basketball"
+},
+{
+"query": "Among the transactions for the purchase of non-alcoholic beer, what percentage is done by using the most used credit card?",
+"capability": "capability_3_multihop_reasoning",
+"domain": "beer_factory"
+},
+{
+"query": "Please list the countries that share the shortest border.",
+"capability": "capability_2_dashboard_apis",
+"domain": "mondial_geo"
+},
+{
+"query": "How many courses are there for basic or medium undergraduate courses taught by the faculty member who is teaching the most courses?",
+"capability": "capability_3_multihop_reasoning",
+"domain": "computer_student"
+},
+{
+"query": "In the database, how many times is the number of cities from the country of the youngest player to the number of South African cities?",
+"capability": "capability_3_multihop_reasoning",
+"domain": "soccer_2016"
+},
+{
+"query": "Which country has the most languages spoken?",
+"capability": "capability_2_dashboard_apis",
+"domain": "mondial_geo"
+},
+{
+"query": "Give the number of 30-year-old users who were active in the events on 2016/5/2.",
+"capability": "capability_2_dashboard_apis",
+"domain": "talkingdata"
+},
+{
+"query": "Please list the IDs of the paragraphs in which the character \"son to Tamora\" appears.",
+"capability": "capability_2_dashboard_apis",
+"domain": "shakespeare"
+},
+{
+"query": "In which county can you find the city with the highest number of females?",
+"capability": "capability_2_dashboard_apis",
+"domain": "address"
+},
+{
+"query": "What is the name of the team that got more wins than loses in the Stanley Cup finals in 1917?",
+"capability": "capability_2_dashboard_apis",
+"domain": "hockey"
+},
+{
+"query": "List the site of institution within the student count of 500 to 1000 that has the recent year of data release.",
+"capability": "capability_2_dashboard_apis",
+"domain": "college_completion"
+},
+{
+"query": "Please list the first names of the coaches whose team played in 1922's Stanley Cup finals.",
+"capability": "capability_2_dashboard_apis",
+"domain": "hockey"
+},
+{
+"query": "Among the cities with area code 608, how many cities implement daylight savings?",
+"capability": "capability_2_dashboard_apis",
+"domain": "address"
+},
+{
+"query": "Among the countries that use the official language of the country with the smallest surface area, what is the percentage of republic countries?",
+"capability": "capability_3_multihop_reasoning",
+"domain": "world"
+},
+{
+"query": "Which root beer got the most five stars in 2012? Give the brand name of this beer.",
+"capability": "capability_2_dashboard_apis",
+"domain": "beer_factory"
+},
+{
+"query": "Which customer has made the most orders? Show his/her full name.",
+"capability": "capability_2_dashboard_apis",
+"domain": "books"
+},
+{
+"query": "For all the referees, who became a hall of famer in the 1970s? What's his hofID?",
+"capability": "capability_2_dashboard_apis",
+"domain": "hockey"
+},
+{
+"query": "What is the title with the highest price published by the publisher with ID 877?",
+"capability": "capability_3_multihop_reasoning",
+"domain": "book_publishing_company"
+},
+{
+"query": "Which conference has the longest name?",
+"capability": "capability_2_dashboard_apis",
+"domain": "authors"
+},
+{
+"query": "List down the trip IDs when bike no. 10 was used by subscribers and the weather's mean temperature is no less than 62 degress Fahrenheit.",
+"capability": "capability_2_dashboard_apis",
+"domain": "bike_share_1"
+},
+{
+"query": "How many first teams chose to bat after winning the toss?",
+"capability": "capability_2_dashboard_apis",
+"domain": "soccer_2016"
+},
+{
+"query": "For the students who have been absent from school for the longest time, how many months have they been absent?",
+"capability": "capability_2_dashboard_apis",
+"domain": "student_loan"
+},
+{
+"query": "Among the recipes whose source is the National Potato Board, which recipe has the highest calories?",
+"capability": "capability_2_dashboard_apis",
+"domain": "cookbook"
+},
+{
+"query": "How many establishments have an inspection score of no more than 50?",
+"capability": "capability_2_dashboard_apis",
+"domain": "food_inspection"
+},
+{
+"query": "In 1998, How many wins were made by team 'CAR' per game played? Who contributed the most goals? State the player ID.",
+"capability": "capability_2_dashboard_apis",
+"domain": "hockey"
+},
+{
+"query": "What's the number of infant mortality in Switzerland in a year?",
+"capability": "capability_2_dashboard_apis",
+"domain": "mondial_geo"
+},
+{
+"query": "State the name of the city that held game id 3.",
+"capability": "capability_2_dashboard_apis",
+"domain": "olympics"
+},
+{
+"query": "Among the universities in the location of the university ID 112, what is the percentage of female students in the year 2016?",
+"capability": "capability_3_multihop_reasoning",
+"domain": "university"
+},
+{
+"query": "How many organizations are founded in countries with a population of under 1000000?",
+"capability": "capability_2_dashboard_apis",
+"domain": "mondial_geo"
+},
+{
+"query": "Which country is the oldest player from?",
+"capability": "capability_2_dashboard_apis",
+"domain": "soccer_2016"
+},
+{
+"query": "Among the countries whose government type is the same as the country with the highest percentage GDP in Agriculture, how many of them share a border that's longer than 200?",
+"capability": "capability_3_multihop_reasoning",
+"domain": "mondial_geo"
+},
+{
+"query": "How many students are advised to teach by a professor teaching basic or medium undergraduate courses at the level with the most number of teachers?",
+"capability": "capability_3_multihop_reasoning",
+"domain": "computer_student"
+},
+{
+"query": "Sum the total price of the orders for The Prophet book.",
+"capability": "capability_2_dashboard_apis",
+"domain": "books"
+},
+{
+"query": "Among the countries that have a GNP greater than 1500, what is the percentage of the countries that have the language of the smallest population country as their language?",
+"capability": "capability_3_multihop_reasoning",
+"domain": "world"
+},
+{
+"query": "Which location sold more bottles of beer, and what is the transaction ratio being made at Sac State American River Courtyard and that location?",
+"capability": "capability_3_multihop_reasoning",
+"domain": "beer_factory"
+}
+]
