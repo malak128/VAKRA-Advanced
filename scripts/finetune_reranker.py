@@ -1,18 +1,8 @@
-"""Fine-tune a cross-encoder reranker on the VAKRA train split (Member 4, V4).
+"""Fine-tune a cross-encoder reranker on the VAKRA train split.
 
-Why: an off-the-shelf cross-encoder cannot out-rank Member 2's dense model,
-which was fine-tuned on VAKRA. This script removes that disadvantage by
-training the cross-encoder on VAKRA too, so the (more expressive) cross-encoder
-can compete with / beat the fine-tuned bi-encoder.
-
-Training data (train split ONLY -- dev and internal_test are never touched):
-  positive : (query, gold tool)            -> label 1
-  negative : (query, non-gold tool)        -> label 0
-Hard negatives are the non-gold tools the fine-tuned dense retriever ranks
-highest for that query (the ones it confuses), which give the strongest signal.
-
-Output: a saved cross-encoder usable via
-  run_experiment.py --method reranker --cross-encoder-model <output_dir>
+Builds (query, tool) pairs from train tasks: gold tools are positives, and the
+dense retriever's top-ranked non-gold tools are hard negatives. Train split
+only; dev and internal_test are untouched.
 """
 import argparse
 import random

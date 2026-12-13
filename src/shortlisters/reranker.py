@@ -1,29 +1,4 @@
-"""Cross-encoder reranker shortlister (Member 4, V4).
-
-Two-stage retrieval:
-
-1. A fast base retriever (dense embeddings, re-using Member 2's shortlister)
-   proposes a candidate pool of ``pool_size`` tools from the pair inventory.
-   Dense retrieval already keeps almost every gold tool in the pool
-   (All-Gold@50 ~= 99.4% on dev) -- the tools are present, just ranked too low.
-
-2. A cross-encoder re-scores each ``(query, tool_text)`` pair *jointly* (the
-   query and one tool are read together in a single forward pass, unlike the
-   bi-encoder base which embeds them separately) and reorders the pool. The
-   ``top_k`` reranked tools are returned.
-
-So the cross-encoder's job is precision: lift the gold tools the base left
-stranded between rank ``top_k`` and ``pool_size`` up into the top-k.
-
-Experiment knobs:
-- base_model_name: sentence-transformers model (or local path) for stage 1.
-- cross_encoder_name: cross-encoder model for stage 2.
-- pool_size: how many candidates the cross-encoder reranks (depth vs. cost).
-- text_mode: how a tool is turned into text for the cross-encoder.
-
-The result is deterministic: the base retriever is deterministic and ties in
-the cross-encoder scores are broken by the base-retriever order (stable sort).
-"""
+"""Two-stage reranker: a base retriever proposes a pool, a cross-encoder reorders it."""
 
 from typing import Any
 
@@ -71,7 +46,7 @@ class RerankerShortlister:
         self.text_mode = text_mode
         self.batch_size = batch_size
         self.device = device
-        self._ce = cross_encoder  # injectable for tests
+        self._ce = cross_encoder
         self._base = base if base is not None else self._build_base(
             base_retriever, base_model_name, base_text_mode,
             base_query_prefix, batch_size, cache_dir, device,
@@ -81,7 +56,6 @@ class RerankerShortlister:
     def _build_base(
         self, kind, model_name, text_mode, query_prefix, batch_size, cache_dir, device
     ):
-        """First-stage retriever that proposes the candidate pool."""
         if kind == "dense":
             return EmbeddingShortlister(
                 top_k=self.pool_size, model_name=model_name, text_mode=text_mode,
@@ -125,6 +99,5 @@ class RerankerShortlister:
             ),
             dtype=np.float32,
         )
-        # Stable sort keeps the base-retriever order on ties -> deterministic.
         order = np.argsort(-scores, kind="stable")[:k]
         return [candidates[int(i)] for i in order]

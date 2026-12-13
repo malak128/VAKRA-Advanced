@@ -1,16 +1,8 @@
-"""LLM-based tool selection over a retrieved shortlist.
+"""LLM tool selection over a retrieved shortlist, run locally through Ollama.
 
-Two components share one engine (an LLM re-selects/reorders candidate tools):
-
-- LlmToolCallerShortlister (Member 3, V3): the LLM picks the tools to call from
-  a retrieved shortlist, in zero-shot or few-shot mode.
-- LlmVerifierShortlister (Member 4, V4 part 2): a second LLM pass that verifies
-  and self-corrects an existing shortlist (default base = the cross-encoder
-  reranker), keeping the tools truly needed and dropping the rest.
-
-The LLM runs locally through Ollama (no API key). Calls are deterministic
-(temperature 0, fixed seed) and cached to disk by prompt hash, so a rerun --
-including the instructor's reproduction -- needs no model running.
+LlmToolCallerShortlister selects tools (zero-shot or few-shot); LlmVerifierShortlister
+is a second pass that verifies and corrects a shortlist. Calls are deterministic
+(temperature 0, fixed seed) and cached to disk by prompt hash.
 """
 import hashlib
 import json
@@ -212,8 +204,6 @@ class LlmToolCallerShortlister:
             selected = parse_selection(out, set(candidates))
         except Exception:
             selected = []
-        # LLM order first, then any remaining candidates in base order (never
-        # drop below k, never leave the inventory).
         result = list(selected)
         for name in candidates:
             if name not in result:

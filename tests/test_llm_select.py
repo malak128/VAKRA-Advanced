@@ -1,8 +1,4 @@
-"""Offline unit tests for the LLM selector (V3 tool-caller + V4 verifier).
-
-No Ollama server is contacted: a fake client and fake base are injected, so the
-tests run anywhere and are deterministic.
-"""
+"""Offline unit tests for the LLM selector (injected fake client and base)."""
 import unittest
 
 from src.evaluation.contract import check_shortlister

@@ -1,9 +1,4 @@
-"""Tabulate Member 4 reranker runs against the baselines on the dev split.
-
-Reads results/experiments/reranker/dev/*/metrics.json and prints a markdown
-table of All-Gold@10/20/50, MRR@20 and latency. Baseline rows (dense, hybrid)
-are passed in so the comparison lives in one place.
-"""
+"""Print a comparison table of reranker runs against the baselines on dev."""
 import glob
 import json
 from pathlib import Path

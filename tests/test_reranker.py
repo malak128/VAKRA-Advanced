@@ -1,10 +1,4 @@
-"""Unit tests for the cross-encoder reranker (Member 4, V4).
-
-The real models are never loaded here: a fake base retriever and a fake
-cross-encoder are injected so the tests are fast and offline. They check the
-shared shortlister contract plus the reranker's own behaviour (that the
-cross-encoder scores actually reorder the base candidates, deterministically).
-"""
+"""Offline unit tests for the cross-encoder reranker (injected fakes, no model load)."""
 import unittest
 
 from src.evaluation.contract import check_shortlister
