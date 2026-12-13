@@ -42,3 +42,4 @@ models/
 embeddings_cache/
 .cache/
 cache/
+deploy/.deploy_demo_env

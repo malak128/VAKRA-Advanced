@@ -1,0 +1,18 @@
+# Keep the Cloud Build upload + image lean. Explicit (overrides .gitignore).
+.git/
+.gitattributes
+.gitignore
+cache/
+results/
+scripts/
+tests/
+deploy/loadtest/results/
+**/__pycache__/
+*.pyc
+*.docx
+*.md
+
+# Models: upload only the fine-tuned retriever the service serves.
+models/*
+!models/bge_small_ft_s2/
+!models/bge_small_ft_s2/**
