@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ToolScout — Tool Shortlisting Demo</title>
+<style>
+  :root{
+    --bg:#0f172a; --card:#ffffff; --ink:#0f172a; --muted:#64748b;
+    --brand:#4f46e5; --brand2:#06b6d4; --ok:#059669; --line:#e2e8f0;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;
+    background:linear-gradient(160deg,#0f172a,#1e293b);color:var(--ink);min-height:100vh}
+  .wrap{max-width:860px;margin:0 auto;padding:28px 20px 60px}
+  header{color:#fff;text-align:center;margin:18px 0 26px}
+  header h1{margin:0;font-size:30px;letter-spacing:-.5px}
+  header .sub{color:#94a3b8;margin-top:6px;font-size:15px}
+  .badge{display:inline-block;margin-top:12px;padding:5px 12px;border-radius:999px;
+    background:rgba(16,185,129,.15);color:#6ee7b7;font-size:13px;border:1px solid rgba(16,185,129,.35)}
+  .card{background:var(--card);border-radius:16px;padding:22px;box-shadow:0 20px 45px rgba(2,6,23,.35)}
+  label{display:block;font-size:13px;font-weight:600;color:var(--muted);margin:14px 0 6px}
+  select,input,textarea{width:100%;padding:11px 13px;border:1px solid var(--line);
+    border-radius:10px;font-size:15px;font-family:inherit;color:var(--ink);background:#f8fafc}
+  textarea{resize:vertical;min-height:58px}
+  .row{display:flex;gap:12px}.row>div{flex:1}
+  button{margin-top:18px;width:100%;padding:13px;border:0;border-radius:11px;cursor:pointer;
+    font-size:16px;font-weight:700;color:#fff;background:linear-gradient(90deg,var(--brand),var(--brand2))}
+  button:disabled{opacity:.6;cursor:default}
+  .meta{display:flex;gap:16px;flex-wrap:wrap;margin:18px 0 6px;font-size:13px;color:var(--muted)}
+  .meta b{color:var(--ink)}
+  .pill{padding:3px 10px;border-radius:999px;background:#eef2ff;color:#4338ca;font-weight:600}
+  .pill.fb{background:#ecfdf5;color:#047857}
+  ol.tools{margin:6px 0 0;padding:0;list-style:none}
+  ol.tools li{display:flex;align-items:center;gap:12px;padding:11px 13px;border:1px solid var(--line);
+    border-radius:10px;margin-top:8px;background:#fff;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:14px}
+  ol.tools li .n{min-width:26px;height:26px;border-radius:7px;background:var(--brand);color:#fff;
+    display:flex;align-items:center;justify-content:center;font-weight:700;font-family:inherit;font-size:13px}
+  .err{color:#b91c1c;background:#fef2f2;border:1px solid #fecaca;padding:12px;border-radius:10px;margin-top:14px}
+  footer{color:#64748b;text-align:center;margin-top:22px;font-size:12px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>🔎 ToolScout</h1>
+    <div class="sub">Tool shortlisting for agent tasks — live on Google Cloud Run</div>
+    <div class="badge" id="status">checking service…</div>
+  </header>
+
+  <div class="card">
+    <label>Example task</label>
+    <select id="example"></select>
+
+    <div class="row">
+      <div>
+        <label>Capability</label>
+        <input id="capability">
+      </div>
+      <div>
+        <label>Domain</label>
+        <input id="domain">
+      </div>
+    </div>
+
+    <label>Query</label>
+    <textarea id="query"></textarea>
+
+    <div class="row">
+      <div>
+        <label>Number of tools (top-k)</label>
+        <input id="topk" type="number" value="5" min="1" max="20">
+      </div>
+    </div>
+
+    <button id="go" onclick="run()">Shortlist tools</button>
+
+    <div id="out"></div>
+  </div>
+
+  <footer>ToolScout · retrieve → rerank · served with BM25 fallback for resilience</footer>
+</div>
+
+<script>
+const EXAMPLES = [
+  {capability:"capability_2_dashboard_apis", domain:"talkingdata",        query:"What is the ID of the device used by the youngest user?"},
+  {capability:"capability_2_dashboard_apis", domain:"image_and_language", query:"How many images have objects with the attributes of polka dot?"},
+  {capability:"capability_2_dashboard_apis", domain:"sales_in_weather",   query:"How many days did the sun rise before 5 AM?"},
+  {capability:"capability_2_dashboard_apis", domain:"european_football_1",query:"What is the name of the home team in division P1 with the highest final time goal in all season?"},
+  {capability:"capability_2_dashboard_apis", domain:"soccer_2016",        query:"Is SuperSport Park located at Centurion?"},
+  {capability:"capability_3_multihop_reasoning", domain:"beer_factory",   query:"What is the amount difference between the bottles of root beer sold from Louisiana and Missouri?"},
+  {capability:"capability_2_dashboard_apis", domain:"hockey",             query:"Which year recorded the most goals by a player, and how old was the player at the time?"},
+];
+
+const $ = id => document.getElementById(id);
+const sel = $("example");
+EXAMPLES.forEach((e,i)=>{
+  const o=document.createElement("option");
+  o.value=i; o.textContent=`${e.domain} — ${e.query.slice(0,48)}${e.query.length>48?"…":""}`;
+  sel.appendChild(o);
+});
+function fill(){const e=EXAMPLES[sel.value];$("capability").value=e.capability;$("domain").value=e.domain;$("query").value=e.query;}
+sel.onchange=fill; fill();
+
+fetch("/api/ready")
+  .then(r=>r.json()).then(j=>{$("status").textContent="● service ready · "+j.pairs+" domains loaded";})
+  .catch(()=>{$("status").textContent="● service status unknown";});
+
+async function run(){
+  const btn=$("go"), out=$("out");
+  btn.disabled=true; btn.textContent="Shortlisting…"; out.innerHTML="";
+  const body={query:$("query").value,capability:$("capability").value,domain:$("domain").value,top_k:Number($("topk").value)};
+  const t0=performance.now();
+  try{
+    const r=await fetch("/api/shortlist",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)});
+    const j=await r.json();
+    const rtt=Math.round(performance.now()-t0);
+    if(!r.ok){out.innerHTML=`<div class="err">${j.detail||j.error||("HTTP "+r.status)}</div>`;return;}
+    const src=j.source==="fallback"?'<span class="pill fb">BM25 fallback</span>':'<span class="pill">dense+rerank</span>';
+    const tools=(j.tools||[]).map((t,i)=>`<li><span class="n">${i+1}</span>${t}</li>`).join("");
+    out.innerHTML=`<div class="meta">${src}<span>server latency <b>${j.latency_ms} ms</b></span><span>round-trip <b>${rtt} ms</b></span><span>tools <b>${(j.tools||[]).length}</b></span></div><ol class="tools">${tools}</ol>`;
+  }catch(e){out.innerHTML=`<div class="err">${e.message}</div>`;}
+  finally{btn.disabled=false; btn.textContent="Shortlist tools";}
+}
+</script>
+</body>
+</html>
