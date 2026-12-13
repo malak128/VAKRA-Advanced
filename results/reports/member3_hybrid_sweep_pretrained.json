@@ -1,0 +1,25 @@
+{
+  "args": {
+    "split": "dev",
+    "inventory": "configs/mcp_inventory.json",
+    "embedding_model": "BAAI/bge-small-en-v1.5",
+    "embedding_text_mode": "bm25_split",
+    "embedding_query_prefix": "auto",
+    "embedding_cache_dir": "cache/embeddings",
+    "run_name": "pretrained",
+    "out_dir": "results/reports"
+  },
+  "oracle_all_gold@20": 92.44712990936556,
+  "best": {
+    "config": "score_minmax_wd0.8",
+    "fusion": "score",
+    "normalize": "minmax",
+    "wb": 0.2,
+    "wd": 0.8,
+    "all_gold@10": 81.57099697885197,
+    "all_gold@20": 89.42598187311178,
+    "all_gold@50": 96.97885196374622,
+    "recall@20": 91.9436052366566,
+    "mrr@20": 0.6151269474754458
+  }
+}

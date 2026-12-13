@@ -1,0 +1,25 @@
+{
+  "args": {
+    "split": "dev",
+    "inventory": "configs/mcp_inventory.json",
+    "embedding_model": "models/bge_small_ft_s1",
+    "embedding_text_mode": "full",
+    "embedding_query_prefix": "none",
+    "embedding_cache_dir": "cache/embeddings",
+    "run_name": "ft_s1",
+    "out_dir": "results/reports"
+  },
+  "oracle_all_gold@20": 95.77039274924472,
+  "best": {
+    "config": "rrf_k100_wd5.0",
+    "fusion": "rrf",
+    "rrf_k": 100,
+    "wb": 1.0,
+    "wd": 5.0,
+    "all_gold@10": 89.72809667673715,
+    "all_gold@20": 94.86404833836858,
+    "all_gold@50": 99.39577039274926,
+    "recall@20": 95.97180261832828,
+    "mrr@20": 0.7277842119515957
+  }
+}
