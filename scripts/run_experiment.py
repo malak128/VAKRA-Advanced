@@ -125,6 +125,14 @@ def parse_args():
         help="Tool-vector cache directory; pass 'none' to disable.",
     )
 
+    # Hybrid (Member 3). The embedding flags above also configure the hybrid's dense half.
+    parser.add_argument("--hybrid-fusion", default="rrf", choices=["rrf", "score"])
+    parser.add_argument("--hybrid-normalize", default="minmax", choices=["minmax", "zscore"],
+                        help="Score normalisation for --hybrid-fusion score.")
+    parser.add_argument("--hybrid-rrf-k", type=int, default=60)
+    parser.add_argument("--hybrid-bm25-weight", type=float, default=1.0)
+    parser.add_argument("--hybrid-dense-weight", type=float, default=1.2)
+
     parser.add_argument("--run-name", default=None)
 
     parser.add_argument(
@@ -187,6 +195,20 @@ def main():
             query_prefix=args.embedding_query_prefix,
             cache_dir=None if args.embedding_cache_dir == "none" else args.embedding_cache_dir,
         )
+    elif args.method == "hybrid":
+        shortlister_factory = partial(
+            shortlister_class,
+            model_name=args.embedding_model,
+            batch_size=args.embedding_batch_size,
+            text_mode=args.embedding_text_mode,
+            query_prefix=args.embedding_query_prefix,
+            cache_dir=None if args.embedding_cache_dir == "none" else args.embedding_cache_dir,
+            fusion=args.hybrid_fusion,
+            normalize=args.hybrid_normalize,
+            rrf_k=args.hybrid_rrf_k,
+            bm25_weight=args.hybrid_bm25_weight,
+            dense_weight=args.hybrid_dense_weight,
+        )
     elif args.method == "bm25":
         shortlister_factory = partial(
             shortlister_class,
@@ -238,22 +260,28 @@ def main():
             "bm25_split_k1": 1.5 if args.method in {"bm25_split", "hybrid"} else None,
             "bm25_split_b": 0.75 if args.method in {"bm25_split", "hybrid"} else None,
             "embedding_model_name": (
-                args.embedding_model if args.method == "embeddings"
-                else "BAAI/bge-small-en-v1.5" if args.method == "hybrid" else None
+                args.embedding_model if args.method in {"embeddings", "hybrid"} else None
             ),
             "embedding_batch_size": (
-                args.embedding_batch_size if args.method == "embeddings"
-                else 64 if args.method == "hybrid" else None
+                args.embedding_batch_size if args.method in {"embeddings", "hybrid"} else None
             ),
             "embedding_text_mode": (
-                args.embedding_text_mode if args.method == "embeddings" else None
+                args.embedding_text_mode if args.method in {"embeddings", "hybrid"} else None
             ),
             "embedding_query_prefix": (
-                args.embedding_query_prefix if args.method == "embeddings" else None
+                args.embedding_query_prefix if args.method in {"embeddings", "hybrid"} else None
             ),
-            "hybrid_rrf_k": 60 if args.method == "hybrid" else None,
-            "hybrid_bm25_weight": 1.0 if args.method == "hybrid" else None,
-            "hybrid_dense_weight": 1.2 if args.method == "hybrid" else None,
+            "hybrid_fusion": args.hybrid_fusion if args.method == "hybrid" else None,
+            "hybrid_normalize": (
+                args.hybrid_normalize
+                if args.method == "hybrid" and args.hybrid_fusion == "score" else None
+            ),
+            "hybrid_rrf_k": (
+                args.hybrid_rrf_k
+                if args.method == "hybrid" and args.hybrid_fusion == "rrf" else None
+            ),
+            "hybrid_bm25_weight": args.hybrid_bm25_weight if args.method == "hybrid" else None,
+            "hybrid_dense_weight": args.hybrid_dense_weight if args.method == "hybrid" else None,
         },
     )
 
