@@ -1,7 +1,4 @@
-# Member 4 (V4) — Cross-Encoder Reranker: how to run it on your laptop
-
-This is your part of VAKRA-Advanced: a two-stage **retrieve-then-rerank** shortlister,
-plus a cross-encoder **fine-tuned on VAKRA** that is the best method on the dev split.
+# Member 4 (V4) — Cross-Encoder Reranker
 
 ## Headline result (dev, 331 tasks, seed 42)
 | method | All-Gold@10 | All-Gold@20 | MRR@20 | p95 ms |
@@ -11,7 +8,7 @@ plus a cross-encoder **fine-tuned on VAKRA** that is the best method on the dev 
 | Hybrid (M3) | 89.73 | 94.86 | 0.728 | — |
 | **Your fine-tuned reranker** | **90.03** | **95.17** | 0.738 | 44 |
 
-## Your files
+## Files
 - `src/shortlisters/reranker.py` — the two-stage reranker (shared `fit`/`rank` contract)
 - `scripts/finetune_reranker.py` — fine-tunes a cross-encoder on the VAKRA train split
 - `scripts/member4_compare.py` — prints the comparison table
@@ -20,10 +17,6 @@ plus a cross-encoder **fine-tuned on VAKRA** that is the best method on the dev 
 - `models/ce_vakra_minilm/` — your trained cross-encoder (already included)
 
 ---
-
-## 0. Open it in VS Code
-**File → Open Folder →** `C:\Users\Ganna\VAKRA-Advanced`
-Open a terminal with **Ctrl+`** (it's PowerShell). Run the commands below there.
 
 ## 1. One-time setup
 Python 3.12 and the needed packages are already installed on this machine. If you
@@ -62,13 +55,7 @@ python scripts/finetune_reranker.py --output-dir models/ce_vakra_minilm
 python scripts/member4_compare.py
 ```
 
-## 7. When you're ready to push your branch (NOT done yet)
-You are on branch `feature/member4-reranker` with your work staged but not committed.
-```powershell
-git config user.name  "YOUR NAME"
-git config user.email "YOUR GITHUB EMAIL"
-git add src/shortlisters/reranker.py scripts/finetune_reranker.py scripts/member4_compare.py scripts/run_experiment.py tests/test_reranker.py results/experiments/reranker models/ce_vakra_minilm
-git commit -m "Member 4 (V4): cross-encoder reranker + VAKRA fine-tuned reranker"
+
 git push -u origin feature/member4-reranker
 ```
 Then open a pull request on GitHub and have your backup (Member 3) review it.
