@@ -14,7 +14,7 @@ RUN pip install --no-cache-dir -r deploy/requirements.txt
 COPY . .
 
 # Use the fine-tuned model if you copied it into models/, otherwise the public BGE-small.
-ARG MODEL_PATH=models/bge_small_ft_s1
+ARG MODEL_PATH=models/bge_small_ft_s2
 ARG MODEL_TEXT_MODE=full
 ARG MODEL_QUERY_PREFIX=none
 ENV MODEL_PATH=${MODEL_PATH} MODEL_TEXT_MODE=${MODEL_TEXT_MODE} MODEL_QUERY_PREFIX=${MODEL_QUERY_PREFIX}
