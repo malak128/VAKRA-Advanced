@@ -128,7 +128,8 @@ def main():
     out_dir.mkdir(parents=True, exist_ok=True)
     csv_path = out_dir / f"member3_hybrid_sweep_{args.run_name}.csv"
     with csv_path.open("w", newline="", encoding="utf-8") as f:
-        w = csv.DictWriter(f, fieldnames=list(results[0]))
+        fields = list(dict.fromkeys(k for r in results for k in r))
+        w = csv.DictWriter(f, fieldnames=fields)
         w.writeheader()
         w.writerows(results)
 
