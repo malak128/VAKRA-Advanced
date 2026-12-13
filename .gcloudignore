@@ -1,0 +1,8 @@
+# Upload list for Cloud Build (models/ IS uploaded so the fine-tuned model can ship)
+.git
+.venv
+**/__pycache__
+cache/
+results/experiments/
+deploy/loadtest/results/
+*.zip

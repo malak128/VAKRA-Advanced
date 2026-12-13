@@ -38,7 +38,6 @@ results/**/checkpoints/
 *.db
 
 # Model and embedding caches
-models/
 embeddings_cache/
 .cache/
 cache/
