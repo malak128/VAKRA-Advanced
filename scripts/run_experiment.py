@@ -19,6 +19,9 @@ METHODS = {
     "bm25_split": ("src.shortlisters.bm25_split", "Bm25SplitShortlister"),
     "embeddings": ("src.shortlisters.embeddings", "EmbeddingShortlister"),
     "hybrid": ("src.shortlisters.hybrid", "HybridShortlister"),
+    "reranker": ("src.shortlisters.reranker", "RerankerShortlister"),
+    "llm_caller": ("src.shortlisters.llm_select", "LlmToolCallerShortlister"),
+    "llm_verifier": ("src.shortlisters.llm_select", "LlmVerifierShortlister"),
 }
 
 
@@ -133,6 +136,27 @@ def parse_args():
     parser.add_argument("--hybrid-bm25-weight", type=float, default=1.0)
     parser.add_argument("--hybrid-dense-weight", type=float, default=1.2)
 
+    # Reranker (Member 4). The embedding flags above configure the dense base.
+    parser.add_argument("--reranker-base", default="dense", choices=["dense", "bm25_split"],
+                        help="First-stage retriever that proposes candidates for the reranker.")
+    parser.add_argument("--reranker-pool-size", type=int, default=50,
+                        help="Candidates the cross-encoder reranks.")
+    parser.add_argument("--cross-encoder-model", default="cross-encoder/ms-marco-MiniLM-L-6-v2",
+                        help="Cross-encoder model for the reranker stage.")
+    parser.add_argument("--reranker-text-mode", default="full",
+                        choices=["name", "name_desc", "full", "bm25_split"],
+                        help="How each tool is turned into text for the cross-encoder.")
+
+    # LLM selector (Member 3 tool-caller / Member 4 verifier), local via Ollama.
+    parser.add_argument("--llm-model", default="llama3.2:3b",
+                        help="Ollama model for the llm_caller / llm_verifier methods.")
+    parser.add_argument("--llm-prompt-mode", default="zero_shot", choices=["zero_shot", "few_shot"],
+                        help="Prompting mode for llm_caller (verifier always verifies).")
+    parser.add_argument("--llm-base", default=None, choices=["dense", "bm25_split", "reranker"],
+                        help="First-stage retriever feeding the LLM selector.")
+    parser.add_argument("--llm-few-shot-k", type=int, default=3,
+                        help="Few-shot examples sampled from the TRAIN split (few_shot mode).")
+
     parser.add_argument("--run-name", default=None)
 
     parser.add_argument(
@@ -221,6 +245,35 @@ def main():
             shortlister_class,
             schema_mode=args.schema_mode,
         )
+    elif args.method == "reranker":
+        shortlister_factory = partial(
+            shortlister_class,
+            base_retriever=args.reranker_base,
+            pool_size=args.reranker_pool_size,
+            base_model_name=args.embedding_model,
+            cross_encoder_name=args.cross_encoder_model,
+            text_mode=args.reranker_text_mode,
+            base_text_mode=args.embedding_text_mode,
+            base_query_prefix=args.embedding_query_prefix,
+            batch_size=args.embedding_batch_size,
+            cache_dir=None if args.embedding_cache_dir == "none" else args.embedding_cache_dir,
+        )
+    elif args.method in {"llm_caller", "llm_verifier"}:
+        few_shot = []
+        if args.llm_prompt_mode == "few_shot":
+            import random as _r
+            sample = list(load_split_rows("train"))
+            _r.Random(args.seed).shuffle(sample)
+            few_shot = [(row["query"], list(row["gold_tools"])) for row in sample[: args.llm_few_shot_k]]
+        kwargs = dict(
+            prompt_mode=args.llm_prompt_mode,
+            llm_model=args.llm_model,
+            base_model_name=args.embedding_model,
+            few_shot_examples=few_shot,
+        )
+        if args.llm_base:
+            kwargs["base_retriever"] = args.llm_base
+        shortlister_factory = partial(shortlister_class, **kwargs)
     else:
         shortlister_factory = shortlister_class
 
@@ -271,6 +324,16 @@ def main():
             "embedding_query_prefix": (
                 args.embedding_query_prefix if args.method in {"embeddings", "hybrid"} else None
             ),
+            "reranker_base": args.reranker_base if args.method == "reranker" else None,
+            "reranker_pool_size": args.reranker_pool_size if args.method == "reranker" else None,
+            "cross_encoder_model": args.cross_encoder_model if args.method == "reranker" else None,
+            "reranker_text_mode": args.reranker_text_mode if args.method == "reranker" else None,
+            "llm_model": args.llm_model if args.method in {"llm_caller", "llm_verifier"} else None,
+            "llm_prompt_mode": (
+                args.llm_prompt_mode if args.method == "llm_caller"
+                else "verify" if args.method == "llm_verifier" else None
+            ),
+            "llm_base": args.llm_base if args.method in {"llm_caller", "llm_verifier"} else None,
             "hybrid_fusion": args.hybrid_fusion if args.method == "hybrid" else None,
             "hybrid_normalize": (
                 args.hybrid_normalize
