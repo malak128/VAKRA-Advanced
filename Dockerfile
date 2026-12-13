@@ -22,6 +22,8 @@ ENV MODEL_PATH=${MODEL_PATH} MODEL_TEXT_MODE=${MODEL_TEXT_MODE} MODEL_QUERY_PREF
 # Download the model and encode all tools now, so cold starts take seconds, not minutes.
 RUN python -m deploy.precompute
 
+RUN useradd -m app
+USER app
 EXPOSE 8080
 # Cloud Run / most PaaS inject $PORT.
 CMD ["sh", "-c", "uvicorn deploy.app.service:app --host 0.0.0.0 --port ${PORT:-8080} --workers ${WORKERS:-1}"]
