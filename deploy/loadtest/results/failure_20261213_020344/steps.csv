@@ -1,0 +1,4 @@
+users,rps,p95_ms,error_pct,meets_slo_p95<=1000ms_err<1%
+50,23.9,240,0.0,True
+50,25.1,10,0.0,True
+50,23.3,510,0.0,True
