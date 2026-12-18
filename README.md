@@ -18,7 +18,7 @@ Each gold record contains a UUID, capability, domain, query, and list of gold to
 
 | Method | Implementation |
 |---|---|
-| TF-IDF | `src/shortlisters/tfidf.py` |
+| TF-IDF | `src/shortlisters/tfidf.py` (configurable unigram, bigram, and trigram ranges) |
 | BM25 | `src/shortlisters/bm25.py` |
 | BM25-split | `src/shortlisters/bm25_split.py` |
 | Dense embeddings | `src/shortlisters/embeddings.py` |
@@ -36,12 +36,17 @@ The results below use the 331-task development split, seed 42, and MCP-verified 
 
 | Method | All-gold@10 | All-gold@20 | All-gold@50 | Precision@20 | Recall@20 | MRR@20 |
 |---|---:|---:|---:|---:|---:|---:|
-| TF-IDF | 64.35% | 75.83% | 92.75% | 4.53% | 79.20% | 0.4175 |
+| TF-IDF Basic (unigram baseline) | 64.35% | 75.83% | 92.75% | 4.53% | 79.20% | 0.4175 |
+| TF-IDF Basic (1–2 grams) | 62.54% | **77.64%** | 92.45% | — | — | 0.4126 |
+| TF-IDF Basic (1–3 grams) | 62.24% | **77.64%** | 92.75% | — | — | 0.4153 |
+| TF-IDF Expanded (unigram baseline) | 60.42% | 74.02% | 91.84% | — | — | 0.3868 |
+| TF-IDF Expanded (1–2 grams) | 57.40% | 74.02% | 91.84% | — | — | 0.3969 |
+| TF-IDF Expanded (1–3 grams) | 58.61% | 74.92% | 91.54% | — | — | 0.3991 |
 | BM25 baseline | 66.47% | 77.04% | 93.35% | 4.56% | 80.72% | 0.4759 |
 | BM25 tuned (k1=1.5, b=1.0) | 67.07% | 78.25% | 92.45% | 4.59% | 81.02% | 0.4683 |
 | BM25-split | 70.39% | 81.87% | 93.66% | 4.82% | 84.74% | 0.4933 |
 
-BM25 tuning improved All-gold@20 from 77.04% to 78.25% compared with the baseline, while BM25-split achieved the strongest All-gold@20 result in these verified runs. The tuned BM25 configuration did not improve every metric; its MRR@20 is lower than the baseline.
+TF-IDF n-gram results are historical experiment results transcribed from the earlier experiment session; the raw per-query artifacts were not available during this repository update. Basic (1–2) and (1–3) grams both reached 77.64% All-gold@20, compared with 75.83% for the original Basic unigram model. These gains are not consistent across every cutoff. BM25 tuning improved All-gold@20 from 77.04% to 78.25% compared with the baseline, while BM25-split achieved the strongest All-gold@20 result in these verified runs (81.87%). The tuned BM25 configuration did not improve every metric; its MRR@20 is lower than the baseline.
 
 All-gold@k measures whether every gold tool for a task appears in the top-k results. It does not measure complete tool execution or workflow correctness.
 
@@ -58,7 +63,7 @@ Dense embedding and hybrid implementations are present in the repository, but th
 
 Fit time covers 54 capability-domain models. Query latency is per query. Runtime is environment-dependent.
 
-See `results/reports/` for the detailed method comparison, BM25 tuning, and error analysis.
+See `results/reports/` for the detailed method comparison, TF-IDF n-gram results, BM25 tuning, and error analysis. For the TF-IDF n-gram protocol and interpretation, see `results/reports/tfidf_ngram_comparison.md`.
 
 ## Setup
 
@@ -78,6 +83,7 @@ for m in tfidf bm25; do for sm in basic expanded; do
   python -m scripts.run_experiment --method $m --split dev --schema-mode $sm \
     --top-k 1 5 10 20 50 --seed 42 --inventory configs/mcp_inventory.json --run-name mcp_${sm}_v1
 done; done
+bash scripts/run_tfidf_ngram_experiments.sh
 python -m scripts.error_analysis results/experiments/bm25/dev/mcp_basic_v1 --k 20
 ```
 
