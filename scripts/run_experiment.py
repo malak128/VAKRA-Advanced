@@ -157,6 +157,9 @@ def parse_args():
     parser.add_argument("--llm-few-shot-k", type=int, default=3,
                         help="Few-shot examples sampled from the TRAIN split (few_shot mode).")
 
+    parser.add_argument("--tfidf-ngram-min", type=int, default=1, help="Minimum TF-IDF n-gram size.")
+    parser.add_argument("--tfidf-ngram-max", type=int, default=1, help="Maximum TF-IDF n-gram size.")
+
     parser.add_argument("--run-name", default=None)
 
     parser.add_argument(
@@ -194,6 +197,9 @@ def main():
 
     if args.seed < 0:
         raise SystemExit("Seed must be non-negative.")
+
+    if args.tfidf_ngram_min < 1 or args.tfidf_ngram_max < args.tfidf_ngram_min:
+        raise SystemExit("TF-IDF n-gram bounds must satisfy 1 <= min <= max.")
 
     if args.bm25_k1 <= 0:
         raise SystemExit("BM25 k1 must be greater than 0.")
@@ -244,6 +250,7 @@ def main():
         shortlister_factory = partial(
             shortlister_class,
             schema_mode=args.schema_mode,
+            ngram_range=(args.tfidf_ngram_min, args.tfidf_ngram_max),
         )
     elif args.method == "reranker":
         shortlister_factory = partial(
@@ -308,6 +315,8 @@ def main():
         method_config={
             "constructor_top_k": max(args.top_k),
             "schema_mode": args.schema_mode if args.method in {"tfidf", "bm25"} else None,
+            "tfidf_ngram_min": args.tfidf_ngram_min if args.method == "tfidf" else None,
+            "tfidf_ngram_max": args.tfidf_ngram_max if args.method == "tfidf" else None,
             "bm25_k1": args.bm25_k1 if args.method == "bm25" else None,
             "bm25_b": args.bm25_b if args.method == "bm25" else None,
             "bm25_split_k1": 1.5 if args.method in {"bm25_split", "hybrid"} else None,
