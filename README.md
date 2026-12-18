@@ -116,31 +116,120 @@ python -m scripts.run_experiment --method bm25_split --split dev \
 
 Keep this repository private until the benchmark and dataset redistribution terms have been checked.
 
-## Member 2 (V2): Dense embedding retrieval
+## Team contributions and work division
 
-Method: `src/shortlisters/embeddings.py`. Each tool is turned into text, encoded with a
-pretrained sentence-embedding model, and ranked by cosine similarity to the query.
-Advanced variant: contrastive fine-tuning (`scripts/finetune_embeddings.py`,
-MultipleNegativesRankingLoss with mined same-domain hard negatives) on the **train split only**.
+The project is organized into four complementary workstreams. Each member is
+responsible for implementing and evaluating their assigned component, recording
+the experiments, analysing failures, and contributing to the final report and
+presentation. The member labels below are role labels; add the team members'
+names when the final author list is confirmed.
 
-External resources (cited in the paper): BAAI/bge-small-en-v1.5, BAAI/bge-base-en-v1.5,
-sentence-transformers/all-MiniLM-L6-v2, the Sentence-Transformers library.
+### Member 1 — Lexical retrieval and tool catalogue
 
-```bash
-pip install -r requirements.txt -r requirements-embeddings.txt
-python -m unittest discover -s tests
-bash scripts/run_member2_all.sh          # all runs, about 1-3 h on CPU
-python -m scripts.member2_summary         # table + head-to-head vs BM25-split
-```
+**Focus:** build the lexical retrieval baselines and prepare the tool text used
+for matching user queries to MCP tool schemas.
 
-| Run name | Change (one at a time) |
-|---|---|
-| bge_small_default | pretrained bge-small, BM25-split tool text, BGE query prefix |
-| bge_small_noprefix | no query prefix |
-| bge_small_text_{name,name_desc,full} | tool text representation |
-| minilm_full, bge_base_full | model choice |
-| bge_small_ft_s{42,1,2} | fine-tuned on train split, 3 seeds |
+**Main responsibilities**
+- Prepare and inspect the tool catalogue, verified inventories, and gold-tool
+  mappings used by the retrieval experiments.
+- Implement and compare TF-IDF, BM25, and BM25-split shortlisting.
+- Experiment with schema representations (Basic and Expanded), BM25 parameters,
+  and TF-IDF n-gram ranges (unigram, bigram, and trigram).
+- Record retrieval metrics, runtime, and representative retrieval errors.
 
-Results: `results/reports/member2_dense_summary.md`. Fine-tuned models are saved in
-`models/` (git-ignored, regenerate with the script). Tool vectors are cached in `cache/`.
-AI-assistant use: code in this section was written with help from Claude (Anthropic) and reviewed by the team.
+**Main files and outputs**
+- `src/shortlisters/schema_text.py`
+- `src/shortlisters/tfidf.py`
+- `src/shortlisters/bm25.py`
+- `src/shortlisters/bm25_split.py`
+- `scripts/run_experiment.py`
+- `scripts/run_tfidf_ngram_experiments.sh`
+- `results/reports/tfidf_ngram_comparison.md`
+- `results/reports/experiment_comparison.csv`
+
+The strongest reported lexical result in the current comparison is BM25-split
+(All-gold@20: 81.87%). Basic TF-IDF with bigrams or trigrams reaches 77.64%.
+These are development-set retrieval results, not official benchmark scores.
+
+### Member 2 — Dense embedding retrieval
+
+**Focus:** develop semantic retrieval so that tools can be retrieved when the
+query uses wording different from the tool name or description.
+
+**Main responsibilities**
+- Encode tool schemas and user queries using sentence-embedding models.
+- Compare pretrained embedding models, query prefixes, and tool-text
+  representations.
+- Fine-tune the selected embedding model using training data and mined
+  same-domain hard negatives; evaluate on the development split.
+- Cache tool embeddings, run the model ablations, and analyse dense-retrieval
+  errors against the lexical baseline.
+
+**Main files and outputs**
+- `src/shortlisters/embeddings.py`
+- `scripts/finetune_embeddings.py`
+- `scripts/run_member2_all.sh`
+- `scripts/member2_summary.py`
+- `results/reports/member2_dense_summary.md`
+- `models/` and `cache/` (generated artifacts; not committed)
+
+The detailed dense-retrieval configurations, results, and head-to-head error
+analysis are documented in
+`results/reports/member2_dense_summary.md`.
+
+### Member 3 — Hybrid retrieval and fusion
+
+**Focus:** combine lexical and semantic retrieval to benefit from both exact
+term matching and semantic similarity.
+
+**Main responsibilities**
+- Integrate Member 1's BM25-split retriever with Member 2's dense embedding
+  retriever without duplicating their implementations.
+- Implement and compare rank-based fusion (weighted Reciprocal Rank Fusion,
+  RRF) and normalized-score fusion.
+- Evaluate fusion settings, including component weights and the RRF constant,
+  against the standalone lexical and dense systems.
+- Inspect cases where one retriever succeeds and the other fails, and use
+  these complementary cases to guide hybrid experiments.
+
+**Main files and outputs**
+- `src/shortlisters/hybrid.py`
+- `scripts/hybrid_sweep.py`
+- `tests/` (hybrid fusion and integration tests)
+- Hybrid experiment outputs under `results/experiments/hybrid/`, when generated.
+
+The current hybrid implementation uses BM25-split and dense embeddings, with
+weighted RRF as its default fusion method. TF-IDF n-gram experiments are
+separate lexical experiments and do not automatically change the hybrid.
+
+### Member 4 — Evaluation, reproducibility, and error analysis
+
+**Focus:** ensure that the retrieval methods are compared fairly and that
+results can be reproduced and interpreted.
+
+**Main responsibilities**
+- Maintain and use the shared evaluation protocol, development split, verified
+  inventories, and gold-tool mappings.
+- Run comparable experiments with consistent seeds and Top-K cutoffs.
+- Track metrics such as All-gold@K, Precision@K, Recall@K, MRR, and runtime.
+- Analyse failed queries, missed gold tools, and performance differences across
+  capabilities and capability-domain pairs.
+- Maintain the experiment comparison, reproducibility instructions, and
+  result summaries used in the paper and presentation.
+
+**Main files and outputs**
+- `src/evaluation.py`
+- `scripts/run_experiment.py`
+- `scripts/error_analysis.py`
+- `results/reports/experiment_comparison.csv`
+- `results/reports/` (experiment summaries and analysis)
+- `tests/` (shared regression and evaluation tests)
+
+### Shared responsibilities
+
+All four members should review the shared evaluation protocol, understand the
+final system pipeline, check that reported metrics are supported by saved
+experiment outputs, and contribute to the paper and presentation. Component
+ownership identifies the primary workstream; it does not mean that other
+members are excluded from reviewing, testing, or improving that component.
+
